@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AssayLabRouteImport } from './routes/assay-lab'
+import { Route as MethodsReaderRouteImport } from './routes/methods-reader'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AssayLabRoute = AssayLabRouteImport.update({
+  id: '/assay-lab',
+  path: '/assay-lab',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodsReaderRoute = MethodsReaderRouteImport.update({
+  id: '/methods-reader',
+  path: '/methods-reader',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/assay-lab': typeof AssayLabRoute
+  '/methods-reader': typeof MethodsReaderRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/assay-lab': typeof AssayLabRoute
+  '/methods-reader': typeof MethodsReaderRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/assay-lab': typeof AssayLabRoute
+  '/methods-reader': typeof MethodsReaderRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/assay-lab' | '/methods-reader'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/assay-lab' | '/methods-reader'
+  id: '__root__' | '/' | '/assay-lab' | '/methods-reader'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AssayLabRoute: typeof AssayLabRoute
+  MethodsReaderRoute: typeof MethodsReaderRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/assay-lab': {
+      id: '/assay-lab'
+      path: '/assay-lab'
+      fullPath: '/assay-lab'
+      preLoaderRoute: typeof AssayLabRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methods-reader': {
+      id: '/methods-reader'
+      path: '/methods-reader'
+      fullPath: '/methods-reader'
+      preLoaderRoute: typeof MethodsReaderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AssayLabRoute: AssayLabRoute,
+  MethodsReaderRoute: MethodsReaderRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

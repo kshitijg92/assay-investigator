@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/><meta content="noindex,nofollow" name="robots"/>
+<meta content="light" name="color-scheme"/><meta content="#0c0c0b" name="theme-color"/>
+<title>Methods Reader · Two papers. One experiment. · Assay Investigator</title>
+<link href="../art/ink.css" rel="stylesheet"/><script defer="" src="../art/case.js"></script>
+</head><body class="ft-nemotron" id="cover">
+<a class="skip" href="#result">Skip to the result</a>
+<header class="wrap">
+<a class="brand" href="#cover"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg>Assay Investigator</a>
+<nav aria-label="Investigations"><a aria-current="page" href="../methods-reader/index.html"><i>01</i> Methods Reader</a>
+<a href="../assay-lab/index.html"><i>02</i> Assay Lab</a></nav>
+<span class="status">Private preview</span>
+</header>
+<main>
+<section aria-labelledby="headline" class="cover wrap">
+<div class="lead">
+<span class="tag">Case 01   /   Methods Reader</span>
+<h1 id="headline">Two papers.<br/>One <em>experiment.</em></h1>
+<p>I keep the books for science. One night, I almost entered the same experiment twice. A tiny asterisk stopped me.</p>
+<div class="actions">
+
+<a class="button" href="#example">Compare the readings ↓</a>
+</div></div>
+<figure><img alt="A detective in a fedora opens a yellow envelope by a rain-streaked window." fetchpriority="high" height="941" src="../art/pop.png" width="1672"/></figure>
+</section>
+<section class="result wrap" id="result">
+<div class="finding"><div class="eyebrow"><b>The finding</b><span>Nemotron 3.5 Lightning</span></div>
+<h2>Fourteen fewer errors.</h2>
+<p>We trained a model to look for reasons to exclude a claim from a research record. Across three passes over the same 163 claims, it raised 11 fewer false alarms and missed three fewer exclusions.</p>
+<a class="under" href="#report">Read the study <span>↓</span></a></div>
+<div class="chart">
+<div class="measure"><h3>Mean exclusion F1</h3><strong>+6.14 points</strong></div>
+<div class="bar"><div class="label"><span id="baseLabel">Base model</span><b id="baseValue">73.24%</b></div><div class="track"><span id="amount" style="width:73.24379420420952%"></span></div></div>
+<div class="bar"><div class="label"><span>Trained model · r3</span><b>79.38%</b></div><div class="track"><span style="width:79.38431938431938%"></span></div></div>
+<div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+<button aria-controls="baseLabel baseValue explanation" aria-pressed="false" data-a="73.24379420420952" data-base="73.24" data-c="76.9187675070028" data-cap="76.92" id="test"><span aria-hidden="true" class="box">✓</span>Give the base model credit for all six unreadable replies</button>
+<p aria-live="polite" data-after="Even with all six replies fixed, the base model still falls short. The improvement also involves answers we could read." id="explanation">Even then, the base model could score at most 76.92%. F1 balances missed exclusions against false alarms.</p>
+</div>
+</section>
+<div class="paper"><div class="wrap">
+<div class="byline"><span>White Circle Halo   /   ft-nemotron</span><span>Team lead: @kshitijg92</span></div>
+<section class="exhibit" id="example">
+<div><span class="kicker"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg> The clue   /   Table 3</span>
+<h2>Who made the measurement?</h2>
+<p>The paper lists four values for the same compound, each for a different cell line. The authors credit earlier studies for the first three. Counting those values again would give old evidence extra weight.</p>
+</div>
+<div>
+<div class="slip"><div class="sliptitle">Romidepsin <span>µM</span></div>
+<div class="values" id="values"><div><small>01</small><b>0.02538</b><span>Earlier work</span></div><div><small>02</small><b>0.0068</b><span>Earlier work</span></div><div><small>03</small><b>0.0493</b><span>Earlier work</span></div><div><small>04</small><b>0.01734</b><span>This paper</span></div></div>
+<div class="note"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg><span>Only the fourth value comes from a new measurement in this paper.</span></div></div>
+<section aria-labelledby="older" class="check">
+<h3 id="older">Which values did each reader count as new?</h3>
+<div aria-label="Compare readings from an earlier study" class="variants" role="group">
+<button aria-pressed="false" data-keep="1,3,4">Base · form</button><button aria-pressed="false" data-keep="4">Trained · form</button><button aria-pressed="false" data-keep="4">Base · direct</button>
+</div>
+<p aria-live="polite" id="kept">With the form, the base reader kept 1, 3 and 4. The trained reader kept only 4. Asking the base reader directly also worked.</p>
+</section>
+<p class="credit">We selected this example after seeing the results of a separate study, SCALE-1. Table adapted from <a href="https://doi.org/10.3390/jpm11111075" rel="noreferrer" target="_blank">Tsuchiya et al. (2021), Table 3</a> under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer" target="_blank">CC BY 4.0</a>. We shortened labels and paraphrased the note. The detective’s near miss is fictional.</p>
+</div>
+</section>
+<div class="document" id="report">
+<aside><nav aria-label="In this study"><b>In this study</b>
+<a href="#part-1">Training</a><a href="#part-2">Scoring</a><a href="#part-3">Other explanations</a><a href="#part-4">Interface failures</a><a href="#platforms">Platforms used</a><a href="#reproduce">Reproduce the comparison</a><a href="#credits">Sources and versions</a>
+<a class="back" href="#cover">Back to cover ↑</a>
+</nav></aside>
+<article>
+<div class="heading"><span class="kicker">Research notes   /   Methods Reader</span>
+<h2>What does a model actually learn when you teach it to investigate?</h2>
+<p>We fine-tuned NVIDIA Nemotron 3.5 Lightning to extract evidence from biology papers. Then we tried to explain away the gain. Could a model do better just by returning more readable answers?</p></div>
+<section id="part-1"><h3>What the reader does</h3><p>The reader returns seven fields with supporting text. A fixed rule checks six fields for reasons to exclude the claim. A pass means the rule found no disqualifying evidence. A detail can still be absent. This makes it possible to review what the model saw before acting on its flag.</p>
+<p>We used Halo supervised fine-tuning on 704 training rows from 430 papers. A larger model supplied the targets. We trained a rank-32 LoRA with alpha 64 for 66 updates over two epochs at a peak learning rate of 0.0001. We evaluated the merged model, r3.</p>
+<p>We checked the quotes in those training targets. All 4,470 nonblank quotes could be located after normalizing the whole prompt. Two appeared only in an automatic prefill. Searching just the publication excerpts prevents those two from counting as independently sourced. Occurrence alone cannot tell us that a quote supports a claim. <span>Training audit</span></p>
+</section>
+<section id="part-2"><h3>Would a curator have less to review?</h3><p>Twenty-eight of the 163 claims from 95 papers carried an exclusion label. A model that let everything through would accept most claims but miss every exclusion. We chose F1 because it penalizes both unnecessary flags and missed exclusions. An unreadable answer after one retry counted as an error.</p>
+<div aria-label="Seed table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">Seed</th>
+<th scope="col" style="text-align:right">Base</th>
+<th scope="col" style="text-align:right">r3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align:right">1</th>
+<td style="text-align:right">72.73%</td>
+<td style="text-align:right">79.37%</td>
+</tr>
+<tr>
+<th scope="row" style="text-align:right">2</th>
+<td style="text-align:right">71.64%</td>
+<td style="text-align:right">80.00%</td>
+</tr>
+<tr>
+<th scope="row" style="text-align:right">3</th>
+<td style="text-align:right">75.36%</td>
+<td style="text-align:right">78.79%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The same job ran both readers on the same two H200s. We averaged each model’s three unrounded F1 scores. Each pass reused the same claims. Across the 489 presentations per model, false alarms fell from <strong>44 to 33</strong>, missed exclusions from <strong>10 to 7</strong>, and retries from <strong>54 to 10</strong>. The scored replies used <strong>76.2% fewer output tokens</strong>. Each pass included 140 supplied prompts and 23 rebuilt from 18 papers.</p>
+<p>Reopening every flag and every unreadable reply would put 5–14 fewer cases in a review queue over the three passes. This is a projected workload. The bounds overlap for how many exclusions that policy would miss. We have yet to measure time saved in live curation. <span>Queue calculation</span></p>
+</section>
+<section id="part-3"><h3>What could explain the gain?</h3><p><strong>Perhaps the model just learned to finish a reply.</strong> We tested that possibility after seeing the result. Even if we corrected every one of the six unreadable base replies in the way most favorable to its F1, the mean could reach at most <strong>76.92%</strong>. A separate check gives r3 at least 443 correct first replies, versus 435 for base after retries. Neither calculation identifies the reason for its better readable answers.</p>
+<p><strong>Does it carry over to a simpler task?</strong> We tried a smaller task with fictional tables and shuffled footnotes. With thinking enabled, both models solved all 288 questions. With thinking disabled, the result was 187/288 → 192/288. This ceiling with thinking enabled leaves no room to demonstrate an advantage there. Asking the base model directly whether to exclude a claim was also competitive in an earlier offline comparison. <span>Separate checks</span></p>
+<p><strong>Could we trust the labels?</strong> A person reviewed 43 AI-flagged claims. For 40 of them, the reviewer saw AI second opinions before saving the decision. The other 120 claims retained their initial labels. The gain survives two hypothetical changes from included to excluded. At three, the available counts can no longer guarantee its direction. This test does not find mislabeled cases.</p>
+</section>
+<section id="part-4"><h3>When the interface breaks</h3><p>With thinking off, correct function requests in plain JSON fell from 96/96 to 28/96. We designed a follow-up using 128 new fictional requests. Strict JSON scored <strong>127/128 → 17/128</strong>. Another 104 r3 replies contained the right call inside a Markdown code block. Those still failed. Requiring a call through the native template gave <strong>127/128 → 126/128</strong>. A downstream program expecting bare JSON can reject a perfectly legible answer. <span>Paired tests and scoring rules</span></p>
+</section>
+<section id="platforms"><h3>Platforms used</h3><div aria-label="Platform table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Platform</th>
+<th scope="col">Work and volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Modal</th>
+<td>r3 trained on eight H200s in 446.5 s. Ten two-GPU jobs used about 8.6 GPU-hours on a larger teacher-labeled study. Four two-GPU jobs used about 6.7 GPU-hours on the original server comparison. CPU functions coordinated provider requests and later verification.</td>
+</tr>
+<tr>
+<th scope="row">Baseten</th>
+<td>Nemotron 3 Ultra generated teacher targets for 2,550 candidate claims in two prompt forms, 5,103 calls. We also made 1,381 development calls.</td>
+</tr>
+<tr>
+<th scope="row">Nebius Token Factory</th>
+<td>gpt-oss-120b extracted fields in 13,954 training and 3,308 evaluation requests. Nemotron 3 Ultra supplied additional reference labels and an agreement check in 7,005 requests.</td>
+</tr>
+<tr>
+<th scope="row">White Circle</th>
+<td>Two rounds of 80 quote checks. Rate limits left 22 first-round checks unscored, and sensitivity fell short. A slower rerun completed 80. We retained the failed first result. An earlier grader test used eight decisions. None supplied r3 rewards.</td>
+</tr>
+<tr>
+<th scope="row">Hugging Face</th>
+<td>Hub for model and data. The paired comparison used two H200s in one Jobs run lasting 2,558.1 seconds including startup. Two earlier attempts produced no scores. Other checks used one CPU job, two dual-H200 jobs and four single-H200 jobs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>We used GitHub for the Halo branches and Hugging Face Hub for the model and data. Coding assistance came from Claude Code and Codex (<code>claude-opus-5-5</code>, <code>gpt-6-astra</code>, <code>gpt-6.3-astra</code>). The <span>usage record</span> lists additional development, request totals and platform details.</p>
+</section>
+<section id="reproduce"><h3>Reproduce the comparison</h3><p>Use the <span>Halo branch</span> from its root. The <span>training configuration</span> uses seed 20261215. Use eight H200s for training. To score one model, first start its matching vLLM server on two H200s and set <code>VLLM_SERVER_URL</code> as shown in the <span>serving guide</span>. The run used tensor parallelism 2, bf16, thinking on, temperature 0.6, a context of 32,768 and a maximum of 16,384 output tokens. Restart the matching server for each run. The first command below trains the model. The second evaluates the saved release on seed 1. The evaluation can use the released checkpoint directly.</p>
+<pre><code class="language-bash">torchrun --nproc_per_node=8 scripts/training/sft.py competition/assay_lab/train/methods-lightning-r3.yaml
+python -I -B competition/assay_lab/methods_eval/run_eval.py --model kshgupta1/assay-lab-methods-nemotron-sft --server-url $VLLM_SERVER_URL --data kshgupta1/assay-lab-methods-eval-nemotron --seed 1 --out-parent /tmp --require-complete
+</code></pre>
+<p>Score both the <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/tree/a9904d24bcc1d289a1950fa9d2b978c47cf903b9" rel="noreferrer" target="_blank">base model</a> (<code>nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16</code>) and the <span>trained model</span> by setting <code>--model</code> to the corresponding identifier. Run both at each of seeds 1, 2 and 3. Save all six results separately. <span>Counts, formula and offline verification</span> · <span>Training data</span> · <span>Evaluation data</span></p>
+</section>
+<section id="credits"><h3>Sources and versions</h3><p>Training and evaluation papers come from <a href="https://www.ebi.ac.uk/europepmc/webservices/rest/" rel="noreferrer" target="_blank">Europe PMC</a> and PubMed Central. The releases credit 430 training papers and 77 open evaluation papers. The other 18 are retrieved separately. The reference is <a href="https://wiki.nci.nih.gov/display/NCIDTPdata/NCI-ALMANAC" rel="noreferrer" target="_blank">NCI-ALMANAC</a>. We used <a href="https://ftp.expasy.org/databases/cellosaurus/cellosaurus.txt" rel="noreferrer" target="_blank">Cellosaurus</a> as downloaded on 2026-12-08. The table illustration credits <a href="https://doi.org/10.3390/jpm11111075" rel="noreferrer" target="_blank">Tsuchiya et al., 2021</a>, Table 3, CC BY 4.0.</p>
+<p>The named teacher and extractor have published weights at <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16" rel="noreferrer" target="_blank">Nemotron 3 Ultra, 77df655d</a> and <a href="https://huggingface.co/openai/gpt-oss-120b" rel="noreferrer" target="_blank">gpt-oss-120b, b5c939de</a>. Hosted service revisions were not verified independently. General checks use <a href="https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453" rel="noreferrer" target="_blank">ARC-Challenge</a>, <a href="https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe" rel="noreferrer" target="_blank">MMLU</a> and <a href="https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866" rel="noreferrer" target="_blank">GSM8K</a>.</p>
+</section>
+<section><h3>Illustration and production</h3><p>The detective and her world are original AI-generated illustrations. We used Public Sans and IBM Plex Mono under the SIL Open Font License.</p></section>
+
+</article></div></div></div>
+</main>
+<footer class="wrap"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg><a href="../assay-lab/index.html">Assay Lab <span>→</span></a><a href="#cover">Top ↑</a></footer>
+
+</body></html>

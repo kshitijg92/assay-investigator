@@ -29,6 +29,14 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 
+## Editorial source preservation
+
+- Keep the supplied article HTML, CSS, JS, illustrations, fonts and licenses byte-identical under public/art, public/methods-reader and public/assay-lab; these are intentionally local source-controlled assets to preserve the approved archive and avoid network dependencies.
+- Serve article index.html files as standalone documents, not React content or iframes; native links preserve browser history and the original interactions.
+- Framework routes only redirect the root and extensionless article aliases to the actual static documents; there is no landing page.
+- Keep the project unpublished and do not enable analytics, accounts, cloud integrations or GitHub connections; this is a private editorial preview.
+- Lint authored framework source and configuration, not the immutable supplied static archive; preserving original bytes takes priority over restyling vendor JavaScript.
+
 ## Linting
 
 The `lint` script runs Oxlint with the rules in `oxlint.config.ts`.

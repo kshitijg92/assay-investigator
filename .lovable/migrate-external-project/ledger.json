@@ -1,0 +1,39 @@
+{
+  "source": "code-archive",
+  "capabilities": [
+    {
+      "capability": "Two illustrated static research articles and bundled art/fonts/licenses",
+      "source": "india-ink-articles.zip",
+      "outcome": "Preserve original bytes in public with direct page paths",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "External services, accounts and publishing",
+      "source": "User requirements and static archive inspection",
+      "outcome": "None enabled; remain unpublished",
+      "status": "accepted",
+      "next_action": null
+    }
+  ],
+  "verification": {
+    "archive_files": 10,
+    "byte_identical_public_and_production": true,
+    "preview_browser": "passed",
+    "built_worker_local_browser": "passed with test-only filesystem asset binding",
+    "widths": [
+      1280,
+      768,
+      390
+    ],
+    "interactions": [
+      "both ceiling switches on/off",
+      "all selectable columns and deselection",
+      "top links and browser history",
+      "anchors and current section",
+      "root and extensionless redirects with reload"
+    ],
+    "external_requests": "none observed",
+    "publishing": "not performed"
+  }
+}

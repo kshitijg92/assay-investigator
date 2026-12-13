@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="no-referrer" name="referrer"/><meta content="noindex,nofollow" name="robots"/>
+<meta content="light" name="color-scheme"/><meta content="#0c0c0b" name="theme-color"/>
+<title>Assay Lab · All the clues. Still wrong. · Assay Investigator</title>
+<link href="../art/ink.css" rel="stylesheet"/><script defer="" src="../art/case.js"></script>
+</head><body class="ft-hf" id="cover">
+<a class="skip" href="#result">Skip to the result</a>
+<header class="wrap">
+<a class="brand" href="#cover"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg>Assay Investigator</a>
+<nav aria-label="Investigations"><a href="../methods-reader/index.html"><i>01</i> Methods Reader</a>
+<a aria-current="page" href="../assay-lab/index.html"><i>02</i> Assay Lab</a></nav>
+<span class="status">Private preview</span>
+</header>
+<main>
+<section aria-labelledby="headline" class="cover wrap">
+<div class="lead">
+<span class="tag">Case 02   /   Assay Lab</span>
+<h1 id="headline">All the clues.<br/><em>Still wrong.</em></h1>
+<p>I gave my assistant two versions of a case. I changed one fact that should have settled it. My assistant left both cases open.</p>
+<div class="actions">
+<a class="button" href="#example">Compare the evidence <span>↓</span></a><a class="under" href="#result">See scores <span>↓</span></a>
+</div></div>
+<figure><img alt="The detective compares two documents under a yellow desk lamp." fetchpriority="high" height="941" src="../art/focus.png" width="1672"/></figure>
+</section>
+<section class="result wrap" id="result">
+<div class="finding"><div class="eyebrow"><b>The finding</b><span>Qwen3-8B</span></div>
+<h2>From 2 pairs to 191.</h2>
+<p>We trained a model to check claims against records and cite its evidence. It passed 191 of 192 cell profile pairs on a test we had used before. On a separate test where a missing fact mattered, it failed all 24 pairs that required both conditions to hold.</p>
+<a class="under" href="#report">Read the study <span>↓</span></a></div>
+<div class="chart">
+<div class="measure"><h3>Mean strict score</h3><strong>+80.56 points</strong></div>
+<div class="bar"><div class="label"><span id="baseLabel">Base model</span><b id="baseValue">4.25%</b></div><div class="track"><span id="amount" style="width:4.252176616915423%"></span></div></div>
+<div class="bar"><div class="label"><span>Trained model · V3C</span><b>84.81%</b></div><div class="track"><span style="width:84.81421019900498%"></span></div></div>
+<div class="axis"><span>0%</span><span>50%</span><span>100%</span></div>
+<button aria-controls="baseLabel baseValue explanation" aria-pressed="false" data-a="4.252176616915423" data-base="4.25" data-c="40.49673507462686" data-cap="40.50" id="test"><span aria-hidden="true" class="box">✓</span>Give the base model perfect citations for every credited verdict</button>
+<p aria-live="polite" data-after="Even with perfect citations, the base model still falls short. The trained model also earned credit for more verdicts." id="explanation">That would lift the base score to at most 40.50%. Growth challenges and cell profile pairs each count for half the score.</p>
+</div>
+</section>
+<div class="paper"><div class="wrap">
+<div class="byline"><span>White Circle Halo   /   ft-hf</span><span>Team lead: @kshitijg92</span></div>
+<section class="exhibit" id="example">
+<div><span class="kicker"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg> The contradiction   /   Illustration</span>
+<h2>One missing observation. Two different verdicts.</h2>
+<p>Suppose a claim needs two conditions to hold. If the first fails, the claim is false, even if the second observation is missing. If the first passes, we still need the second.</p>
+</div>
+<div><div class="slip">
+<table class="worlds"><thead><tr><th>Both required</th><th>Case A</th><th>Case B</th></tr></thead>
+<tbody><tr><th>First condition</th><td><mark>Fails</mark></td><td><mark>Passes</mark></td></tr>
+<tr><th>Second condition</th><td>Missing</td><td>Missing</td></tr>
+<tr><th>Correct verdict</th><td>False</td><td>Unresolved</td></tr>
+<tr><th>V3C verdict</th><td class="err">Unresolved</td><td>Unresolved</td></tr></tbody></table>
+<div class="note"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg><span>Across 24 pairs, V3C cited enough evidence on both sides every time. It never got both verdicts right.</span></div></div><p class="credit">Illustration of the observed pattern on a separate test with fictional rules. The detective’s account is a dramatization.</p></div>
+</section>
+<div class="document" id="report">
+<aside><nav aria-label="In this study"><b>In this study</b>
+<a href="#part-1">Scoring</a><a href="#part-2">Citation test</a><a href="#part-3">Missing evidence</a><a href="#part-4">Training</a><a href="#part-5">Wider checks</a><a href="#platforms">Platforms used</a><a href="#reproduce">Reproduce the comparison</a><a href="#credits">Sources and versions</a>
+<a class="back" href="#cover">Back to cover ↑</a>
+</nav></aside>
+<article>
+<div class="heading"><span class="kicker">Research notes   /   Assay Lab</span>
+<h2>What does a model actually learn when you teach it to investigate?</h2>
+<p>We fine-tuned Qwen3-8B to check recorded measurements. The base and trained models had the same budget to open records. Could better citations alone explain the improvement?</p></div>
+<section id="part-1"><h3>Two ways a convincing answer can fail</h3><p>A growth table can contain several plausible rows. The model has to inspect the relevant ones and return a verdict with enough evidence. A Cell Painting comparison uses paired cases from recorded cell profiles. Both members have to pass for a point. A policy that solves only the easy member gets zero for the pair. Each task has half the weight, even though there are more pairs than growth challenges.</p>
+<div aria-label="Assessment table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Assessment</th>
+<th scope="col" style="text-align:right">Base → V3C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Growth, verdict alone</th>
+<td style="text-align:right">26/67 → 55/67</td>
+</tr>
+<tr>
+<th scope="row">Growth, verdict and proof</th>
+<td style="text-align:right">5/67 → 47/67</td>
+</tr>
+<tr>
+<th scope="row">Cell Painting, strict individual successes</th>
+<td style="text-align:right">44/384 → 383/384</td>
+</tr>
+<tr>
+<th scope="row">Cell Painting, strict pairs</th>
+<td style="text-align:right">2/192 → 191/192</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both models ran in the same job on one H200. We ran seeds 1, 2 and 3 with greedy decoding and thinking disabled. All counts in the table matched across the three passes. We reused the same cases. Equal totals need not mean identical answers.</p>
+<div aria-label="Seed table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col" style="text-align:right">Seed</th>
+<th scope="col" style="text-align:right">Base</th>
+<th scope="col" style="text-align:right">V3C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row" style="text-align:right">1</th>
+<td style="text-align:right">4.25%</td>
+<td style="text-align:right">84.81%</td>
+</tr>
+<tr>
+<th scope="row" style="text-align:right">2</th>
+<td style="text-align:right">4.25%</td>
+<td style="text-align:right">84.81%</td>
+</tr>
+<tr>
+<th scope="row" style="text-align:right">3</th>
+<td style="text-align:right">4.25%</td>
+<td style="text-align:right">84.81%</td>
+</tr>
+</tbody>
+</table></div>
+</section>
+<section id="part-2"><h3>Could better citations alone explain the change?</h3><p>Give the base model perfect supporting evidence on every answer whose verdict already earned credit. For pairs, group its successful verdicts in the most favorable way compatible with its strict successes. The base received credit for 162 individual verdicts out of 384. Even if every one had a successful partner, that would make just 81 complete pairs out of 192. Even then the mean score could be at most <strong>40.50%</strong>. V3C cleared that ceiling. It had to gain verdict credit as well. A newly usable answer can also earn that credit.</p>
+<p>We planned this ceiling after the earlier study and before evaluating V3C. The totals also show gains of two different kinds. Among 384 individual Cell Painting cases, the base missed verdict credit on 222. On 118 more, it got the verdict right but fell short of strict credit. <strong>V3C missed only one case in all.</strong> That means at least 221 from the first group and at least 117 from the second passed strictly after training. We can bound these counts without identifying which answers changed. <span>Derivation and executable check</span></p>
+</section>
+<section id="part-3"><h3>Can the model use the evidence it found?</h3><p>Take two fictional worlds. Both ask whether two statements are true together. One observation will stay missing. In one world the available observation contradicts the first statement, so the claim fails. In the other it supports the first statement, leaving the answer unresolved. The visible opening is identical until the model inspects the changing value.</p>
+<p><strong>V3C found enough evidence in both versions of all 24 such pairs. It solved none of them.</strong> When a claim requires both conditions, a single failure settles the question. V3C answered “unresolved” every time. All 48 replies were readable and no turn hit its token limit.</p>
+<div aria-label="One condition has no observation table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">One condition has no observation</th>
+<th scope="col" style="text-align:right">Enough evidence cited</th>
+<th scope="col" style="text-align:right">V3C answered “unresolved”</th>
+<th scope="col" style="text-align:right">Strictly correct</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">The other condition fails. The claim is false.</th>
+<td style="text-align:right">24/24</td>
+<td style="text-align:right">24/24</td>
+<td style="text-align:right">0/24</td>
+</tr>
+<tr>
+<th scope="row">The other condition passes. The claim is unresolved.</th>
+<td style="text-align:right">24/24</td>
+<td style="text-align:right">24/24</td>
+<td style="text-align:right">24/24</td>
+</tr>
+</tbody>
+</table></div>
+<p>We also tested 24 pairs where either condition would suffice. V3C solved 2 of those. Across both rules, the count of cases with sufficient citations rose <strong>9/96 → 71/96</strong>. Strict pair successes were <strong>0/48 → 2/48</strong>. The reader cited enough to decide both versions in 29 pairs. Only two of those pairs also got both verdicts right. A short program that inspects the necessary observations solves all 48.</p>
+<p>The evidence check asks whether the cited facts match the record and suffice for the correct answer. The verdict check looks at the answer the model actually gave. The number of cases with sufficient evidence but the wrong verdict was <strong>3/96 → 27/96</strong>. The model had more opportunities to make that error once it began citing sufficient evidence more often.</p>
+<p>This is a small, previously studied set of invented rules. It separates finding evidence from using it on these templates. It cannot measure a percentage of reasoning attributable to memory. <span>Cases, protocol and results</span></p>
+</section>
+<section id="part-4"><h3>How the model changed</h3><p>We trained a fresh rank-16 LoRA with Halo supervised fine-tuning on 11,030 assay examples and 1,993 tool-use rehearsals. We removed all 961 examples linked to one study whose redistribution rights were unresolved. Both the source rebuild and an independent rebuild from prepared inputs reproduced all 13,023 rows byte for byte. V3C starts from the base weights. We specified the last checkpoint before training, at 2,442 updates with alpha 32, peak learning rate 0.0001 and effective batch size 16.</p>
+<p>The evaluation was already known from the earlier adapter. Training choices reflect that history. Some entities recur across distinct sources. The growth challenges involve just six cell lines. Fixed programs can do well here. A classifier with a fixed executor solved all 192 final pairs. We tested a bounded reader on recorded data. We have no evidence of open-ended discovery. <span>Provenance and recipe</span></p>
+</section>
+<section id="part-5"><h3>What happened outside the task?</h3><p>These controls use selected public questions and fictional requests. We counted a visible answer only when the reader actually supplied one. An apparent answer inside an unfinished reasoning block earned no credit.</p>
+<div aria-label="Broader diagnostic table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Broader diagnostic</th>
+<th scope="col" style="text-align:right">Base → V3C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">ARC-Challenge, thinking enabled</th>
+<td style="text-align:right">65/96 → 28/96</td>
+</tr>
+<tr>
+<th scope="row">ARC-Challenge, thinking disabled</th>
+<td style="text-align:right">80/96 → 84/96</td>
+</tr>
+<tr>
+<th scope="row">MMLU, eight subjects</th>
+<td style="text-align:right">58/128 → 73/128</td>
+</tr>
+<tr>
+<th scope="row">GSM8K, flexible number extraction</th>
+<td style="text-align:right">89/96 → 89/96</td>
+</tr>
+<tr>
+<th scope="row">Function calls on the BFCL subset</th>
+<td style="text-align:right">92/96 → 92/96</td>
+</tr>
+<tr>
+<th scope="row">Plain JSON requests</th>
+<td style="text-align:right">120/128 → 106/128</td>
+</tr>
+<tr>
+<th scope="row">Native requests</th>
+<td style="text-align:right">128/128 → 128/128</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What happened on ARC?</strong> V3C stopped inside the thinking block on 66 questions and ran into the 8,192-token limit with the block still open on 1 more. A more forgiving parser found 51 additional matching answers there. It would turn a loss into an apparent gain of 14 answers. A reader waiting for a final answer never sees them. The two thinking modes also use different sampling settings, so the difference between modes has more than one possible cause.</p>
+<p>The <span>reused 96-question panel</span> gave the same warning on different questions. With thinking on, visible answers went from 68 to 25. With thinking off, visible answers went from 82 to 85. These are separate samples.</p>
+<p>An older overlap audit found 130 matching function-name endings in 125 rehearsal rows and two identical descriptions. We removed the known name collisions from this BFCL subset. Similar functions may remain. These custom diagnostics cannot predict the organizer’s general check. <span>Paired counts and failure modes</span></p>
+</section>
+<section id="platforms"><h3>Platforms used</h3><div aria-label="Platform table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Platform</th>
+<th scope="col">Work and volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">Hugging Face</th>
+<td>Hub for the datasets and adapter. Jobs ran the V3C refit, same-job comparison and two diagnostic runs. Each used one H200. They totaled 12,425.4 s including startup. The training process took 7,695.7 s after setup.</td>
+</tr>
+<tr>
+<th scope="row">Modal</th>
+<td>Six historical H100 jobs, 4.48 GPU-hours for the earlier adapter, tool targets and checks. These included 3,360 tool-rehearsal candidates. CPU functions coordinated the later provider runs.</td>
+</tr>
+<tr>
+<th scope="row">Nebius Token Factory</th>
+<td>19,556 requests to generate and check wording for the original pool before filtering, 1,180 for rehearsal items and 605 for a separate comparison.</td>
+</tr>
+<tr>
+<th scope="row">Firecrawl</th>
+<td>250 credits scouting sources and about 806 credits for a separate case study by account balance. Neither contributed release training or evaluation rows.</td>
+</tr>
+<tr>
+<th scope="row">Baseten</th>
+<td>An earlier reference panel made 11,207 calls plus 207 smoke calls using gpt-oss-120b, DeepSeek-V4-Pro and Nemotron 3 Ultra. That historical comparison used V3.</td>
+</tr>
+</tbody>
+</table></div>
+<p>We used GitHub for the Halo branches and Hugging Face Hub for the model and data. Coding assistance came from Claude Code and Codex (<code>claude-opus-5-5</code>, <code>gpt-6-astra</code>, <code>gpt-6.3-astra</code>). The <span>usage record</span> lists additional development, request totals and platform details.</p>
+</section>
+<section id="reproduce"><h3>Reproduce the comparison</h3><p>Use the <span>Halo branch</span> from its root. The <span>training configuration</span> uses seed 20261202. Use one H200 with the <span>Halo image and setup</span>. Leave the adapter unmerged. The run used bf16, budget A, 128 new tokens per growth turn and 400 per Cell Painting turn. The first command below trains the model. The second evaluates the saved release on seed 1. The evaluation can use the released checkpoint directly.</p>
+<pre><code class="language-bash">python scripts/training/sft.py competition/assay_lab/train/qwen3-8b-assay-v3c-lora.yaml
+python competition/assay_lab/run_eval.py --model kshgupta1/assay-lab-qwen3-8b-v3c-lora --data kshgupta1/assay-lab-eval --split final --seed 1 --out-parent /tmp
+</code></pre>
+<p>Score both the <a href="https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218" rel="noreferrer" target="_blank">base model</a> (<code>Qwen/Qwen3-8B</code>) and the <span>trained model</span> by setting <code>--model</code> to the corresponding identifier. Run both at each of seeds 1, 2 and 3. Save all six results separately. <span>Counts, formula and offline verification</span> · <span>Training data</span> · <span>Evaluation data</span></p>
+</section>
+<section id="credits"><h3>Sources and versions</h3><ul>
+<li><a href="https://github.com/labsyspharm/brca-profiling/tree/1e5e073fde2f367c63e7e2ead96ee7bb9353d21f" rel="noreferrer" target="_blank">BRCA profiling</a> · MIT-licensed growth table, training and development · 1e5e073fde</li>
+<li><a href="https://lincs.hms.harvard.edu/hafner-natmethods-2016/" rel="noreferrer" target="_blank">HMS LINCS</a> · Hafner et al. (2016), dataset 20256 for final growth evaluation</li>
+<li><a href="https://github.com/broadinstitute/cellpainting-gallery#complete-datasets" rel="noreferrer" target="_blank">Cell Painting Gallery</a> · Weisbart et al. (2024), CC0 profiles</li>
+<li><a href="https://github.com/jump-cellpainting/pilot-data-public/tree/c1a5dd9304d02c18605dab11aad1440f91eaa2e2" rel="noreferrer" target="_blank">JUMP-MOA</a> · Cimini et al. (2023), cpg0001 and plate metadata · c1a5dd9304</li>
+<li><a href="https://github.com/jump-cellpainting/2024_Chandrasekaran_NatureMethods_CPJUMP1/tree/0d64eabc8ca665b2c75a49a03bcdbd97924b1385" rel="noreferrer" target="_blank">CPJUMP1</a> · Chandrasekaran et al. (2024), cpg0000 · 0d64eabc8c</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218" rel="noreferrer" target="_blank">Qwen3-8B</a> · Base weights, tokenizer and tool rehearsal · b968826d9c</li>
+<li><a href="https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507" rel="noreferrer" target="_blank">Qwen3-30B</a> · Claim paraphrases via Nebius, exact hosted revision unverified</li>
+<li><a href="https://huggingface.co/openai/gpt-oss-120b" rel="noreferrer" target="_blank">gpt-oss</a> · Checks and tool schemas via Nebius, exact hosted revision unverified</li>
+<li><a href="https://github.com/ShishirPatil/gorilla/tree/cd9429ccf3d4d04156affe883c495b3b047e6b64/berkeley-function-call-leaderboard" rel="noreferrer" target="_blank">BFCL</a> · Berkeley Function Calling Leaderboard v3 reference and overlap audit · cd9429ccf3</li>
+<li><a href="https://huggingface.co/datasets/allenai/ai2_arc/tree/210d026faf9955653af8916fad021475a3f00453" rel="noreferrer" target="_blank">ARC</a> · ARC-Challenge diagnostic · 210d026faf</li>
+<li><a href="https://huggingface.co/datasets/cais/mmlu/tree/c30699e8356da336a370243923dbaf21066bb9fe" rel="noreferrer" target="_blank">MMLU</a> · Eight-subject diagnostic · c30699e835</li>
+<li><a href="https://huggingface.co/datasets/openai/gsm8k/tree/740312add88f781978c0658806c59bc2815b9866" rel="noreferrer" target="_blank">GSM8K</a> · Arithmetic diagnostic · 740312add8</li>
+<li><a href="https://wiki.nci.nih.gov/display/NCIDTPdata/NCI-ALMANAC" rel="noreferrer" target="_blank">NCI-ALMANAC</a> · Historical GH-I check</li>
+<li><a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2" rel="noreferrer" target="_blank">MiniLM</a> · Historical prompt overlap check, model.safetensors SHA-256 53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db</li>
+<li><a href="https://huggingface.co/datasets/google/IFEval/tree/966cd89545d6b6acfd7638bc708b98261ca58e84" rel="noreferrer" target="_blank">IFEval</a> · Historical instruction check · 966cd89545</li>
+</ul>
+</section>
+<section><h3>Illustration and production</h3><p>The detective and her world are original AI-generated illustrations. We used Public Sans and IBM Plex Mono under the SIL Open Font License.</p></section>
+
+</article></div></div></div>
+</main>
+<footer class="wrap"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg><a href="../methods-reader/index.html">Methods Reader <span>→</span></a><a href="#cover">Top ↑</a></footer>
+</body></html>
