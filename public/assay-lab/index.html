@@ -19,11 +19,10 @@
 <div class="lead">
 <span class="tag">Case 02   /   Assay Lab</span>
 <h1 id="headline">All the clues.<br/><em>Still wrong.</em></h1>
-<p>I gave my assistant two versions of a case. I changed one fact that should have settled it. My assistant left both cases open.</p>
-<div class="actions">
-<a class="button" href="#example">Compare the evidence <span>↓</span></a><a class="under" href="#result">See scores <span>↓</span></a>
-</div></div>
-<figure><img alt="The detective compares two documents under a yellow desk lamp." fetchpriority="high" height="941" src="../art/focus.png" width="1672"/></figure>
+<p>I changed one fact in a file. That should have settled the case. My assistant left it open. So I brought in two desk lamps.</p>
+<div class="actions"><a aria-haspopup="dialog" class="button" href="../art/lab.mp4" id="play"><svg aria-hidden="true" height="16" viewbox="0 0 15 16" width="15"><path d="M1 1L14 8 1 15Z" fill="currentColor"></path></svg>Watch film <small>1:34</small></a>
+<a class="under" href="../lab-comic/index.html">Read the comic <span>→</span></a></div></div>
+<figure><img alt="The detective compares two documents under a yellow desk lamp." fetchpriority="high" height="941" src="../art/focus.webp" width="1672"/></figure>
 </section>
 <section class="result wrap" id="result">
 <div class="finding"><div class="eyebrow"><b>The finding</b><span>Qwen3-8B</span></div>
@@ -45,7 +44,7 @@
 <div><span class="kicker"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg> The contradiction   /   Illustration</span>
 <h2>One missing observation. Two different verdicts.</h2>
 <p>Suppose a claim needs two conditions to hold. If the first fails, the claim is false, even if the second observation is missing. If the first passes, we still need the second.</p>
-</div>
+<a class="short" href="../lab-comic/index.html">See the two-lamp analogy in <em>Lights Out</em> →</a></div>
 <div><div class="slip">
 <table class="worlds"><thead><tr><th>Both required</th><th>Case A</th><th>Case B</th></tr></thead>
 <tbody><tr><th>First condition</th><td><mark>Fails</mark></td><td><mark>Passes</mark></td></tr>
@@ -225,7 +224,7 @@
 <th scope="row">Baseten</th>
 <td>An earlier reference panel made 11,207 calls plus 207 smoke calls using gpt-oss-120b, DeepSeek-V4-Pro and Nemotron 3 Ultra. That historical comparison used V3.</td>
 </tr>
-</tbody>
+<tr><th scope="row">Lovable</th><td>One shared showcase with two standalone articles. This entry includes a 1:34 film, a two-page comic and an interactive comparison of the observed scores with a hypothetical ceiling.</td></tr></tbody>
 </table></div>
 <p>We used GitHub for the Halo branches and Hugging Face Hub for the model and data. Coding assistance came from Claude Code and Codex (<code>claude-opus-5-5</code>, <code>gpt-6-astra</code>, <code>gpt-6.3-astra</code>). The <span>usage record</span> lists additional development, request totals and platform details.</p>
 </section>
@@ -253,9 +252,12 @@ python competition/assay_lab/run_eval.py --model kshgupta1/assay-lab-qwen3-8b-v3
 <li><a href="https://huggingface.co/datasets/google/IFEval/tree/966cd89545d6b6acfd7638bc708b98261ca58e84" rel="noreferrer" target="_blank">IFEval</a> · Historical instruction check · 966cd89545</li>
 </ul>
 </section>
-<section><h3>Illustration and production</h3><p>The detective and her world are original AI-generated illustrations. We used Public Sans and IBM Plex Mono under the SIL Open Font License.</p></section>
+<section><h3>Illustration and production</h3><p>The detective and her cases are dramatizations. We created the film and comic with original AI-generated illustrations, animated type and diagrams. ElevenLabs supplied the voice of the investigator, the score and the sound effects. The lettering uses Public Sans and IBM Plex Mono under the SIL Open Font License.</p></section>
 
 </article></div></div></div>
 </main>
 <footer class="wrap"><svg aria-hidden="true" class="star" fill="none" stroke="currentColor" stroke-width="6" viewbox="0 0 40 40"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"></path></svg><a href="../methods-reader/index.html">Methods Reader <span>→</span></a><a href="#cover">Top ↑</a></footer>
-</body></html>
+<dialog aria-label="Assay Lab short film" id="cinema"><div class="topline"><b>Assay Lab   /   1:34</b><button id="close">Close   ×</button></div>
+<video aria-label="Assay Lab narrated by the investigator" controls="" playsinline="" preload="none" src="../art/lab.mp4"></video>
+<div class="film-controls"><button aria-pressed="false" id="captions">English captions</button><a download="" href="../art/lab.vtt">Download captions</a></div>
+<details><summary>Transcript</summary><p>Two files. One fact between them. I thought I'd have this one wrapped up by lunch. We'd trained a language model to check claims against records of experiments on cells. To earn a point, it had to give the right answer and show the evidence. On one test, both files in a pair had to pass. The original model solved two pairs. Our trained model solved 191. Then we tried something different. Imagine a claim that needs two things to be true. In both files, the second observation is missing. In the first file, the one thing we can check is false. That settles it. The claim is false. Change that one fact to true, and now we really do need the missing observation. My assistant called both cases unresolved. We tried 24 pairs like that. It cited enough evidence on both sides every time. How many pairs did it get right? Zero. I'd been checking if my assistant could find the evidence. Now I check what it does with it.</p></details><script id="cues" type="application/json">[[3.41, 6.305, "Two files. One fact between them."], [6.41, 9.005, "I thought I'd have this\none wrapped up by lunch."], [11.18, 12.995, "We'd trained a language model to check"], [13.04, 16.335, "claims against records\nof experiments on cells."], [16.7, 19.375, "To earn a point, it had\nto give the right answer"], [19.42, 20.975, "and show the evidence."], [22.18, 26.255, "On one test, both files\nin a pair had to pass."], [26.66, 29.395, "The original model solved two pairs."], [29.92, 33.16, "Our trained model solved 191."], [35.2, 36.995, "Then we tried something different."], [38.66, 42.275, "Imagine a claim that needs\ntwo things to be true."], [42.6, 45.915, "In both files, the second\nobservation is missing."], [47.47, 48.765, "In the first file,"], [48.81, 51.105, "the one thing we can check is false."], [51.51, 54.065, "That settles it. The claim is false."], [55.92, 58.255, "Change that one fact to true,"], [58.3, 61.875, "and now we really do need\nthe missing observation."], [64.22, 67.215, "My assistant called both cases unresolved."], [69.72, 71.995, "We tried 24 pairs like that."], [72.04, 76.895, "It cited enough evidence\non both sides every time."], [78.48, 80.415, "How many pairs did it get right?"], [82.32, 83.715, "Zero."], [84.805, 87.84, "I'd been checking if my assistant\ncould find the evidence."], [88.245, 90.32, "Now I check what it does with it."]]</script></dialog></body></html>

@@ -47,3 +47,9 @@ if(switches.length){
  }));
 }
 
+
+const cc=byId('captions'),movie=document.querySelector('video'),track=movie.textTracks[0];
+if(track){
+ cc.addEventListener('click',()=>{track.mode=track.mode==='showing'?'hidden':'showing';cc.setAttribute('aria-pressed',String(track.mode==='showing'))});
+ movie.textTracks.addEventListener('change',()=>cc.setAttribute('aria-pressed',String(track.mode==='showing')));
+}else cc.hidden=true;

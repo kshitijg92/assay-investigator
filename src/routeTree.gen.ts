@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssayLabRouteImport } from './routes/assay-lab'
+import { Route as ComicRouteImport } from './routes/comic'
+import { Route as ComicV2RouteImport } from './routes/comic-v2'
+import { Route as LabComicRouteImport } from './routes/lab-comic'
 import { Route as MethodsReaderRouteImport } from './routes/methods-reader'
 
 const IndexRoute = IndexRouteImport.update({
@@ -23,6 +26,21 @@ const AssayLabRoute = AssayLabRouteImport.update({
   path: '/assay-lab',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ComicRoute = ComicRouteImport.update({
+  id: '/comic',
+  path: '/comic',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComicV2Route = ComicV2RouteImport.update({
+  id: '/comic-v2',
+  path: '/comic-v2',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabComicRoute = LabComicRouteImport.update({
+  id: '/lab-comic',
+  path: '/lab-comic',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MethodsReaderRoute = MethodsReaderRouteImport.update({
   id: '/methods-reader',
   path: '/methods-reader',
@@ -32,30 +50,61 @@ const MethodsReaderRoute = MethodsReaderRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/assay-lab': typeof AssayLabRoute
+  '/comic': typeof ComicRoute
+  '/comic-v2': typeof ComicV2Route
+  '/lab-comic': typeof LabComicRoute
   '/methods-reader': typeof MethodsReaderRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assay-lab': typeof AssayLabRoute
+  '/comic': typeof ComicRoute
+  '/comic-v2': typeof ComicV2Route
+  '/lab-comic': typeof LabComicRoute
   '/methods-reader': typeof MethodsReaderRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/assay-lab': typeof AssayLabRoute
+  '/comic': typeof ComicRoute
+  '/comic-v2': typeof ComicV2Route
+  '/lab-comic': typeof LabComicRoute
   '/methods-reader': typeof MethodsReaderRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/assay-lab' | '/methods-reader'
+  fullPaths:
+    | '/'
+    | '/assay-lab'
+    | '/comic'
+    | '/comic-v2'
+    | '/lab-comic'
+    | '/methods-reader'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/assay-lab' | '/methods-reader'
-  id: '__root__' | '/' | '/assay-lab' | '/methods-reader'
+  to:
+    | '/'
+    | '/assay-lab'
+    | '/comic'
+    | '/comic-v2'
+    | '/lab-comic'
+    | '/methods-reader'
+  id:
+    | '__root__'
+    | '/'
+    | '/assay-lab'
+    | '/comic'
+    | '/comic-v2'
+    | '/lab-comic'
+    | '/methods-reader'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AssayLabRoute: typeof AssayLabRoute
+  ComicRoute: typeof ComicRoute
+  ComicV2Route: typeof ComicV2Route
+  LabComicRoute: typeof LabComicRoute
   MethodsReaderRoute: typeof MethodsReaderRoute
 }
 
@@ -75,6 +124,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AssayLabRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/comic': {
+      id: '/comic'
+      path: '/comic'
+      fullPath: '/comic'
+      preLoaderRoute: typeof ComicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comic-v2': {
+      id: '/comic-v2'
+      path: '/comic-v2'
+      fullPath: '/comic-v2'
+      preLoaderRoute: typeof ComicV2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab-comic': {
+      id: '/lab-comic'
+      path: '/lab-comic'
+      fullPath: '/lab-comic'
+      preLoaderRoute: typeof LabComicRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/methods-reader': {
       id: '/methods-reader'
       path: '/methods-reader'
@@ -88,6 +158,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AssayLabRoute: AssayLabRoute,
+  ComicRoute: ComicRoute,
+  ComicV2Route: ComicV2Route,
+  LabComicRoute: LabComicRoute,
   MethodsReaderRoute: MethodsReaderRoute,
 }
 export const routeTree = rootRouteImport

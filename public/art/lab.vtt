@@ -1,0 +1,82 @@
+WEBVTT
+
+00:00:03.410 --> 00:00:06.305
+Two files. One fact between them.
+
+00:00:06.410 --> 00:00:09.005
+I thought I'd have this
+one wrapped up by lunch.
+
+00:00:11.180 --> 00:00:12.995
+We'd trained a language model to check
+
+00:00:13.040 --> 00:00:16.335
+claims against records
+of experiments on cells.
+
+00:00:16.700 --> 00:00:19.375
+To earn a point, it had
+to give the right answer
+
+00:00:19.420 --> 00:00:20.975
+and show the evidence.
+
+00:00:22.180 --> 00:00:26.255
+On one test, both files
+in a pair had to pass.
+
+00:00:26.660 --> 00:00:29.395
+The original model solved two pairs.
+
+00:00:29.920 --> 00:00:33.160
+Our trained model solved 191.
+
+00:00:35.200 --> 00:00:36.995
+Then we tried something different.
+
+00:00:38.660 --> 00:00:42.275
+Imagine a claim that needs
+two things to be true.
+
+00:00:42.600 --> 00:00:45.915
+In both files, the second
+observation is missing.
+
+00:00:47.470 --> 00:00:48.765
+In the first file,
+
+00:00:48.810 --> 00:00:51.105
+the one thing we can check is false.
+
+00:00:51.510 --> 00:00:54.065
+That settles it. The claim is false.
+
+00:00:55.920 --> 00:00:58.255
+Change that one fact to true,
+
+00:00:58.300 --> 00:01:01.875
+and now we really do need
+the missing observation.
+
+00:01:04.220 --> 00:01:07.215
+My assistant called both cases unresolved.
+
+00:01:09.720 --> 00:01:11.995
+We tried 24 pairs like that.
+
+00:01:12.040 --> 00:01:16.895
+It cited enough evidence
+on both sides every time.
+
+00:01:18.480 --> 00:01:20.415
+How many pairs did it get right?
+
+00:01:22.320 --> 00:01:23.715
+Zero.
+
+00:01:24.805 --> 00:01:27.840
+I'd been checking if my assistant
+could find the evidence.
+
+00:01:28.245 --> 00:01:30.320
+Now I check what it does with it.

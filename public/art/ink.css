@@ -185,3 +185,10 @@ article ul{padding-left:1.2em}article li{overflow-wrap:anywhere;margin:7px 0}
 @media(max-width:880px){.ft-nemotron .exhibit>div:first-child{padding-top:0}}
 @media(max-width:680px){.variants button{font-size:13px}}
 
+
+.short{display:inline-block;font-size:15px;letter-spacing:-.015em;margin:14px 0 0;font-weight:680;color:var(--red)}
+.film-controls{display:flex;align-items:center;gap:22px;padding:12px 16px 0;font-size:14px}
+.film-controls button{border:1px solid #a29f98;padding:6px 12px}
+.film-controls button[aria-pressed=true]{background:var(--sun);color:var(--night)}
+video::cue{font:620 1.1em Public, sans-serif;color:white;background:#000e}
+@media(max-width:560px){.film-controls{font-size:12px}.film-controls button{padding:5px}.topline b{font-size:10px}}

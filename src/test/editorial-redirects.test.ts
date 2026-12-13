@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import { Route as Root } from "../routes/index";
 import { Route as Methods } from "../routes/methods-reader";
 import { Route as Assay } from "../routes/assay-lab";
+import { Route as Comic } from "../routes/comic";
+import { Route as ComicV2 } from "../routes/comic-v2";
+import { Route as LabComic } from "../routes/lab-comic";
 
 describe("Editorial document redirects", () => {
   it("redirects the framework root to the actual Methods Reader document", () => {
@@ -19,6 +22,9 @@ describe("Editorial document redirects", () => {
   it.each([
     [Methods, "/methods-reader/index.html"],
     [Assay, "/assay-lab/index.html"],
+    [Comic, "/comic/index.html"],
+    [ComicV2, "/comic-v2/index.html"],
+    [LabComic, "/lab-comic/index.html"],
   ])("preserves the anchor and search when redirecting an article alias", (route, href) => {
     const beforeLoad = route.options.beforeLoad;
     expect(beforeLoad).toBeDefined();

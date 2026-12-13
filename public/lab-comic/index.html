@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#141413">
+  <meta name="description" content="A midnight photograph, two desk lamps and a detective with a bill to settle. A short India Ink mystery from Assay Lab.">
+  <title>Lights Out · Assay Lab</title>
+  <link rel="stylesheet" href="comic.css">
+</head>
+<body id="top">
+<main class="reel" aria-labelledby="title">
+  <header class="mast">
+    <strong><i class="star" aria-hidden="true"></i>Assay Lab</strong>
+    <span class="edition">An India Ink mystery</span>
+    <a href="../assay-lab/index.html">Read the study <span aria-hidden="true">→</span></a>
+  </header>
+  <div class="sheet first">
+    <div class="folio" aria-hidden="true"><strong>Assay Lab</strong> An India Ink mystery <b>1 / 2</b></div>
+    <div class="scene cover">
+      <div class="drawing nw"><img src="../art/darkroom.webp" fetchpriority="high" alt="I raise my camera. In the lens, a yellow lamp. Under the brim of my fedora, one watchful eye."></div>
+      <h1 id="title"><img src="lights-out.svg" alt="Lights Out"></h1>
+      <p class="box low right">My landlord likes to count things.</p>
+    </div>
+    <div class="strip rent">
+      <div class="scene landlord">
+        <div class="drawing nw"><img src="../art/overdue.webp" alt="My landlord hands me a bill and holds up two fingers."></div>
+        <p class="box low right">Especially my money.</p>
+      </div>
+      <div class="scene office">
+        <div class="drawing ne"><img src="../art/overdue.webp" alt="Two matching brass lamps stand at opposite ends of my desk."></div>
+        <p class="box high left">He billed me for leaving <em>both</em> lamps on at midnight.</p>
+      </div>
+    </div>
+    <div class="strip reader">
+      <div class="scene typer">
+        <div class="drawing ne"><img src="../art/darkroom.webp" alt="On my desk, a typewriter with one yellow key sits between two stacks of files."></div>
+        <p class="box high left">I had a new assistant.</p>
+        <p class="box low right"><em>V3C.</em> A language model.</p>
+      </div>
+      <div class="scene cells">
+        <div class="drawing sw"><img src="../art/overdue.webp" alt="Two prints show the shapes of cells, their centers picked out in yellow."></div>
+        <p class="box low right">At the lab, it checked claims against cell records. It had quite a résumé.</p>
+      </div>
+    </div>
+    <div class="strip resume">
+      <section class="scene ticket" aria-labelledby="pairs">
+        <h2 id="pairs">Cell Painting <span>Pairs passed</span></h2>
+        <dl>
+          <div><dt>Qwen3-8B <span>Base model</span></dt><dd>2 <small>of 192</small></dd></div>
+          <div><dt>V3C <span>After training</span></dt><dd><mark>191</mark> <small>of 192</small></dd></div>
+        </dl>
+        <p>The lab reused a test. A pair passed only with the right verdict and proof for both cases.</p>
+      </section>
+      <div class="scene darkroom">
+        <div class="drawing sw"><img src="../art/darkroom.webp" alt="Under a red safelight I study a fresh print. More photographs hang from a line."></div>
+        <p class="box low right">So I tried a different test. I made two versions of the same night.</p>
+      </div>
+    </div>
+  </div>
+  <div class="sheet second">
+    <div class="folio" aria-hidden="true"><strong>Assay Lab</strong> Lights Out <b>2 / 2</b></div>
+    <section class="proofs" aria-labelledby="claim">
+      <header>
+        <p>Same claim in both files.</p>
+        <h2 id="claim"><em>Both</em> lamps were on at midnight.</h2>
+        <p>I left the right lamp out of both shots.</p>
+      </header>
+      <div class="prints" id="negatives">
+        <figure>
+          <div class="photo unlit"><img src="../art/midnight.webp" alt="In the first photograph the left lamp is dark."></div>
+          <figcaption>
+            <h3><span>A</span> Left lamp <mark>off</mark></h3>
+            <p>V3C verdict</p>
+            <b>Unresolved</b>
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="photo lit"><img src="../art/midnight.webp" alt="In the second photograph the left lamp casts a bright pool of yellow light."></div>
+          <figcaption>
+            <h3><span>B</span> Left lamp <mark>on</mark></h3>
+            <p>V3C verdict</p>
+            <b>Unresolved</b>
+          </figcaption>
+        </figure>
+      </div>
+      <a href="#answer" class="question">Which photo gets me off the hook? <span aria-hidden="true">↓</span></a>
+    </section>
+    <div class="strip resolve" id="answer" tabindex="-1">
+      <div class="scene chain">
+        <div class="drawing se"><img src="../art/darkroom.webp" alt="My gloved fingers close around the lamp’s chain."></div>
+        <p class="box high right"><b>B</b> leaves it open. Maybe the other lamp was on.</p>
+        <p class="box low left yellow"><b>A</b> settles it. One light out makes his claim false.</p>
+      </div>
+      <section class="scene results" aria-labelledby="counts">
+        <h2 id="counts">A separate test <span>24 fictional pairs</span></h2>
+        <p>Both conditions had to hold. One observation was missing. V3C left all 48 cases unresolved.</p>
+        <dl>
+          <div><dt>Pairs with enough evidence cited in both cases</dt><dd>24<small>/24</small></dd></div>
+          <div><dt>Pairs with both verdicts correct</dt><dd>0<small>/24</small></dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="scene mail">
+      <div class="drawing se"><img src="../art/overdue.webp" alt="Trench coat buttoned against the rain, I slip a yellow envelope into a mailbox."></div>
+      <p class="box high right">I sent my landlord print A.</p>
+      <p class="box low right yellow">And a bill for the photograph.</p>
+    </div>
+    <footer>
+      <a class="study" href="../assay-lab/index.html#example">What else did the lab find? <strong>Read Assay Lab <span aria-hidden="true">→</span></strong></a>
+      <div class="source">
+        <p>The detective and her lamps are fictional. They illustrate how V3C answered on one rule in Assay Lab’s missing-observation test. The counts come from the study. The model never saw these photographs.</p>
+        <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      </div>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

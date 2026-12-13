@@ -2,11 +2,11 @@
   "source": "code-archive",
   "capabilities": [
     {
-      "capability": "Two illustrated static research articles and bundled art/fonts/licenses",
-      "source": "india-ink-articles.zip",
-      "outcome": "Preserve original bytes in public with direct page paths",
-      "status": "verified",
-      "next_action": null
+      "capability": "Two illustrated research articles, three comics with a source-notes page, two films with captions, and bundled art/fonts/licenses",
+      "source": "india-ink-edition.zip (supersedes india-ink-articles.zip)",
+      "outcome": "Preserve original bytes in public with direct page paths and clean-path redirects",
+      "status": "partial",
+      "next_action": "art/reader.mp4 (10.4 MB) exceeds the per-file save limit and is held out; user to choose hosting or supply a smaller file"
     },
     {
       "capability": "External services, accounts and publishing",
@@ -17,7 +17,7 @@
     }
   ],
   "verification": {
-    "archive_files": 10,
+    "archive_files": 54,
     "byte_identical_public_and_production": true,
     "preview_browser": "passed",
     "built_worker_local_browser": "passed with test-only filesystem asset binding",
@@ -27,13 +27,16 @@
       390
     ],
     "interactions": [
-      "both ceiling switches on/off",
-      "all selectable columns and deselection",
+      "both score switches on/off",
+      "three reading buttons and deselection",
       "top links and browser history",
-      "anchors and current section",
-      "root and extensionless redirects with reload"
+      "all comic links, asterisk footnote and six-credit toggle",
+      "returns from each comic to its article",
+      "films open only on request (147 s and 94 s), captions toggle",
+      "root and extensionless redirects with reload for five paths"
     ],
     "external_requests": "none observed",
-    "publishing": "not performed"
+    "publishing": "not performed",
+    "files_saved_in_project": 53
   }
 }
