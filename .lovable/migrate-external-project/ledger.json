@@ -3,10 +3,10 @@
   "capabilities": [
     {
       "capability": "Two illustrated research articles, three comics with a source-notes page, two films with captions, and bundled art/fonts/licenses",
-      "source": "india-ink-edition.zip (supersedes india-ink-articles.zip)",
+      "source": "india-ink-edition.zip plus the nine-file play-desk.zip patch (smaller reader.mp4, playable cases)",
       "outcome": "Preserve original bytes in public with direct page paths and clean-path redirects",
-      "status": "partial",
-      "next_action": "art/reader.mp4 (10.4 MB) exceeds the per-file save limit and is held out; user to choose hosting or supply a smaller file"
+      "status": "verified",
+      "next_action": null
     },
     {
       "capability": "External services, accounts and publishing",
@@ -17,7 +17,7 @@
     }
   ],
   "verification": {
-    "archive_files": 54,
+    "archive_files": 60,
     "byte_identical_public_and_production": true,
     "preview_browser": "passed",
     "built_worker_local_browser": "passed with test-only filesystem asset binding",
@@ -33,10 +33,12 @@
       "all comic links, asterisk footnote and six-credit toggle",
       "returns from each comic to its article",
       "films open only on request (147 s and 94 s), captions toggle",
-      "root and extensionless redirects with reload for five paths"
+      "root and extensionless redirects with reload for five paths",
+      "Play as the investigator: both cases, verdicts, restart, study links, back, keyboard only, 320-390px",
+      "/play and /play/ redirects keeping hash and query"
     ],
     "external_requests": "none observed",
     "publishing": "not performed",
-    "files_saved_in_project": 53
+    "files_saved_in_project": 60
   }
 }
