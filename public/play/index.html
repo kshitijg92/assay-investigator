@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b0b0a">
+<title>Play as the investigator · Assay Investigator</title>
+<link rel="stylesheet" href="../art/ink.css"><link rel="stylesheet" href="desk.css"><script defer src="desk.js"></script></head>
+<body><header class="wrap"><a id="home" class="brand" href="../methods-reader/index.html"><svg viewBox="0 0 40 40" class="star" fill="none" stroke="currentColor" stroke-width="6" aria-hidden="true"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"/></svg>Assay Investigator</a>
+<nav aria-label="Case files"><a href="#paper" id="link-paper"><i>01</i>The Second Line</a><a href="#lamps" id="link-lamps"><i>02</i>Lights Out</a></nav>
+<button id="sound" aria-pressed="false">Sound off</button></header>
+<main class="wrap">
+<noscript>Open the <a href="../methods-reader/index.html">Methods Reader</a> and <a href="../assay-lab/index.html">Assay Lab</a> articles to read the evidence without scripts.</noscript>
+<div id="stage"></div>
+<div class="bottom"><a id="study" href="../methods-reader/index.html">← Back to the study</a><span>Recorded comparisons &nbsp; / &nbsp; No live inference</span><button id="reset">Restart case ↻</button></div>
+</main>
+<template id="paperCase">
+<section class="spread">
+<div class="brief"><div class="drawing paperart" role="img" aria-label="A pen hovers over the research ledger."></div>
+<span class="tag">01 &nbsp; / &nbsp; The Second Line</span>
+<h1>What goes in<br>the <em>ledger?</em></h1>
+<p>Your archive already holds the earlier studies. A new paper lists four measurements. Enter every result the authors measured for this study. Leave out anything they quoted.</p>
+</div>
+<div class="desk">
+<div class="kicker">Evidence &nbsp; / &nbsp; Journal extract</div>
+<h2>Four numbers. One row.</h2>
+<p>Each column reports the same compound in a different cell line. Select all the new measurements.</p>
+<fieldset class="entries"><legend>Table 3 &nbsp; / &nbsp; Romidepsin (µM)</legend>
+<div id="options"></div></fieldset>
+<details id="clue"><summary><b aria-hidden="true">✱</b> Read the footnote <span></span></summary>
+<p>The authors attribute the measurements in the first three columns to earlier studies.</p>
+</details>
+<div class="file"><button class="button" id="commit">File my entry <span>→</span></button>
+<span id="count" role="status">No columns selected</span></div>
+<p class="fine">Adapted from <a target="_blank" rel="noreferrer" href="https://doi.org/10.3390/jpm11111075">Tsuchiya et al., Table 3 (2021)</a> under <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The labels are shortened and the note is paraphrased.</p>
+</div></section></template>
+<template id="lampCase">
+<section class="spread">
+<div class="brief"><div class="drawing labart" role="img" aria-label="The investigator’s camera catches a lamp reflected in its lens."></div>
+<span class="tag">02 &nbsp; / &nbsp; Lights Out</span>
+<h1>Was the bill<br><em>fair?</em></h1>
+<p>The landlord charged you for leaving <strong>both lamps on at midnight</strong>. You have two possible versions of that night. In each, the camera caught only the left lamp.</p>
+</div>
+<div class="desk">
+<div class="kicker">Evidence &nbsp; / &nbsp; Two alternate nights</div>
+<h2>Were both lamps on?</h2>
+<p>Open each print. Decide what it proves about the landlord’s claim. The other lamp is outside the frame.</p>
+<div class="prints" id="options"></div>
+<div class="file"><button class="button" id="commit">File both verdicts <span>→</span></button>
+<span id="count" role="status"></span></div>
+<p class="fine">These photographs illustrate a rule from the Assay Lab test. The model saw fictional records. The lamps are a visual analogy.</p>
+</div></section></template>
+<template id="debrief">
+<section class="spread review">
+<div class="brief">
+<div class="drawing" role="img"></div><span class="tag" id="verdict"></span><h1 tabindex="-1" id="answer"></h1><p id="why"></p>
+</div>
+<div class="desk">
+<div class="kicker">Compare &nbsp; / &nbsp; Recorded results</div>
+<h2 id="what"></h2>
+<div id="report"></div>
+<p id="context"></p>
+<div class="file"><a class="button" id="next"></a><a class="study" id="caseArticle">Read the study →</a></div>
+<p class="fine" id="limit"></p>
+</div></section></template>
+</body></html>
