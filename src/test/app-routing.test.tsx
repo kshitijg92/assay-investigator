@@ -15,7 +15,7 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 
-  it.each(["/methods-reader", "/assay-lab", "/comic", "/comic-v2", "/lab-comic", "/play"])("matches the article alias %s", (path) => {
+  it.each(["/index.html", "/methods-reader", "/assay-lab", "/notebook", "/play", "/films", "/the-footnote", "/the-missing-page", "/ink-samples", "/comic", "/comic-v2", "/lab-comic"])("matches the article alias %s", (path) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(path).at(-1)?.routeId).toBe(path);
   });

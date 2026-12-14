@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 312" role="img" aria-labelledby="title">
+<title id="title">The Footnote</title>
+<!-- Hand-cut capitals. Irregular baselines and cuts echo the ink of the panels. -->
+<defs>
+ <path id="E" d="M2 1 59 0 59 21 27 22 27 39 53 38 52 58 26 59 26 80 58 79 57 100 0 101Z"/>
+ <path id="N" d="M0 0 26 1 46 57 44 0 67 -1 66 100 42 100 21 44 23 99 1 100Z"/>
+ <g id="head">
+   <path d="M4 23 117 26 117 30 80 30 98 32 34 35 112 35 112 38 0 41Z"/>
+   <g transform="translate(132 1) scale(.53 .5)">
+    <path d="M1 0H76L75 23 51 24 50 99 23 101 24 23 0 24Z"/>
+    <path d="M82 1 109 0 109 37H128L129 0H156L155 100 128 101 128 59 108 60 108 100H81Z"/>
+    <use href="#E" x="166"/>
+   </g>
+   <path d="M262 25 384 21 382 27 349 27 380 29 306 33 376 35 261 39Z"/>
+ </g>
+ <path id="F" d="M2 1 63 0 62 22 28 22 28 42 56 41 55 62 28 62 27 100 0 101Z"/>
+ <path id="O" fill-rule="evenodd" d="M35 -3Q70 -3 70 28V72Q70 102 35 102 0 102 0 71V29Q0 -3 35 -3 M35 17Q27 17 27 26V76Q27 84 35 84T43 76V26Q43 17 35 17"/>
+ <path id="T" d="M1 0H76L75 23 51 24 50 99 23 101 24 23 0 24Z"/>
+ <g id="foot"><use href="#F"/><use href="#O" x="69"/><use href="#O" x="146"/><use href="#T" x="222"/></g>
+ <g id="note"><use href="#N"/><use href="#O" x="74"/><use href="#T" x="150"/><use href="#E" x="233"/></g>
+ <pattern id="wear" patternUnits="userSpaceOnUse" width="90" height="66">
+  <path fill="#060606" d="M1 7l8 -3 -2 2ZM50 25l12 -4 -7 4ZM25 60l3 -2 -1 2ZM70 43l7 -2 -6 3ZM38 8l3 -3v2ZM17 36l6 -4 -3 3ZM32 42h2l-1 2ZM43 51l3 -2 -1 2Z"/>
+  <path fill="#050505" d="M18 12l1 2h-2ZM57 59h1v2h-1ZM84 13h2v1h-2ZM5 26h2v1h-2ZM68 4h2v1h-2ZM38 31h1v2h-1Z"/>
+ </pattern>
+</defs>
+<g transform="matrix(.98 -.06 -.135 .99 43 29)">
+ <g fill="#fffdf5">
+  <use href="#head" transform="translate(15 -1)"/>
+  <use href="#foot" transform="translate(6 58) scale(1.38 1)"/>
+ </g>
+ <g transform="translate(5 168) scale(1.05 1.11)">
+  <use href="#note" fill="#ffe414"/>
+  <use href="#note" fill="url(#wear)" opacity=".55"/>
+ </g>
+ <use href="#foot" transform="translate(6 58) scale(1.38 1)" fill="url(#wear)" opacity=".7"/>
+ <path fill="#ef3721" transform="translate(373 221) rotate(-8)" d="M-12 -52H12L10 -16 41 -35 52 -15 22 0 52 16 41 36 10 16 12 52H-12L-10 16 -41 35 -52 15 -21 0 -52 -16 -41 -36 -10 -16Z"/>
+</g>
+</svg>

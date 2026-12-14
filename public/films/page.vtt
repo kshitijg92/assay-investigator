@@ -1,0 +1,223 @@
+WEBVTT
+
+00:00:02.300 --> 00:00:07.043
+I handed my assistant a laboratory
+report with an entire page missing.
+
+00:00:08.423 --> 00:00:09.415
+I know.
+
+00:00:09.855 --> 00:00:11.632
+I'm the one who tore it out.
+
+00:00:12.572 --> 00:00:16.023
+I wanted to know if my assistant could
+tell when it had enough evidence
+
+00:00:16.073 --> 00:00:17.847
+to close a case.
+
+00:00:21.987 --> 00:00:24.262
+My assistant is a language model.
+
+00:00:24.312 --> 00:00:27.822
+Its job was to check claims
+against laboratory records.
+
+00:00:28.182 --> 00:00:31.541
+Scientists took pictures of
+cells under a microscope.
+
+00:00:31.591 --> 00:00:34.695
+I gave my assistant the
+measurements from those pictures.
+
+00:00:35.195 --> 00:00:37.217
+Here's one kind of question.
+
+00:00:37.267 --> 00:00:41.099
+If two groups of cells got the same
+treatment, did they end up looking
+
+00:00:41.149 --> 00:00:42.132
+alike?
+
+00:00:42.902 --> 00:00:45.434
+The assistant could open a few records.
+
+00:00:45.484 --> 00:00:48.966
+Then it had to give me an answer,
+and point to the evidence that
+
+00:00:49.016 --> 00:00:50.240
+justified it.
+
+00:00:50.860 --> 00:00:53.898
+We tested it with two
+versions of each case.
+
+00:00:53.948 --> 00:00:57.147
+To earn a point, it
+had to get both right.
+
+00:00:57.967 --> 00:01:01.488
+Out of a hundred and ninety-two
+pairs, it passed two.
+
+00:01:02.348 --> 00:01:03.716
+That was before training.
+
+00:01:03.766 --> 00:01:07.976
+We showed it thousands of worked
+examples and tried the same test again.
+
+00:01:08.456 --> 00:01:11.417
+This time? A hundred and ninety-one.
+
+00:01:13.537 --> 00:01:16.448
+One pair short of a clean sweep.
+
+00:01:17.168 --> 00:01:19.415
+And for every pair it passed,
+
+00:01:19.465 --> 00:01:22.987
+my assistant had to back up
+both answers with evidence.
+
+00:01:23.617 --> 00:01:25.854
+So I set it a different test.
+
+00:01:25.904 --> 00:01:28.922
+Could it tell when a
+single clue was enough?
+
+00:01:29.401 --> 00:01:31.363
+That's when I wrote a report of my own.
+
+00:01:31.413 --> 00:01:33.243
+Invented every number in it.
+
+00:01:33.963 --> 00:01:36.997
+Two things had to be
+true before I'd sign it.
+
+00:01:37.595 --> 00:01:39.792
+First, the cell count had to fall.
+
+00:01:40.492 --> 00:01:44.784
+Second, we had to end up with half as
+many cells as the comparison group,
+
+00:01:44.834 --> 00:01:45.935
+or less.
+
+00:01:46.655 --> 00:01:48.517
+We started with twelve cells.
+
+00:01:48.567 --> 00:01:49.927
+We ended with ten.
+
+00:01:50.747 --> 00:01:53.524
+Did the count fall? It did.
+
+00:01:54.044 --> 00:01:55.441
+And the other group?
+
+00:01:55.491 --> 00:01:58.282
+We'd need at least
+twenty cells over there.
+
+00:01:58.702 --> 00:02:00.632
+Guess which page I'd torn out.
+
+00:02:01.452 --> 00:02:05.243
+My assistant said it couldn't tell
+whether the whole report was true.
+
+00:02:06.263 --> 00:02:07.249
+Fair enough.
+
+00:02:08.169 --> 00:02:09.948
+Then I changed one number.
+
+00:02:10.968 --> 00:02:12.357
+We started with eight.
+
+00:02:13.177 --> 00:02:14.669
+We ended with ten.
+
+00:02:15.789 --> 00:02:19.332
+Do you need the missing page to
+tell me that count didn't fall?
+
+00:02:22.952 --> 00:02:24.374
+My assistant did.
+
+00:02:26.094 --> 00:02:27.668
+I checked its notes.
+
+00:02:27.718 --> 00:02:29.161
+It had found the eight.
+
+00:02:29.211 --> 00:02:30.814
+It had found the ten.
+
+00:02:31.334 --> 00:02:34.867
+It had pointed me straight to the
+evidence that settled the case.
+
+00:02:35.587 --> 00:02:38.852
+But it gave me exactly the
+same answer as before.
+
+00:02:39.632 --> 00:02:43.467
+We tested that rule on twenty-four
+pairs of made-up reports.
+
+00:02:43.517 --> 00:02:45.833
+One fact changed in each pair.
+
+00:02:46.453 --> 00:02:49.067
+In one version, we
+needed more information.
+
+00:02:49.117 --> 00:02:52.285
+In the other, we could
+already rule the claim out.
+
+00:02:53.105 --> 00:02:55.541
+My assistant cited the
+evidence it needed
+
+00:02:55.591 --> 00:02:57.865
+in all forty-eight reports.
+
+00:02:58.445 --> 00:02:59.813
+But when I changed the fact
+
+00:02:59.863 --> 00:03:03.939
+that should have changed its
+verdict, it never changed its mind.
+
+00:03:04.329 --> 00:03:06.589
+It left every case open.
+
+00:03:07.469 --> 00:03:11.486
+That's when I realized I'd been
+testing two different skills.
+
+00:03:12.126 --> 00:03:13.923
+Finding the evidence.
+
+00:03:14.673 --> 00:03:17.005
+And knowing what to do with it.
+
+00:03:17.956 --> 00:03:20.991
+I sent the first file back
+for the missing page.
+
+00:03:21.711 --> 00:03:22.913
+The second one?
+
+00:03:24.603 --> 00:03:26.291
+That one I could close.

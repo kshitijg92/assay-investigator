@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="en" class="theme-r">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A model can change its next question and still follow a rule it learned by heart. We ran four studies to find out when a familiar rule helps and when it leads a model astray.">
+<meta name="theme-color" content="#f9f8f2">
+<meta property="og:title" content="Can we isolate what models learned about memory, sequential decisions, prediction and resource allocation?">
+<meta property="og:description" content="A model can change its next question and still follow a rule it learned by heart. We ran four studies to find out when a familiar rule helps and when it leads a model astray.">
+<meta property="og:type" content="article">
+<meta name="referrer" content="no-referrer">
+<title>Can we isolate what models learned about memory, sequential decisions, prediction and resource allocation? · Research notebook</title>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="../publication/style.css">
+<script defer src="../publication/read.js"></script>
+<style>#headline{max-width:25ch;font-size:clamp(42px,5.48vw,86px);line-height:1.01;letter-spacing:-.04em;text-wrap:pretty}
+#report h2,#report h3{text-wrap:pretty}
+@media (max-width:620px){#headline{font-size:clamp(32px,9.1vw,46px);line-height:1.045;max-width:100%}#cover .deck{margin-top:18px;font-size:clamp(17px,4.8vw,19px)}}
+@media print{#headline{font-size:34pt}}
+.demo,.switch-plot{margin:32px 0;padding:clamp(17px,3vw,32px);font:430 16px/1.5 var(--body);background:#fffefa;border:1px solid var(--hair)}
+.demo-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:18px;line-height:1.28}
+.demo-head button{background:var(--dark);color:white;border:none;font-size:14px;font-weight:540;padding:11px 15px}
+.demo-head button:hover,.demo-head button[aria-pressed="true"]{background:var(--track)}
+.story .demo p{margin:12px 0 0;font:420 16px/1.5 var(--body);color:var(--inksoft)}
+.sign-demo,.loss-demo{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:10px;margin:21px 0}
+.sign-demo>div,.loss-demo>span{background:var(--dust);padding:18px 9px}
+.sign-demo b,.loss-demo span{font-size:14px;display:block}
+.board{display:grid;grid-template-columns:repeat(2,44px);gap:5px;justify-content:center;margin:15px auto}
+.board i{padding:3px;background:#fff;font:500 22px/1.45 var(--mono);color:#47635b;border-radius:2px}
+.board i.third{box-shadow:inset 0 0 0 1.5px var(--green)}
+.board i.fourth{background:var(--track);color:white}
+.outcome{font:530 22px/1.2 var(--serif);color:var(--green)}
+.demo output,.loss-demo b{display:block;color:var(--track);font:520 32px/1.2 var(--serif);font-variant-numeric:lining-nums tabular-nums;padding-top:7px}
+.slider-demo label{display:block;font-size:14px;margin:18px 0 1px}
+.slider-demo input{width:100%;accent-color:var(--track);min-height:36px;margin:0;cursor:pointer}
+.slider-demo input:disabled{cursor:default}
+.demo figcaption,.switch-plot figcaption{border-top:1px solid var(--hair);margin-top:19px;padding-top:13px;color:var(--quiet);font:420 14px/1.5 var(--body)}
+.switch-plot .mini-title{font:530 23px/1.18 var(--serif);margin:1px 0 21px}
+.comparator+.comparator{margin-top:23px}
+.comparator>div:first-child{display:flex;align-items:baseline;justify-content:space-between;gap:4px 14px;flex-wrap:wrap;margin-bottom:10px;color:var(--green)}
+.comparator.risk>div:first-child{color:var(--rust)}
+.comparator>div:first-child span{font-size:13px;color:var(--quiet)}
+.seedrow{display:grid;grid-template-columns:4.2em 1fr 6em;align-items:center;gap:10px;font:500 14px/1.5 var(--mono);margin:6px 0}
+.seedrow>b{font-weight:500;text-align:right}
+.seedrow>i,.seedrow>i>i{display:block;background:var(--dust);height:14px;width:100%}
+.seedrow>i>i{background:var(--green)}
+.risk .seedrow>i>i{background:var(--rust)}
+@media (max-width:650px){
+.sign-demo b{min-height:3em;text-wrap:balance}
+.sign-demo>div,.loss-demo>span{padding:13px 4px}
+.sign-demo b,.loss-demo span{font-size:13px}
+.board{grid-template-columns:repeat(2,34px)}
+.board i{font-size:19px}
+.outcome{font-size:19px}
+.seedrow{font-size:12px;gap:5px;grid-template-columns:4em 1fr 5.7em}
+.demo-head b{font-size:17px}
+.story .demo p{font-size:15px}
+.demo,.switch-plot{margin:25px -6px}
+}
+#report{--dark:var(--black);--track:var(--red);--rust:var(--red);--green:#365951;--dust:#eae6db;--hair:var(--line);--inksoft:#423d36;--body:var(--sans);--quiet:var(--dim)}
+#report .table-wrap{overflow-x:auto;margin:1.4em 0 .8em;font:450 16px/1.45 var(--sans);letter-spacing:-.01em}
+#report .table-wrap table{border-collapse:collapse;width:100%;text-align:left}
+#report .table-wrap :is(th,td):not(:first-child){text-align:right}
+#report .table-wrap .win td{font-weight:670;background:#f6ebbf}
+#report .table-wrap .win td:first-child{padding-left:6px}
+#report .fine{font:440 14px/1.5 var(--sans);letter-spacing:0;color:var(--dim)}
+#report .bundle{display:flex;align-items:center;justify-content:space-between;padding:17px 21px;margin:1.35em 0;gap:10px;border-block:1px solid var(--line);font:450 16px/1.5 var(--sans);text-decoration:none;background:#fffdf6;letter-spacing:-.01em}
+#report .bundle:hover{background:#f6eca5}
+#report .bundle b{color:var(--red);font-weight:690}
+#report .bundle div span{display:block}
+#report .bundle .arrow{flex:none}
+#report pre{padding:14px;background:#eee8da;font:14px/1.6 var(--mono);overflow:auto}
+#report .demo,#report .switch-plot{letter-spacing:0}
+#report .demo-head button{cursor:pointer}
+#report .demo-head b{flex:1 1 185px}
+#report .caption-index{color:var(--red);font:500 12px/1.5 var(--mono);letter-spacing:.045em;text-transform:uppercase;padding-right:9px}
+#report .demo figcaption,#report .switch-plot figcaption{font-family:var(--sans)}
+#report .detail{overflow-wrap:anywhere}
+#cover .jacket img{object-position:50% 50%}
+.notebook-skip{margin:16px 0 0;font:540 15px/1.4 var(--sans)}
+.notebook-skip a{color:var(--red);text-decoration:none}
+.notebook-skip a:hover{text-decoration:underline}
+@media print{.notebook-skip{display:none}}
+@media(max-width:650px){
+ #report .table-wrap{font-size:13px;line-height:1.4}
+ #report .table-wrap :is(td,th){padding:9px 4px;overflow-wrap:break-word}
+ #report .table-wrap th:first-child{min-width:0}
+ #report .demo-head button{font-size:14px}
+ #report .bundle{padding:13px 10px}
+ #cover .jacket img{height:clamp(174px,50vw,255px)}
+ #cover .cap{font-size:clamp(10px,2.68vw,12px);gap:6px;letter-spacing:0}
+ #cover .cap i{width:12px}
+}
+@media(max-width:370px){#report .table-wrap{font-size:12px} .actions a{font-size:14px}}
+
+#report>.skim{display:none}
+@supports selector(:has(*)){
+ @media screen{
+  #report>.skim{display:flex;align-items:center;gap:.6em;width:fit-content;padding:9px 0;margin:0 0 19px;cursor:pointer;font:550 14px/1.4 var(--sans);color:var(--dim);background:var(--paper)}
+  #report>.skim input{margin:0;width:17px;height:17px;accent-color:var(--red);cursor:pointer}
+  #report>.skim:hover,#report>.skim:focus-within{color:var(--red)}
+  #report:has(>#skim-switch input:checked)>.skim{position:sticky;top:0;z-index:3;width:100%;color:var(--red);box-shadow:0 1px var(--line)}
+  #report:has(>#skim-switch input:checked)>:not(section,.skim),
+  #report:has(>#skim-switch input:checked)>section>:not(h2,h3,.tldr){display:none}
+  #report:has(>#skim-switch input:checked)>section,
+  #report:has(>#skim-switch input:checked)>section>:is(h2,h3){scroll-margin-top:40px}
+  #report:has(>#skim-switch input:checked)>section+section{margin-top:1.55em}
+ }
+}
+
+/* Reading layout. The anthology supplies all three typefaces. */
+@media screen {
+  body.article {--serif:Newsreader,Georgia,'Times New Roman',serif}
+  #cover {padding-top:clamp(36px,3.7vw,62px)}
+  #cover .cap {margin-bottom:clamp(18px,1.5vw,24px)}
+  #cover #headline {font:480 clamp(42px,5.2vw,82px)/1.07 var(--serif);font-optical-sizing:auto;letter-spacing:-.032em;max-width:100%}
+  #cover .deck {margin-top:clamp(14px,1.25vw,20px);max-width:72ch;font:420 clamp(18px,1.48vw,24px)/1.46 var(--sans);letter-spacing:-.017em;color:#302f2a}
+  #cover .byline {margin-top:21px;letter-spacing:.005em}
+  #cover .jacket {margin-top:clamp(20px,1.9vw,32px)}
+  #cover .actions {padding-block:14px}
+  #cover .notebook-skip {margin-top:9px;border-bottom:1px solid var(--line)}
+  .notebook-skip a {display:inline-flex;align-items:center;min-height:44px}
+
+  /* Keep the active item and its number in their own column. */
+  .rail h2 {min-height:43px;display:flex;align-items:center;padding:0;margin-bottom:9px}
+  .rail a {display:grid;grid-template-columns:2.36em 1fr;align-items:baseline;line-height:1.38;padding-block:9px}
+  .rail .number {position:relative;margin:0;padding-left:1.14em}
+  .rail a[aria-current] .number::before {position:absolute;left:0}
+  .rail a:hover:not([aria-current]) {font-weight:inherit;text-decoration:underline;text-decoration-thickness:1px}
+  #report>.skim {width:100%;min-height:43px;margin:0 0 clamp(24px,2.25vw,36px);box-shadow:0 1px var(--line);padding:8px 0}
+  #report>.skim input {width:18px;height:18px}
+  #report>section:first-of-type {scroll-margin-top:62px}
+  #report:has(>#skim-switch input:checked)>section>h2 {font-size:clamp(28px,2.48vw,38px);margin-bottom:.38em}
+  #report:has(>#skim-switch input:checked)>section+section {margin-top:1.3em}
+
+  /* Main narrative, findings and margin notes. */
+  #report {font:410 clamp(21px,1.62vw,23px)/1.53 var(--serif);letter-spacing:0;color:#201f1b;font-variant-numeric:lining-nums}
+  #report>section>h2 {color:var(--black);font:480 clamp(35px,3.06vw,48px)/1.1 var(--serif);letter-spacing:-.03em;margin-bottom:.46em}
+  #report>section>h3 {line-height:1.22;margin:1.66em 0 .68em}
+  #report>section>p {text-wrap:pretty}
+  #report>section>.first {font-size:1.08em;line-height:1.46}
+  #report .first::first-letter {font-size:3.15em;line-height:.84;padding:9px .1em 0 0}
+  #report :is(p,li) a {text-decoration-thickness:1px;text-underline-offset:.16em}
+  #report .brief.tldr {font-weight:455;letter-spacing:-.01em;line-height:1.51;margin-bottom:1.5em}
+  #report .brief.tldr strong {margin-bottom:.4em}
+  #report .brief:not(.tldr) {border-color:var(--line);color:var(--dim);font-size:16px}
+  #report .brief:not(.tldr) strong {color:var(--dim)}
+  #report .detail summary {min-height:52px;line-height:1.38}
+  #report .detail summary::after {flex:none}
+
+  /* Shared caption gutter and flat comparison tables. */
+  #report figure>figcaption:is(.tip,.caption), #report :is(.demo,.switch-plot)>figcaption {
+    display:block;padding-inline-start:80px;
+    color:var(--dim);font:440 clamp(14px,1.06vw,15px)/1.5 var(--sans);letter-spacing:0
+  }
+  #report figure>figcaption :is(.fig-label,.keyline,.caption-index) {font:500 12px/1.45 var(--mono);color:var(--red);margin:0;padding:0;letter-spacing:.055em;white-space:nowrap;float:left;margin-left:-80px;padding-top:2px}
+  #report :is(.pair-stats,.count-box,.arc-delta) caption,
+  #report .demo-head>b,#report .mini-title {font:510 clamp(22px,1.93vw,27px)/1.2 var(--serif);letter-spacing:-.02em;text-wrap:pretty}
+  #report :is(.pair-stats,.count-box,.arc-delta) caption {margin-bottom:13px}
+  #report .demo-head {gap:12px 20px}
+  #report .demo-head button {min-height:44px}
+  #report #platforms table {width:100%;border-collapse:collapse;font:440 clamp(14px,1.12vw,16px)/1.52 var(--sans);letter-spacing:-.005em}
+  #report #platforms :is(th,td) {text-align:left;vertical-align:top;padding-block:14px}
+  #report #platforms a {color:var(--red);text-decoration-thickness:1px;text-underline-offset:3px}
+  #report #platforms tbody th {font-weight:660}
+}
+@media screen and (max-width:890px) {
+  .mast {padding:12px 0;row-gap:5px}
+  .mast .toplinks a {display:inline-flex;align-items:center;min-height:42px}
+  .compact {margin-top:15px;padding:0}
+  .compact summary {padding:12px 0;min-height:46px}
+  .compact a {display:grid;grid-template-columns:2.1em 1fr;align-items:center;min-height:44px;margin:0;line-height:1.35}
+  .compact a .number {font:12px/1.4 var(--mono);color:var(--red)}
+  .compact[open] {padding-bottom:9px}
+  .study {padding-top:10px}
+  #report {font-size:20px}
+}
+@media screen and (max-width:710px) {
+  #cover {padding-top:26px}
+  #cover .cap {margin-bottom:15px}
+  #cover #headline {font-size:clamp(29.5px,9.05vw,43px);line-height:1.08;letter-spacing:-.027em}
+  #cover .deck {margin-top:14px;font-size:clamp(17px,4.72vw,19px);line-height:1.43}
+  #cover .byline {margin-top:18px;gap:5px 14px}
+  #cover .actions {gap:4px 12px;padding:12px 0}
+  #cover .actions a {min-height:44px}
+  #cover .actions a:last-child {margin-left:0}
+  #cover .jacket {margin-top:18px}
+  #report {font-size:19px;line-height:1.55}
+  #report>section>h2 {font-size:clamp(30px,8.15vw,35px);line-height:1.12;margin-bottom:.56em}
+  #report .first::first-letter {padding-top:8px}
+  #report .brief.tldr {font-size:16px}
+  #report .brief:not(.tldr) {font-size:15px}
+  #report figure>figcaption:is(.tip,.caption),#report :is(.demo,.switch-plot)>figcaption {display:block;padding-inline-start:0}
+  #report figure>figcaption :is(.fig-label,.keyline,.caption-index) {display:block;float:none;margin:0 0 4px;padding:0}
+  #report #platforms table :is(th,td) {padding-block:11px}
+}
+@media screen and (max-width:360px) {
+  .mast .toplinks {gap:6px;font-size:clamp(11px,3.6vw,12px)}
+  #cover .byline {font-size:11.5px;column-gap:10px}
+  #cover .actions {column-gap:8px}
+  #report #platforms table th {font-size:13px}
+}
+@media screen and (forced-colors:none) {
+  #report>.skim input {appearance:none;position:relative;width:32px;height:18px;border:1px solid #79766d;border-radius:12px;background:#fffdf7}
+  #report>.skim input::before {content:"";position:absolute;inset:2px auto auto 2px;width:12px;height:12px;border-radius:50%;background:var(--dim)}
+  #report>.skim input:checked {background:var(--red);border-color:var(--red)}
+  #report>.skim input:checked::before {background:var(--white);left:16px}
+}
+@media screen and (min-width:1361px) {
+  #report .outset {margin-left:-2%}
+}
+@media screen {
+  @supports (initial-letter:2) {
+    #report .first::first-letter {float:none;initial-letter:2;margin-right:.12em;padding:0}
+  }
+}
+
+/* The same paper, marker, rules and print typography as the case-study figures. */
+@media screen {
+  #report .switch-plot {--ink-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODggMTYwIiBmaWxsPSIjZmZmYWYwIiBzdHJva2U9IiMxNTE0MTAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxkZWZzPgo8cGF0dGVybiBpZD0iaCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDM2KSI+PHBhdGggZD0iTTEgMHY1IiBzdHJva2Utd2lkdGg9IjEuNiIvPjwvcGF0dGVybj4KPHBhdHRlcm4gaWQ9ImQiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzMikiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxLjM1IiBmaWxsPSIjMTUxNDEwIiBzdHJva2U9Im5vbmUiLz48L3BhdHRlcm4+CjwvZGVmcz4KPHBhdGggZD0iTTI0IDEzOGw2Mi05IDg1IDEyLTUzIDE1ek0zNCA1N2w5Ni0zMiAyMyA3NS04NCAyOXoiIGZpbGw9InVybCgjZCkiIHN0cm9rZT0ibm9uZSIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNSA5OCA4NykiPgo8cGF0aCBkPSJNOTMgMTQzVjlsNy0zIDExIDR2MTM0eiIgZmlsbD0iIzE1MTQxMCIvPgo8cGF0aCBkPSJNODggMTM5VjdsNi0zaDl2MTM2eiIvPgo8cGF0aCBmaWxsPSJ1cmwoI2gpIiBkPSJNOTQgNmg4djEzM2gtOHoiIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDExIDk2IDQ1KSI+CjxwYXRoIGQ9Ik0xOSA0NWwzMy0yN3YxMGgxMDh2MzlINTJ2OXoiIGZpbGw9IiMxNTE0MTAiLz4KPHBhdGggZD0iTTEyIDQxbDM1LTI5djExaDEwOXYzOEg0N3YxMHoiIGZpbGw9IiNmZmU0MjQiLz4KPHBhdGggZD0iTTE0NCAzMEg0OGwtMi02LTIwIDE3IDIwIDE3IC41LTVoOTciIHN0cm9rZS13aWR0aD0iMS42IiBmaWxsPSJub25lIi8+CjxjaXJjbGUgY3g9Ijk1IiBjeT0iNDEiIHI9IjQiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNCAxMDAgOTkpIj4KPHBhdGggZD0iTTM3IDgwaDEwNlY2OWwzOSAzMC0zOSAzMXYtMTJIMzd6IiBmaWxsPSIjMTUxNDEwIi8+CjxwYXRoIGQ9Ik0zMSA3NWgxMDhWNjRsMzkgMzAtMzkgMzF2LTEySDMxeiIvPgo8cGF0aCBkPSJNMzYgOTRoMTEydjEzSDM2eiIgZmlsbD0idXJsKCNoKSIgc3Ryb2tlPSJub25lIi8+CjxwYXRoIGQ9Ik00NiA4OGg5OWwtMS05IDIwIDE1LTIwIDE0di05SDQ2eiIgZmlsbD0iIzE1MTQxMCIvPgo8Y2lyY2xlIGN4PSI5NCIgY3k9IjkzIiByPSI0Ii8+CjwvZz48L2c+CjxwYXRoIGQ9Ik03MCAxMzlsLTEzLThtMjQgMTAtMy0xOW0zOSAyMCAxMC0xNCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjwvc3ZnPgo=")}
+  #report .short-rows {--ink-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODggMTYwIiBmaWxsPSIjZmZmYWYwIiBzdHJva2U9IiMxNTE0MTAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxkZWZzPgo8cGF0dGVybiBpZD0iaCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDM2KSI+PHBhdGggZD0iTTEgMHY1IiBzdHJva2Utd2lkdGg9IjEuNiIvPjwvcGF0dGVybj4KPHBhdHRlcm4gaWQ9ImQiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzMikiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxLjM1IiBmaWxsPSIjMTUxNDEwIiBzdHJva2U9Im5vbmUiLz48L3BhdHRlcm4+CjwvZGVmcz4KPHBhdGggZD0iTTE4IDQybDExMS0yNCAyNSAxMDlMMzkgMTU0eiIgZmlsbD0idXJsKCNkKSIgc3Ryb2tlPSJub25lIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKC05IDcxIDc5KSI+CjxwYXRoIGQ9Ik0yNSAyMmg5MXYxMTRIMjV6IiBmaWxsPSIjMTUxNDEwIi8+CjxwYXRoIGQ9Ik0yMCAxNmg5MXYxMTRIMjB6Ii8+CjxwYXRoIGQ9Ik0zMCAyNmg3MXY5NEgzMHpNMzAgNDloNzFNMzAgNzNoNzFNMzAgOTdoNzFNNjUgMjZ2OTQiIHN0cm9rZS13aWR0aD0iMi4yIi8+CjxwYXRoIGQ9Ik0zMSA3NGgzM3YyMkgzMXoiIGZpbGw9IiNmZmU0MjQiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNDAgMzdoMTVNNDAgNjFoMTVNNDAgODVoMTVNNDcuNSA3N3YxNk03NiAxMDdoMTUiIHN0cm9rZS13aWR0aD0iNCIvPgo8cGF0aCBkPSJNMzIgOTloMzF2MTlIMzJ6IiBmaWxsPSJ1cmwoI2QpIiBzdHJva2U9Im5vbmUiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtNCAxMTggNjUpIj4KPHBhdGggZD0iTTE0MCA5NGwxNC0xMiAyOSA0N3E0IDktNCAxMy04IDUtMTMtNHoiIGZpbGw9IiMxNTE0MTAiLz4KPHBhdGggZD0iTTEzNiA5M2wxNC05IDI0IDM3LTE0IDEweiIgZmlsbD0iI2ZmZTQyNCIvPgo8cGF0aCBkPSJNMTQ3IDExM2wxNS0xMW0tMTIgMTUgMTUtMTEiIHN0cm9rZS13aWR0aD0iMiIvPgo8Y2lyY2xlIGN4PSIxMTkiIGN5PSI2MiIgcj0iNDUiIGZpbGw9IiMxNTE0MTAiLz4KPGNpcmNsZSBjeD0iMTE0IiBjeT0iNTciIHI9IjQ1IiBmaWxsPSIjZmZlNDI0Ii8+CjxjaXJjbGUgY3g9IjExNCIgY3k9IjU3IiByPSIzNiIvPgo8cGF0aCBkPSJNODIgNzNxMjMgMzIgNjAgNGwtOCAxMC0yMiA1LTE3LTR6IiBzdHJva2U9Im5vbmUiIGZpbGw9InVybCgjaCkiLz4KPHBhdGggZD0iTTg4IDQ1cTYtMTMgMjMtMTciIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+CjxwYXRoIGQ9Ik05NiA1N2gzNm0tMTgtMTh2MzYiIHN0cm9rZS13aWR0aD0iOCIvPgo8L2c+Cjwvc3ZnPgo=")}
+  #report #forecast .demo {--ink-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODggMTYwIiBmaWxsPSIjZmZmYWYwIiBzdHJva2U9IiMxNTE0MTAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxkZWZzPgo8cGF0dGVybiBpZD0iaCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDM2KSI+PHBhdGggZD0iTTEgMHY1IiBzdHJva2Utd2lkdGg9IjEuNiIvPjwvcGF0dGVybj4KPHBhdHRlcm4gaWQ9ImQiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzMikiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxLjM1IiBmaWxsPSIjMTUxNDEwIiBzdHJva2U9Im5vbmUiLz48L3BhdHRlcm4+CjwvZGVmcz4KPGVsbGlwc2UgY3g9IjkxIiBjeT0iMTMzIiByeD0iNzYiIHJ5PSIxOSIgZmlsbD0idXJsKCNkKSIgc3Ryb2tlPSJub25lIi8+CjxjaXJjbGUgY3g9Ijg5IiBjeT0iODAiIHI9IjY2IiBmaWxsPSIjMTUxNDEwIi8+CjxwYXRoIGQ9Ik0zNyAxMTlxNDEgNTMgOTEgMTZsMjItMzktOS0zNHoiIGZpbGw9InVybCgjaCkiIHN0cm9rZT0ibm9uZSIvPgo8Y2lyY2xlIGN4PSI4MSIgY3k9Ijc0IiByPSI2NiIvPgo8Y2lyY2xlIGN4PSI4MSIgY3k9Ijc0IiByPSI1OSIgZmlsbD0iIzE1MTQxMCIvPgo8Y2lyY2xlIGN4PSI4MSIgY3k9Ijc0IiByPSI0NyIvPgo8Y2lyY2xlIGN4PSI4MSIgY3k9Ijc0IiByPSIzNCIgZmlsbD0iI2ZmZTQyNCIvPgo8Y2lyY2xlIGN4PSI4MSIgY3k9Ijc0IiByPSIyMCIvPgo8Y2lyY2xlIGN4PSI4MSIgY3k9Ijc0IiByPSI4IiBmaWxsPSIjMTUxNDEwIi8+CjxwYXRoIGQ9Ik04MSA0djI4bTAgODR2MjhNMTEgNzRoMjhtODQgMGgyOCIgc3Ryb2tlPSIjZmZmYWYwIiBzdHJva2Utd2lkdGg9IjciLz4KPHBhdGggZD0iTTgxIDR2MjhtMCA4NHYyOE0xMSA3NGgyOG04NCAwaDI4IiBzdHJva2Utd2lkdGg9IjMiLz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTkgMTQzIDQ3KSI+CjxwYXRoIGQ9Ik0xNDkgN2w3IDI1IDIwLTEzLTEwIDIxIDE4IDgtMTkgNiA5IDIzLTIwLTExLTkgMTgtNS0xOC0yNSAxMCAxMy0yMy0yMi02IDI0LTYtMTAtMjIgMjEgMTNaIiBmaWxsPSIjZmZlNDI0Ii8+CjxjaXJjbGUgY3g9IjE0NiIgY3k9IjQ3IiByPSI5IiBmaWxsPSIjMTUxNDEwIi8+CjwvZz4KPHBhdGggZD0iTTE1MSAxMDBsMjIgMTFtLTI4IDIgMTUgMjBtLTQtNDMgMjMgMyIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjwvc3ZnPgo=")}
+  #report #cost .demo {--ink-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODggMTYwIiBmaWxsPSIjZmZmYWYwIiBzdHJva2U9IiMxNTE0MTAiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxkZWZzPgo8cGF0dGVybiBpZD0iaCIgd2lkdGg9IjUiIGhlaWdodD0iNSIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDM2KSI+PHBhdGggZD0iTTEgMHY1IiBzdHJva2Utd2lkdGg9IjEuNiIvPjwvcGF0dGVybj4KPHBhdHRlcm4gaWQ9ImQiIHdpZHRoPSI2IiBoZWlnaHQ9IjYiIHBhdHRlcm5Vbml0cz0idXNlclNwYWNlT25Vc2UiIHBhdHRlcm5UcmFuc2Zvcm09InJvdGF0ZSgzMikiPjxjaXJjbGUgY3g9IjIiIGN5PSIyIiByPSIxLjM1IiBmaWxsPSIjMTUxNDEwIiBzdHJva2U9Im5vbmUiLz48L3BhdHRlcm4+CjwvZGVmcz4KPHBhdGggZD0iTTE2IDY4bDExNi01NCA0OCAxMTMtMTExIDMweiIgZmlsbD0idXJsKCNkKSIgc3Ryb2tlPSJub25lIi8+CjxnIHRyYW5zZm9ybT0icm90YXRlKDggMTA1IDgyKSI+CjxwYXRoIGQ9Ik0zNyAyMWgxMTl2MTE4SDM3eiIgZmlsbD0iIzE1MTQxMCIvPgo8cGF0aCBkPSJNMzIgMTVoMTIwdjExN0gzMnoiLz4KPHBhdGggZD0iTTMzIDE2aDExOHYxMTVIMzN6IiBmaWxsPSJ1cmwoI2gpIiBzdHJva2U9Im5vbmUiLz4KPC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtOCA4MyA4MCkiPgo8cGF0aCBkPSJNMjMgMzloMTE5djEwMkgyM3oiIGZpbGw9IiMxNTE0MTAiLz4KPHBhdGggZD0iTTI0IDMzaDExNHYxMDJIMjRRMTQgMTM1IDE0IDEyM1Y0NXEwLTEyIDEwLTEyeiIvPgo8cGF0aCBkPSJNMjYgNDBoMTA4TTIxIDEyNGgxMDlNMjUgMTI5aDEwOCIgc3Ryb2tlLXdpZHRoPSIxLjQiLz4KPHBhdGggZD0iTTE1IDExNVYzOHEwLTEwIDktMTBoMTEzdjg3SDI3cS0xMCAwLTEyIDZaIiBmaWxsPSIjZmZlNDI0Ii8+CjxwYXRoIGQ9Ik0xOCAxMTVWMzhxMC03IDgtN2g3djgwbC0xNSA0eiIgZmlsbD0idXJsKCNoKSIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KPHBhdGggZD0iTTQzIDQxaDc4djYxSDQzeiIvPgo8cGF0aCBkPSJNNDQgNDJoNzZ2MTJINDR6IiBmaWxsPSIjMTUxNDEwIi8+CjxwYXRoIGQ9Ik00MyA2Nmg3OE00MyA3OGg3OE00MyA5MGg3OE02OSA1M3Y0OU05NSA1M3Y0OSIgc3Ryb2tlLXdpZHRoPSIxLjciLz4KPHBhdGggZD0iTTk3IDc5aDIzdjEwSDk3ek03MCA2N2gyNHYxMEg3MHoiIGZpbGw9IiNmZmU0MjQiIHN0cm9rZT0ibm9uZSIvPgo8cGF0aCBkPSJNNTIgNjBoOW0xNyAyNGg5TTUyIDk2aDkiIHN0cm9rZS13aWR0aD0iMy41Ii8+CjxwYXRoIGQ9Ik01OCAxMjRoMTZ2MjZsLTgtOC04IDh6IiBmaWxsPSIjZmZlNDI0Ii8+CjwvZz4KPGcgdHJhbnNmb3JtPSJyb3RhdGUoOSAxNDUgMTAzKSI+CjxjaXJjbGUgY3g9IjE0OSIgY3k9IjEwOCIgcj0iMjYiIGZpbGw9IiMxNTE0MTAiLz4KPGNpcmNsZSBjeD0iMTQ1IiBjeT0iMTAzIiByPSIyNiIgZmlsbD0iI2ZmZTQyNCIvPgo8cGF0aCBkPSJNMTQ1IDg2djM0bS0xNS0yNSAzMCAxNm0wLTE2LTMwIDE2IiBzdHJva2Utd2lkdGg9IjYiLz4KPC9nPgo8L3N2Zz4K")}
+  #report :is(.switch-plot,.demo) {
+    --ink:#171610;--gold:#ffe014;--rust:#ae321e;--sheet:#fffcf3;--rule:#bfbcb0;
+    --pad:clamp(16px,3vw,36px);
+    container:folio / inline-size;position:relative;clear:both;isolation:isolate;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:center;
+    margin:37px 0 34px;padding:var(--pad) var(--pad) 0;
+    border:0;border-top:1px solid var(--rule);color:var(--ink);background:var(--sheet);
+    font:455 16px/1.46 var(--sans);letter-spacing:-.013em;font-variant-numeric:lining-nums tabular-nums
+  }
+  #report :is(.switch-plot,.demo)::before {
+    content:"";position:absolute;right:var(--pad);top:calc(var(--pad)*.8);
+    width:clamp(61px,16cqi,110px);aspect-ratio:188/160;background:var(--ink-art) center/contain no-repeat;pointer-events:none
+  }
+  #report .demo-head {display:contents}
+  #report :is(.mini-title,.demo-head>b) {
+    display:block;grid-column:1/-1;grid-row:1;
+    min-height:clamp(48px,11cqi,74px);align-content:center;padding-right:calc(clamp(61px,16cqi,110px) + 2.6cqi);
+    margin:0 0 clamp(17px,3.1cqi,27px);color:var(--ink);
+    font:870 clamp(28px,5.8cqi,46px)/1.04 var(--sans);letter-spacing:-.052em;text-wrap:pretty
+  }
+  #report :is(.mini-title,.demo-head>b)::first-line {
+    background:linear-gradient(to top,transparent 7%,var(--gold) 7% 40%,transparent 40%)
+  }
+  #report :is(.switch-plot,.demo)>figcaption {
+    grid-column:1/-1;margin:clamp(21px,4cqi,32px) calc(-1 * var(--pad)) 0;
+    padding-top:13px;border-top:1px solid var(--rule);background:var(--paper)
+  }
+  #report .comparator {
+    grid-column:1/-1;--tone:var(--ink);border-top:2px solid var(--ink);padding:15px 0 0
+  }
+  #report .comparator.risk {--tone:var(--rust);border-top:1px solid var(--rule);margin-top:18px}
+  #report .comparator>div:first-child {color:var(--tone);margin-bottom:13px;gap:2px 12px}
+  #report .comparator>div:first-child b {font:780 clamp(18px,3.05cqi,23px)/1.2 var(--sans);letter-spacing:-.032em}
+  #report .comparator>div:first-child span {font:440 clamp(14px,2.2cqi,16px)/1.46 var(--sans);letter-spacing:-.01em}
+  #report .seedrow {grid-template-columns:4em minmax(0,1fr) 7.6em;gap:12px;margin:8px 0;align-items:center;font:400 14px/1.4 var(--mono)}
+  #report .seedrow:last-child {margin-bottom:0}
+  #report .seedrow>span {font-size:.95em;letter-spacing:.03em;text-transform:uppercase}
+  #report .seedrow>b {font:770 20px/1.35 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.03em;white-space:nowrap;color:var(--tone)}
+  #report .seedrow>i {height:clamp(18px,3.05cqi,25px);background:repeating-linear-gradient(-45deg,transparent 0 3px,#d6d1c2 3px 4px) #f3efe3;box-shadow:inset 0 0 0 1px var(--rule)}
+  #report .seedrow>i>i {height:100%;background:var(--tone)}
+  #report .short-rows .edit-third {
+    grid-column:2;grid-row:2;justify-self:end;display:flex;gap:10px;align-items:center;
+    padding:10px 15px;min-height:46px;margin:0 3px 3px 0;background:var(--gold);
+    color:var(--ink);border:2px solid var(--ink);box-shadow:3px 3px var(--ink);
+    font:700 15px/1.2 var(--sans);letter-spacing:-.016em
+  }
+  #report .short-rows .edit-third[hidden] {display:none}
+  #report .edit-third::before {content:"";width:20px;height:20px;background:currentColor;clip-path:polygon(0 26%,73% 26%,59% 12%,67% 4%,96% 32%,67% 60%,59% 52%,73% 38%,0 38%,0 26%,0 68%,30% 40%,38% 48%,24% 62%,96% 62%,96% 74%,24% 74%,38% 88%,30% 96%,0 68%)}
+  #report .short-rows .edit-third:is(:hover,[aria-pressed=true]) {background:var(--ink);color:var(--gold);box-shadow:3px 3px var(--gold)}
+  #report .short-rows .edit-third:active {transform:translate(2px,2px);box-shadow:none}
+  #report .short-rows p {margin:0;font:450 clamp(15px,2.5cqi,18px)/1.43 var(--sans);letter-spacing:-.015em;color:var(--ink);text-wrap:pretty}
+  #report .short-rows .comment {grid-column:1/-1}
+  #report .sign-demo {grid-column:1/-1;margin:22px 0 17px;gap:0;background:#171610;color:var(--sheet);grid-template-columns:repeat(2,minmax(0,1fr))}
+  #report .sign-demo>div {padding:clamp(15px,3.4cqi,24px) 6px;background:none}
+  #report .sign-demo>div+div {border-left:1px solid #67645b}
+  #report .sign-demo b {font:665 clamp(14px,2.5cqi,18px)/1.24 var(--sans);color:var(--sheet);letter-spacing:-.018em;text-wrap:balance}
+  #report .board {grid-template-columns:repeat(2,clamp(33px,7.3cqi,49px));margin:16px auto;gap:5px}
+  #report .board i {display:grid;place-items:center;aspect-ratio:1;padding:0;background:#36352f;color:#ddd8ca;border:1px solid #605f56;border-radius:0;font:550 clamp(19px,4cqi,25px)/1 var(--mono)}
+  #report .board i:is(:nth-child(1),:nth-child(3)) {background:var(--sheet);color:var(--ink);border-color:var(--sheet)}
+  #report .board i.third {background:var(--gold);color:var(--ink);box-shadow:none;border-color:var(--gold)}
+  #report .board i.fourth {background:var(--rust);color:white;border-color:#ff745e}
+  #report .outcome {font:810 clamp(18px,3.75cqi,29px)/1.1 var(--sans);color:var(--gold);letter-spacing:-.04em}
+  #report .slider-demo label {grid-column:1;grid-row:2;margin:0;font:620 clamp(15px,2.7cqi,19px)/1.32 var(--sans);letter-spacing:-.02em;text-wrap:pretty}
+  #report .slider-demo output {grid-column:2;grid-row:2;justify-self:end;padding:0;font:850 clamp(31px,6cqi,45px)/1.1 var(--sans);letter-spacing:-.05em;color:var(--ink)}
+  #report .slider-demo input {grid-column:1/-1;min-height:46px;margin:4px 0 14px;accent-color:var(--rust)}
+  #report .loss-demo {grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:0;border-block:2px solid var(--ink)}
+  #report .loss-demo span {display:flex;flex-direction:column;justify-content:space-between;align-items:center;gap:10px;background:none;padding:18px 7px 21px;font:400 clamp(12px,2cqi,14px)/1.25 var(--mono);letter-spacing:.03em;text-transform:uppercase;text-wrap:balance}
+  #report .loss-demo span+span {border-left:1px solid var(--rule)}
+  #report .loss-demo b {padding:0 3px;font:830 clamp(26px,6cqi,43px)/1.03 var(--sans);letter-spacing:-.045em;font-variant-numeric:tabular-nums;color:var(--ink)}
+  #report #proofs {background:linear-gradient(transparent 62%,var(--gold) 62% 97%,transparent 97%)}
+  #report .slider-demo input:focus-visible,#report .short-rows button:focus-visible {outline:3px solid #0061bd;outline-offset:4px}
+}
+@media screen and (forced-colors:none) {
+  #report .slider-demo input {appearance:none;height:46px;background:linear-gradient(var(--ink),var(--ink)) center / calc(100% - 24px) 3px no-repeat, linear-gradient(var(--ink),var(--ink)) right 12px center / 1px 11px no-repeat, repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10%) center / calc(100% - 24px) 11px no-repeat}
+  #report .slider-demo input::-webkit-slider-thumb {appearance:none;width:25px;height:25px;background:var(--gold);border:2px solid var(--ink);border-radius:50%;box-shadow:2px 2px var(--ink)}
+  #report .slider-demo input::-moz-range-thumb {width:21px;height:21px;background:var(--gold);border:2px solid var(--ink);border-radius:50%;box-shadow:2px 2px var(--ink)}
+}
+@media screen and (min-width:1191px) {
+  #report :is(.switch-plot,.demo) {margin-right:-8%}
+}
+@media screen and (min-width:1361px) {
+  #report :is(.switch-plot,.demo) {margin-inline:-2% -11%}
+}
+@media screen and (max-width:710px) {
+  #report :is(.switch-plot,.demo) {margin:28px -2vw}
+  #report :is(.switch-plot,.demo)>figcaption {padding-inline:2vw}
+}
+@container folio (max-width:500px) {
+  #report .comparator>div:first-child {display:block}
+  #report .comparator>div:first-child span {display:block;margin-top:4px}
+  #report .seedrow {grid-template-columns:3.45em minmax(0,1fr) 6.45em;gap:7px;font-size:12px}
+  #report .seedrow>b {font-size:15px}
+  #report .short-rows .edit-third {grid-column:1/-1;grid-row:3;justify-self:start;margin-top:14px}
+  #report .short-rows .demo-head+p {grid-column:1/-1;grid-row:2}
+  #report .sign-demo b {min-height:2.5em}
+  #report .loss-demo span {letter-spacing:0;padding:14px 5px 18px}
+  #report .slider-demo label {grid-column:1/-1;grid-row:2}
+  #report .slider-demo output {grid-row:3;grid-column:1/-1;justify-self:start;margin-top:6px}
+  #report .slider-demo input {margin:0 0 9px}
+}
+@container folio (max-width:310px) {
+  #report :is(.mini-title,.demo-head>b) {font-size:24px}
+  #report .sign-demo b {font-size:13px}
+  #report .sign-demo .outcome {font-size:16px}
+}
+
+
+/* The comparison tables use the same paper treatment as the case studies. */
+@media screen {
+  #report .table-wrap {
+    --ink:#171610;--rule:#c9c4b7;
+    color:var(--ink);margin:1.9em 0 1.35em;
+    background:#fffcf3;border:1px solid #d5d0c2;border-top:3px solid var(--red);
+    padding:clamp(16px,2vw,29px);
+    box-shadow:0 2px 3px #3a2c170a,0 8px 0 -4px #eeeade,0 9px 0 -4px #cec8ba,0 14px 22px -12px #4436153d;
+    font:450 16px/1.42 var(--sans);letter-spacing:-.012em;
+  }
+  #report .table-wrap table {font:inherit;color:inherit;font-variant-numeric:lining-nums tabular-nums}
+  #report .table-wrap :is(td,th) {
+    vertical-align:middle;overflow-wrap:normal;border-bottom:1px solid var(--rule);
+    padding:13px 10px;text-align:left;
+  }
+  #report .table-wrap :is(th,td):first-child {padding-left:7px}
+  #report .table-wrap :is(th,td):not(:first-child) {text-align:right}
+  #report .table-wrap thead th {
+    border-top:0;border-bottom:2px solid var(--ink);padding-top:0;padding-bottom:14px;
+    color:var(--ink);vertical-align:bottom;font:500 14px/1.3 var(--mono);letter-spacing:.015em;
+    text-transform:uppercase;text-wrap:balance;
+  }
+  #report .table-wrap thead th:first-child {
+    font:825 clamp(21px,1.77vw,26px)/1.12 var(--sans);text-transform:none;
+    letter-spacing:-.043em;text-wrap:pretty
+  }
+  #report .table-wrap tbody :is(td,th):first-child {font-weight:535;text-wrap:pretty}
+  #report .table-wrap tbody :is(td,th):not(:first-child) {white-space:nowrap;font-size:1.07em;font-weight:610}
+  #report .table-wrap tbody tr:last-child>* {border-bottom:1px solid var(--ink)}
+  #report .table-wrap .win td {background:#fff1ac}
+  #report .table-wrap tbody .win td:first-child {font-weight:720;box-shadow:inset 3px 0 #ffdb12;padding-left:12px}
+  #report .table-wrap tbody .win td:not(:first-child) {font-weight:790}
+  #report .table-wrap + .fine {line-height:1.52;margin-bottom:1.85em}
+  #report .detail>.table-wrap {margin:1.1em 0 1.5em;font-size:15px;padding:18px}
+  #report .detail>.table-wrap thead th {font-size:13px}
+  #report .detail>.table-wrap thead th:first-child {font-size:20px}
+  #report .detail>.table-wrap :is(td,th) {padding-inline:6px}
+  #report .detail>.table-wrap tbody th {white-space:nowrap}
+  #report #cost>.table-wrap tr:nth-child(2) td {border-bottom:1px solid #696456}
+}
+@media screen and (max-width:710px) {
+  #report .table-wrap, #report .detail>.table-wrap {
+    margin:1.6em -2vw 1.45em;padding:16px 11px 14px;font-size:14px;line-height:1.34
+  }
+  #report .table-wrap :is(th,td), #report .detail>.table-wrap :is(td,th) {
+    padding-inline:5px;padding-block:11px
+  }
+  #report .table-wrap thead th,#report .detail>.table-wrap thead th {
+    font-size:12px;line-height:1.26;letter-spacing:0;padding-top:0
+  }
+  #report .table-wrap thead th:first-child,#report .detail>.table-wrap thead th:first-child {font-size:19px}
+  #report .table-wrap :is(th,td):first-child {padding-left:4px}
+  #report .table-wrap tbody .win td:first-child {padding-left:9px}
+  #report .table-wrap tbody :is(td,th):not(:first-child) {font-size:1em}
+  #report #choice> .table-wrap thead th:not(:first-child) {white-space:nowrap}
+  #report .detail>.table-wrap {font-size:13px}
+  #report .detail>.table-wrap thead th {font-size:11.5px}
+}
+@media screen and (max-width:400px) {
+  #report .table-wrap, #report .detail>.table-wrap {padding-inline:7px;font-size:13px}
+  #report .table-wrap :is(th,td), #report .detail>.table-wrap :is(th,td) {padding-inline:4px}
+  #report .table-wrap thead th {font-size:11.5px}
+  #report .table-wrap thead th:first-child,#report .detail>.table-wrap thead th:first-child {font-size:18px}
+  #report .detail>.table-wrap {font-size:12.5px}
+  #report .detail>.table-wrap thead th {font-size:11px}
+}
+@media screen and (max-width:355px) {
+  #report .table-wrap, #report .detail>.table-wrap {padding-inline:5px}
+  #report .detail>.table-wrap :is(th,td){padding-inline:2px}
+  #report .table-wrap thead th {font-size:11px}
+  #report .detail>.table-wrap thead th:first-child {font-size:16px}
+  #report #choice> .table-wrap thead th:not(:first-child) {white-space:normal}
+}
+@media screen and (max-width:440px) {
+  #report .table-wrap tr>:nth-child(n+3) {border-left:1px solid var(--rule);padding-left:6px}
+  #report .table-wrap tr>:nth-child(n+2):not(:last-child) {padding-right:6px}
+}
+
+/* Use one frame per table, including the expandable evidence sections. */
+#report :is(.table-wrap,.report,.measurements,.origin-panel,.plate-study,.evidence,.cross,.arc-delta,#platforms>.scroll) {
+  background:#fffcf3;border:1px solid #d5d0c2;border-top:3px solid var(--red);
+  box-shadow:0 2px 3px #3a2c170a,0 8px 0 -4px #eeeade,0 9px 0 -4px #cec8ba,0 14px 22px -12px #4436153d
+}
+#report :is(.pair-stats,.cross,.arc-delta,.count-box,.detail>.evidence,.printed,#platforms>.scroll,.origin-panel){
+  padding:clamp(16px,2vw,29px);
+}
+#report :is(.pair-stats,.cross,.arc-delta,.count-box,#platforms>.scroll){margin-block:1.7em 1.95em}
+#report .detail>.evidence{margin-block:1.2em 1.65em}
+#report :is(.pair-stats,.cross,.arc-delta,.count-box)>.tip:last-child {margin-bottom:0}
+#report .detail>.evidence table caption {margin-top:0}
+#report :is(.cross,.arc-delta) figcaption.caption{padding-top:14px}
+#report #platforms>.scroll {margin-top:1.2em}
+#report #platforms>.scroll thead th{border-top:0;padding-top:0}
+#report .origin-panel{border-bottom:1px solid #d5d0c2}
+@media screen and (max-width:710px) {
+  #report :is(.pair-stats,.cross,.arc-delta,.count-box,.detail>.evidence,#platforms>.scroll,.origin-panel){
+    margin-inline:-2vw;padding:16px 11px 14px
+  }
+  #report .outset>.origin-panel{margin-inline:0}
+  #report #platforms>.scroll :is(table,th,td) {overflow-wrap:anywhere}
+  #report #platforms>.scroll tbody th {white-space:normal}
+  #report .detail>.runs :is(td,th){font-size:12px;padding-inline:3px}
+}
+@media screen and (max-width:400px) {
+  #report :is(.pair-stats,.cross,.arc-delta,.count-box,.detail>.evidence,#platforms>.scroll){padding-inline:8px}
+  #report :is(.pair-stats,.count-box,.arc-delta) :is(th,td) {font-size:13px;padding-inline:3px}
+  #report .cross :is(th,td){padding-inline:4px}
+  #report .detail>.runs :is(td,th){padding-inline:2px}
+  #report .detail>.runs th {font-size:11px}
+  #report .detail>.runs td {font-size:11.5px}
+}
+@media print {
+ #report :is(.table-wrap,.report,.measurements,.origin-panel,.plate-study,.evidence,.cross,.arc-delta,#platforms>.scroll){
+  box-shadow:none;border-top:2pt solid var(--red);padding:9pt
+ }
+}
+</style></head>
+<body class="article" id="top"><a href="#main" class="skip">Skip to the article</a>
+<header class="mast shell"><a class="brand" href="../home.html"><svg class="star" aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="6"><path d="M20 1v38 M3.5 10.5l33 19 M3.5 29.5l33-19"/></svg>The Assay Investigator</a>
+<nav aria-label="Investigations" class="toplinks"><a href="../methods-reader/index.html">The Footnote</a><a href="../assay-lab/index.html">The Missing Page</a><a href="../notebook/index.html" aria-current="page">Notebook</a></nav></header>
+<main id="main" class="shell">
+<article>
+<header class="headline" id="cover">
+<div class="cap">Case 03 &nbsp; Research Notebook <i></i> Four studies</div>
+<h1 id="headline">Can we isolate what models learned about memory, sequential decisions, prediction and resource allocation?</h1><p class="deck">A model can change its next question and still follow a rule it learned by heart. We ran four studies to find out when a familiar rule helps and when it leads a model astray.</p>
+<div class="byline"><span>By Kshitij Gupta</span><span>Team lead: @kshitijg92</span><span>White Circle Halo · Research</span></div>
+<nav aria-label="Research notebook" class="notebook-skip" id="play"><a href="#evidence">Skip to the results ↓</a></nav>
+<figure class="jacket"><img src="../art/Notebook.webp" alt="The investigator traces a yellow path through a branching diagram in an open notebook beside sketches of cells." fetchpriority="high"></figure>
+</header>
+<details class="compact"><summary>In this study</summary><nav aria-label="Article sections"><a href="#memory"><span class="number">01</span>Memory</a><a href="#choice"><span class="number">02</span>Sequential decisions</a><a href="#forecast"><span class="number">03</span>Prediction</a><a href="#cost"><span class="number">04</span>Shared costs</a><a href="#evidence"><span class="number">05</span>What we learned</a></nav></details>
+<div class="study"><nav class="rail" aria-label="Article sections"><h2>In this study</h2><a href="#memory"><span class="number">01</span>Memory</a><a href="#choice"><span class="number">02</span>Sequential decisions</a><a href="#forecast"><span class="number">03</span>Prediction</a><a href="#cost"><span class="number">04</span>Shared costs</a><a href="#evidence"><span class="number">05</span>What we learned</a></nav>
+<div class="story" id="report"><label data-tldr-new class="skim" id="skim-switch"><input type="checkbox" autocomplete="off">Summaries only</label><section id="memory" aria-labelledby="h-memory"><h2 id="h-memory">When should a model ignore a rule it learned?</h2><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> We taught two models opposite rules. Even when the evidence was clear, the two models gave opposite answers that followed their rules in 297 of 768 cases. When we repeated the training, that happened just 17 times.</p><p><strong><mark>What does a model actually learn when you teach it to investigate?</mark></strong></p>
+<p class="first">Consider a model that reads a familiar table. It remembers that the last column usually contains the new result. Today the authors put it first. Will the model follow the footnote or repeat what worked last time?</p>
+<p>In <a href="../methods-reader/index.html#source-swap">The Footnote</a>, we changed the evidence in the paper. Here we also wanted to change what the model learned during training.</p>
+<p class="brief"><strong>About these studies</strong> We trained separate versions of Qwen3-8B for these four studies. Neither competition model took these tests. The last two studies use the same 300 profile identifiers.</p>
+<p>We started with a puzzle. We could give two models opposite rules and then show them exactly the same evidence.</p>
+<p>We showed each model a board of plus and minus signs. Some signs were hidden. We asked a yes or no question. If the visible signs settled it, the model should answer from the board. Otherwise, it should use a letter next to the board as a clue.</p>
+<p>We started with two copies of the same model. We taught one that a letter meant “yes” and the other that it meant “no.” We reversed the meanings of eight letters this way. We kept the boards, correct answers and order of the training examples the same.</p>
+<p>We then gave the two models <strong>identical questions</strong>. How often would their answers follow the rule each had learned? We repeated the whole experiment with a different random seed. That gave us two pairs of trained models.</p>
+<p><a href="cue.html" class="bundle" target="_blank" rel="noopener noreferrer"><span><b>Try one of the puzzles with the letter K ↗</b><br>Change the question and compare all four models’ recorded answers.</span></a></p>
+<figure class="switch-plot">
+      <div class="mini-title">How often did the models follow opposite clues?</div>
+      <div class="comparator">
+        <div><b>The clue was needed</b><span>Evidence leaves both answers possible</span></div>
+        <div class="seedrow"><span>Run A</span><i><i style="width:83.854%"></i></i><b>644 / 768</b></div>
+        <div class="seedrow"><span>Run B</span><i><i style="width:84.115%"></i></i><b>646 / 768</b></div>
+      </div>
+      <div class="comparator risk">
+        <div><b>The clue should be ignored</b><span>The evidence already settles the answer</span></div>
+        <div class="seedrow"><span>Run A</span><i><i style="width:38.672%"></i></i><b>297 / 768</b></div>
+        <div class="seedrow"><span>Run B</span><i><i style="width:2.214%"></i></i><b>17 / 768</b></div>
+      </div>
+      <figcaption><span class="caption-index">Figure 1</span>Each pair of models saw the same 768 questions in each condition. The bars count how often the answers followed the opposite rules we taught them.</figcaption>
+    </figure><p>When the models needed the clue, the results were almost identical. The first pair followed the opposite rules on 644 of 768 questions. The second pair did so on 646.</p>
+<p>What happened when the board already gave the answer? The first pair still followed the clue on <strong>297 questions</strong>. The second pair did so on just <strong>17</strong>.</p>
+<p>A memory test alone would have missed the biggest difference between the runs. Both pairs learned the rule. They differed in how often they used it when the evidence was already clear.</p>
+<p>This tells us when one learned rule changed a reply. It can’t tell us what fraction of a model’s thinking comes from memory.</p>
+<details class="detail"><summary>Could a shortcut solve the puzzle?</summary><p>In the balanced subset a three-vote shortcut works. Give one vote each to the question, the sign in a completed uniform row and the default. When the first two votes agree, the default cannot change the outcome. When they disagree, the default decides. This rule gets all 64 combinations right for each layout.</p>
+<p>The analysis uses 6,144 coded replies across 48 layouts. Each fit saw 2,048 examples per pass for two passes. The seed pairs were 721162 and 721163. Only one of the four readers passed every criterion of the broader study. We selected this balanced comparison retrospectively. These are dependent prompts and two training replications.</p>
+</details></section><section id="choice" aria-labelledby="h-choice"><h2 id="h-choice">Would you still ask the fourth question?</h2><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> We taught a model to use the third answer to choose its fourth question. It solved 256 more puzzles with proof, using the same total number of checks.</p><p>In <a href="../assay-lab/index.html#verdict">The Missing Page</a>, a model sometimes gave up after one unhelpful lookup. We wanted to teach a model to use each answer to decide what to ask next.</p>
+<p>Suppose you have four hypotheses. Each makes two predictions. If one prediction fails, you can rule out that hypothesis. You have time to check only four of the eight predictions. Can you tell whether any hypothesis passes both checks?</p>
+<p>Each row below represents one hypothesis. A plus means a prediction held. A minus means it failed. We gave the model the hypotheses. Its job was to choose which predictions to check and when to stop.</p>
+<p>We counted a <em>proof</em> when the visible signs settled the answer. If a hidden sign could still change the answer, a correct guess earned no credit.</p>
+<p>We wrote two programs to teach the models how to play. After two checks, one teacher chose both remaining questions. The other could change the last question after seeing the third answer. Flip the third sign to see why that matters.</p>
+<figure class="demo short-rows">
+    <div class="demo-head"><b>Can any row have two pluses?</b><button class="edit-third" type="button" hidden aria-pressed="false">Flip the third sign</button></div>
+    <p>Three inspections down, one left. Each row needs two pluses to qualify.</p>
+    <div class="sign-demo">
+    <div><b>Keep the original plan</b>
+      <div class="board" role="img" aria-label="Three rows start with minus. Open the second cell of row three. Row four is unknown.">
+        <i>−</i><i>?</i><i>−</i><i>?</i><i class="third">−</i><i class="fourth">+</i><i>?</i><i>?</i>
+      </div>
+      <span class="outcome">Still unknown</span>
+    </div>
+    <div><b>Use the third answer</b>
+      <div class="board" role="img" aria-label="The fourth inspection shows a minus on row four. Every row has a minus.">
+        <i>−</i><i>?</i><i>−</i><i>?</i><i class="third">−</i><i>?</i><i class="fourth">−</i><i>?</i>
+      </div>
+      <span class="outcome">Proved no</span>
+    </div></div>
+    <p class="comment" aria-live="polite">The third minus rules out that row. Another check in the same row tells us nothing new. Checking the last row could rule out the only remaining hypothesis.</p>
+    <figcaption><span class="caption-index">Figure 2</span>A worked example. The red square marks the fourth check. A minus on the third read rules out that row, freeing the last check for a different hypothesis.</figcaption>
+    </figure><p>We trained two models on 2,048 examples. We changed only <strong>256 answers about which square to check last</strong>. We deliberately included many examples where this choice mattered. We repeated both training runs with a second seed.</p>
+<p>We asked two questions in separate trials. Does any row contain only pluses? Does every row contain at least one plus? We tried eight ways to label the squares and all 256 ways to fill them. That gave us <strong>4,096 related cases</strong> for each shape.</p>
+<p>First we required each model to choose four squares. We checked whether those four signs settled the answer. Then we let the model play on its own. This time it had to stop and answer correctly as soon as it had enough evidence.</p>
+<p>On four short rows, both tests gave the same proof counts. When the models played on their own, each used <strong>14,848 checks</strong> in total. In each run the models agreed on the first three choices. They chose different fourth squares in 512 cases.</p>
+<p>Changing the fourth choice earned 256 more proofs. The other 256 cases were ties. The model that learned to adapt earned <strong>2,304 proofs</strong>, up from 2,048 for the control. A simple program that skips rows it has already settled also reached 2,304. That’s the best possible score.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Proofs by strategy</th><th scope="col">4 rows × 2</th><th scope="col">2 rows × 4</th></tr></thead><tbody><tr><td>Best fixed list</td><td>1,792</td><td>2,304</td></tr><tr><td>Best two-batch plan</td><td>2,048</td><td>2,816</td></tr><tr><td>Best sequential plan</td><td>2,304</td><td>3,072</td></tr><tr class="win"><td>Responsive reader · seed 721132</td><td>2,304</td><td>32</td></tr><tr class="win"><td>Responsive reader · seed 721133</td><td>2,304</td><td>48</td></tr></tbody></table></div><p class="fine">Each column covers 4,096 cases. The first three rows show the most proofs each strategy can earn. A two-batch plan chooses one group of squares, sees those signs and chooses the rest together. The last two rows show how the models played on their own.</p><h3 id="transfer">The same eight signs in two longer rows</h3><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> We rearranged the same eight signs. The two trained models went from 2,304 proofs each to just 32 and 48 out of 4,096.</p>
+<p>We moved the same eight signs into two rows of four. With four checks, a good player can now prove <em>more</em> answers. Our models fell from 2,304 proofs each to just <strong>32 and 48</strong> out of 4,096. Both controls scored zero.</p>
+<details class="detail"><summary>Did the readers at least collect the right evidence?</summary><p>When we required four legal selections and let an external checker judge the evidence, the comparison changed direction between runs. In the first run the responsive reader gathered enough evidence in 2,416 cases, compared with 304 for its control. In the second it did so in 1,472 cases, compared with 2,272 for its control. The forced choices tell us what a model could collect under that constraint. It still had to know when to stop and how to answer on its own.</p>
+<p>The <a href="#evidence">original checker</a> calculates the limits for a fixed list, two batches and a fully sequential plan. The cases cover every possible board with eight signs. Relabeling a square or changing the question reuses the same boards.</p>
+</details>
+<h3 id="follow-up">Would it help to keep track of each hypothesis?</h3><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> Both models reached the best possible score on the longer rows after learning to track each hypothesis. When we moved the boundary between rows, they copied their teacher’s mistakes.</p>
+<p>We trained new models on rows of different lengths. We left out the two rows of four so we could use them for testing. To call the experiment a success, each trained model had to beat its control and the best two-batch plan. That plan earned 2,816 proofs.</p>
+<p>One model reached the best possible score of 3,072. The other got 2,464. <strong>We missed our target.</strong></p>
+<p>The second model had gathered enough evidence for all 3,072 proofs. It lost 480 points by asking another question after the answer was certain. It missed 128 more proofs on the final step.</p>
+<p>We had planned a second approach. Before each move, the model had to label every row. Had the hypothesis passed? Had it failed? Was it still open? Both models trained this way reached 3,072 proofs.</p>
+<p>We compared their decisions with those of the program that taught them. On six layouts with familiar rules, each model followed the program on <strong>all 22,528 paths</strong>. It always checked the first row that was still open.</p>
+<p>Then we moved the line between rows. In 64 pairs of puzzles, that change made a different question the best one to ask. Both models and their teacher made the right choice in both versions of just <strong>30 pairs</strong>.</p>
+<p>The models learned to change course as evidence came in. They also copied their teacher’s mistakes.</p>
+<h3 id="timing">How often did the plan have to change?</h3><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> On a three-by-three board, both models beat the best plan that could change only once. A simple program that skipped settled rows matched them.</p>
+<p>Suppose you can revise your plan only once. One investigator has to decide in advance when to do it. Another can wait until a result comes in that makes the plan worth changing. How much is that freedom worth?</p>
+<p>On two long rows, a single well-timed change can earn all 3,072 available proofs. So a perfect score here doesn’t tell us how often a model reconsidered its plan.</p>
+<p>On <strong>three rows of three</strong>, the difference mattered. A player who could revise the plan once could earn at most 3,584 proofs. Both models trained to label rows earned <strong>4,096</strong>.</p>
+<p>Did the models have to plan several moves ahead? A simple program that skips settled rows did just as well. We could tell how often a player needed to respond to new evidence. We couldn’t tell how far ahead a model thought.</p>
+<details class="detail" id="timing-math"><summary>Compare the limits and check the calculation</summary>
+<div class="table-wrap"><table><thead><tr><th scope="col">Shape</th><th scope="col">Two batches</th><th scope="col">One flexible revision</th><th scope="col">Fully adaptive</th></tr></thead><tbody>
+<tr><th scope="row">4 × 2</th><td>2,048</td><td>2,304</td><td>2,304</td></tr><tr><th scope="row">2 × 4</th><td>2,816</td><td>3,072</td><td>3,072</td></tr><tr><th scope="row">3 × 3</th><td>3,072</td><td>3,584</td><td>4,096</td></tr></tbody></table></div>
+<p>Each limit covers four inspections, two questions and eight ways of labeling the squares. There are 4,096 cases for each eight-sign shape and 8,192 for the nine-sign shape. The two-batch plan may choose its opening size in advance. A flexible plan may replace the rest of its list once, choosing when to do so as results arrive. Either plan can stop when a proof is available.</p>
+<p><a href="data:application/zip;base64,UEsDBBQAAAAIAAAAjl3ofeTnFwQAAJ0KAAAOAAAAY2hlY2tfcGxhbnMucHmVVktv4zYQvvtXDByglryyUSc+FIsN0B5yLYptb8FCoKWRRUQiVZKKnW72v3eGpGTZcVI0CGKH8/q+eZHz+fzhKAoHndG6gkL3ylmQCirdG/q0HRZOamXX8LVXcJCuhj9eXK0V3IFQJSgNJXaoSlSFRLuez+ezyugWql4VTuuGvLWdNg4a0+eFKGoMcunQnMkL3e6kEj5aBh2atnfhv9msxAoa2Upnk4MsXZ1BjXJfu/TzDOhHwT34c1hGgT++gQeKBzvpQFpCC6IsDVri8lvk62rhwOoWwegDK3XaSiefERRiaUErjJ4IXdegw5MGW2gD5KBBYR3rktVeeCFlEJ/RvLDW2rugL5ZgPibJBr58CXBTWMEm5X8lJZzyzXZGqD0mP2egsqj1beY9cBI87IQwZBwr0vfu0fWGGKoXlsJPYOD+nv6wW+PdUvzUA26ahGy9yrn0FKaotSzQfhDocXMVtkpBVtQUDjyMV29MoQJpeUalES9jACq4LJ7oeyWVtPUkXnTnxafTCZJgcYI66sRqZ7CkD0e59z4uiQwwCOto4AGx0YgHPp3jnWqfKQZ+v47NnvxOfZGOpCt5xHLC2g/cOdt3SzwBfQvLZbC9pNOKY3I9s95veuYt/nANvRLXcTqGyZs+GBBPeoX45QafpSWLadRGqCtlpNOrjKRyyQXzjypJbkbpE2JHZ8klkKsVfZuAT9cZXFZ4AucGviIhKJD2BwIqJw2tA2yFpDVoiOch40EjZnTidXTH+fSJbgQtvvW1sl32RoMq8VmkrDPH/+otUYqOl8/H7cVV8Mf/vwwTrNNYnKlpvNWGx+UNmqA2aLzXh8L34GXbReo38Bcls5KGmmAnHO12K/9Bfw/FWiHteYNhzGCH5BHBIkq159VI6nu6yrwvd9C594G8lsexob1Lv15AFRDtrhTQZdB+HkaXvmewXT2lVylEFk+njbgh7Y9UA4/3Bo/hcPljtKFLI+Kzxg3ItaEWfDe7XsrBptfrZbBtDBavT34JrDhx0Am6Ya2jdNtQq6aB2+UyUatt6i9I8rdrcLgr/bMhehouXIprpaUnhquN7vd1vCV71Vsq2Om9sYY/D6LruG6+ZtENV9qwiWUJT5ZQ9kCU9tRp1h+UvWjg754mlvPEJ1a0GPpuQPPAT4ShZajKO2zIX2idaWbAPxGiByJA5Np4m4dRcD0RTWzBbbY85WLJCxp+8UkKQqneliQOfKjblhI/aclsLHV2mqRBk8eBJjnPFeHKc77oF3nO6yfPF2GsO8OTvPCPjmNIIc1fGItXDgRD77/6h0vV4NHXbuyw1zHuIrSDfyuQv/gq4S56TLYZ3BLy5DYwSO4yuEu/nVZLwFEtvrPlD4Ly3Rv/WNAuP3/Q+RdIRsPa3S8oOAWd/QtQSwMEFAAAAAgAAACOXU3YiaZfAgAALAQAAAkAAABSRUFETUUubWQ9VMuO00AQvOcrWuKa5LIfgBaJw3IACZA4IMS27bY92vG0d3ocr7+ED+LHqB47SEmU8fSjqrra7+jHKIlaTsSUhTvJ1I6cBqFWl2zy/nT6uiR6nrcyanqgyxNdPiBE2pffc+Rk13l7Ju4LEuWtZG5LSAOVUYhzO4abXOk7DjUDMYuJ1VsrnDrOHcXQZM7blT5yO1LWFThmzcVQD9WolRBR0qjXjO+SKSSbBX00GWmiJQVcTXGjVcIwFumoUVQ23DifRstIr4tYzTjTGnCukcRdl8WMIm+6FLvSUyFJyySZC3DOGkMb8AdQcTALTQSvZKvkPbjSSUqTdhIdeET49XS60CP14U2cnhUyiQCMOjHuFOx1YXSmRgAdYoi4apw2sjBA1FqgrHppuEAVV7rW27WLkgZwcFSTTA3AjGEm7SmgRx8yOu55R/l7XeJ5Fnboj3VgZeQj8oxUzEj1Ph6AK1R0EBzyDscAEfT7KG9Vhyy3YJDUR+njqroCp2aofmfuGN1dLg23UmsvyZ1GM7IIACZFnKZWzjsCV2J1VxalTsn0sJc2Jvnmt/81cmf1S8ToueO5wG27VN5xZwNbJ1kPve8+daN5DQzKK0R2rmMWN/0EWMHcWiFVtEmLNKovuAPGvD8sYXIgkBxtQiuwle9Pybpb8+aic9ws2O5/meaQQ8uRHujvH/xA4CW6JQDr6GSC3jAeLBKjrpdlpk/fvnw+bOwRkkp2P/oqYFOMfj6cyT+/dvWteP6wkS9i3bxg/1ev0+rV4rPI2i0+jcwhVSKZ8AyoR+wfH3ae8DrAYWd4Pf0DUEsBAhQDFAAAAAgAAACOXeh95OcXBAAAnQoAAA4AAAAAAAAAAAAAAIABAAAAAGNoZWNrX3BsYW5zLnB5UEsBAhQDFAAAAAgAAACOXU3YiaZfAgAALAQAAAkAAAAAAAAAAAAAAIABQwQAAFJFQURNRS5tZFBLBQYAAAAAAgACAHMAAADJBgAAAAA=" download="Assay-Planning-Check.zip">Download the planning check (ZIP)</a>. Extract it and run <code>python3 -I -B check_plans.py</code> to enumerate the limits. The observed scores come from the follow-up data below.</p></details>
+<details class="detail" id="transfer-data"><summary>What happened when we changed the rule?</summary>
+<p>We kept the two long rows and asked whether at least one row, or every row, contained at least two pluses. We even allowed a fifth check. The two models trained to label each row earned 464 and 896 proofs, out of a possible 2,816.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Training</th><th scope="col">Familiar rules</th><th scope="col">New rules</th></tr></thead>
+<tbody><tr><td>One layout</td><td>656 / 256</td><td>928 / 352</td></tr>
+<tr><td>Varied layouts</td><td>2,464 / 3,072</td><td>304 / 256</td></tr>
+<tr><td>Varied, with row labels</td><td>3,072 / 3,072</td><td>464 / 896</td></tr></tbody></table></div>
+<p class="fine">Each cell gives proof counts for two training seeds in order. Each seed faced 4,096 cases in each column. The ceilings were 3,072 for familiar rules and 2,816 for new ones.</p>
+<p>These follow-up models used a different teacher and 3,072 training examples each, over two passes. The row labels changed the instructions and length of the replies. With just two seeds, we can’t isolate which change mattered. All comparisons in this table belong to the follow-up.</p>
+<p><a href="data:application/json;base64,ewogICJzdHVkeSI6ICJTZXF1ZW50aWFsIGNob2ljZSBmb2xsb3ctdXAsIHNlcGFyYXRlIFF3ZW4zLThCIHJlc2VhcmNoIG1vZGVscyIsCiAgInRhc2siOiAiQXNrIHdoZXRoZXIgc29tZSByb3cgaXMgYWxsIHBvc2l0aXZlIG9yIGV2ZXJ5IHJvdyBoYXMgYSBwb3NpdGl2ZS4gT24gbmV3IHJ1bGVzIGFzayB3aGV0aGVyIHNvbWUgcm93IG9yIGV2ZXJ5IHJvdyBoYXMgYXQgbGVhc3QgdHdvIHBvc2l0aXZlcy4gQ291bnQgYSBwcm9vZiBvbmx5IGF0IHRoZSBmaXJzdCBzdGVwIHdoZW4gZXZlcnkgY29tcGxldGlvbiBhZ3JlZXMuIE5vIHByb29mIGNyZWRpdCBmb3IgZGVmZXJyYWwuIiwKICAiZGVzaWduIjogIlR3byB0cmFpbmluZyBzZWVkcyBwZXIgc3RyYXRlZ3ksIDMsMDcyIGV4YW1wbGVzIHBlciBtb2RlbCBmb3IgdHdvIHBhc3Nlcy4gRXZlcnkgaGlkZGVuIHdvcmxkLCBib3RoIGNsYWltcyBhbmQgbXVsdGlwbGUgYWRkcmVzcyBhc3NpZ25tZW50cy4gQ2FzZXMgc2hhcmUgc3RydWN0dXJlLiBUaGUgbWl4ZWQgc3RyYXRlZ3kgbXVzdCBleGNlZWQgYm90aCAyLDgxNiBhbmQgdGhlIG1hdGNoZWQgbmFycm93IHNjb3JlIG9uIHR3byByb3dzIG9mIGZvdXIgZm9yIGJvdGggc2VlZHMuIExhYmVsaW5nIHJvd3Mgd2FzIHNlY29uZGFyeS4iLAogICJzdHJhdGVnaWVzIjogewogICAgIm5hcnJvdyI6ICJmb3VyIHBhaXJzIGluIHRyYWluaW5nIiwKICAgICJtaXhlZCI6ICJlaWdodCBzaGFwZXMgZXhjbHVkaW5nIFs0LDRdIiwKICAgICJ0cmFjZSI6ICJtaXhlZCB0cmFpbmluZyB3aXRoIGdlbmVyYXRlZCByb3cgc3RhdGVzIGJlZm9yZSBlYWNoIGRlY2lzaW9uIgogIH0sCiAgImNvdW50cyI6ICJjYXNlcyBpcyB0aGUgZGVub21pbmF0b3IuIHByb29mIGlzIHRoZSBudW1iZXIgc2NvcmVkLiBzdWZmaWNpZW50IGNvdW50cyBjYXNlcyB3aXRoIGVub3VnaCBldmlkZW5jZSBnYXRoZXJlZCBhbG9uZyB0aGUgYWN0dWFsIHRyYWplY3RvcnkuIG92ZXJyZWFkIGNvdW50cyBjb250aW51aW5nIGFmdGVyIGEgcHJvb2YuIHNhbWVfcGF0aCBjb3VudHMgZXhhY3QgdHJhamVjdG9yeSBtYXRjaGVzIHRvIHRoZSBvcmRlcmVkIHRlYWNoaW5nIHNjcmlwdC4gb3B0aW1hbCBpcyB0aGUgY2VpbGluZyBmb3IgdGhlIGFsbG93ZWQgbnVtYmVyIG9mIHJlYWRzLiIsCiAgInBhaXJzIjogIkFkZGl0aW9uYWwgdGVzdCBvbiA2NCBwYWlycyBvZiBzdGF0ZXMgd2l0aCByZWd1bGFyIHJvd3MuIE9ubHkgcm93IGJvdW5kYXJpZXMgbW92ZS4gQmVzdCBuZXh0IGFjdGlvbnMgYXJlIGRpc2pvaW50LiBCb3RoIGNob2ljZXMgaGF2ZSB0byBiZSBvcHRpbWFsLiBDb3VudCBlYWNoIHBhaXIgb25jZSBwZXIgbW9kZWwuIiwKICAidGVzdHMiOiBbCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJuYXJyb3ciLAogICAgICAic2VlZCI6IDcyMTE0MiwKICAgICAgInJvd3MiOiBbCiAgICAgICAgMiwKICAgICAgICAyLAogICAgICAgIDIsCiAgICAgICAgMgogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogNDA5NiwKICAgICAgInByb29mIjogMjMwNCwKICAgICAgInN1ZmZpY2llbnQiOiAyMzA0LAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDQwOTYsCiAgICAgICJvcHRpbWFsIjogMjMwNAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICA0LAogICAgICAgIDQKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDY1NiwKICAgICAgInN1ZmZpY2llbnQiOiAxNDI0LAogICAgICAib3ZlcnJlYWQiOiAzMjAsCiAgICAgICJtaXNzZWQiOiA0NDgsCiAgICAgICJzYW1lX3BhdGgiOiAzNTIsCiAgICAgICJvcHRpbWFsIjogMzA3MgogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogODE5MiwKICAgICAgInByb29mIjogMTUwNCwKICAgICAgInN1ZmZpY2llbnQiOiAxNjY0LAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMTYwLAogICAgICAic2FtZV9wYXRoIjogMjUyOCwKICAgICAgIm9wdGltYWwiOiA0MDk2CiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibmFycm93IiwKICAgICAgInNlZWQiOiA3MjExNDIsCiAgICAgICJyb3dzIjogWwogICAgICAgIDIsCiAgICAgICAgMywKICAgICAgICAzCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiAyMDQ4LAogICAgICAicHJvb2YiOiAxMTM2LAogICAgICAic3VmZmljaWVudCI6IDExNTIsCiAgICAgICJvdmVycmVhZCI6IDAsCiAgICAgICJtaXNzZWQiOiAxNiwKICAgICAgInNhbWVfcGF0aCI6IDE2NjQsCiAgICAgICJvcHRpbWFsIjogMTI4MAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDIsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogMjA0OCwKICAgICAgInByb29mIjogNjcyLAogICAgICAic3VmZmljaWVudCI6IDY3MiwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiA4MzIsCiAgICAgICJvcHRpbWFsIjogMTI4MAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMgogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogMjA0OCwKICAgICAgInByb29mIjogNDE2LAogICAgICAic3VmZmljaWVudCI6IDQxNiwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiA2MjQsCiAgICAgICJvcHRpbWFsIjogMTI4MAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICA0LAogICAgICAgIDQKICAgICAgXSwKICAgICAgInJ1bGUiOiAibmV3IiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA1LAogICAgICAiY2FzZXMiOiA0MDk2LAogICAgICAicHJvb2YiOiA5MjgsCiAgICAgICJzdWZmaWNpZW50IjogMTkxMiwKICAgICAgIm92ZXJyZWFkIjogOTI4LAogICAgICAibWlzc2VkIjogNTYsCiAgICAgICJzYW1lX3BhdGgiOiAxMjk2LAogICAgICAib3B0aW1hbCI6IDI4MTYKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJuYXJyb3ciLAogICAgICAic2VlZCI6IDcyMTE0MywKICAgICAgInJvd3MiOiBbCiAgICAgICAgMiwKICAgICAgICAyLAogICAgICAgIDIsCiAgICAgICAgMgogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogNDA5NiwKICAgICAgInByb29mIjogMjMwNCwKICAgICAgInN1ZmZpY2llbnQiOiAyMzA0LAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDQwOTYsCiAgICAgICJvcHRpbWFsIjogMjMwNAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQzLAogICAgICAicm93cyI6IFsKICAgICAgICA0LAogICAgICAgIDQKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDI1NiwKICAgICAgInN1ZmZpY2llbnQiOiAxNTM2LAogICAgICAib3ZlcnJlYWQiOiAzMjAsCiAgICAgICJtaXNzZWQiOiA1MTIsCiAgICAgICJzYW1lX3BhdGgiOiAyNTYsCiAgICAgICJvcHRpbWFsIjogMzA3MgogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQzLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogODE5MiwKICAgICAgInByb29mIjogMTgyNCwKICAgICAgInN1ZmZpY2llbnQiOiAyMDgwLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMjU2LAogICAgICAic2FtZV9wYXRoIjogMjA0OCwKICAgICAgIm9wdGltYWwiOiA0MDk2CiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibmFycm93IiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDIsCiAgICAgICAgMywKICAgICAgICAzCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiAyMDQ4LAogICAgICAicHJvb2YiOiA3MzYsCiAgICAgICJzdWZmaWNpZW50IjogMTIwMCwKICAgICAgIm92ZXJyZWFkIjogMTYwLAogICAgICAibWlzc2VkIjogMzA0LAogICAgICAic2FtZV9wYXRoIjogMTI4MCwKICAgICAgIm9wdGltYWwiOiAxMjgwCiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibmFycm93IiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDMsCiAgICAgICAgMiwKICAgICAgICAzCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiAyMDQ4LAogICAgICAicHJvb2YiOiA2NTYsCiAgICAgICJzdWZmaWNpZW50IjogODAwLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMTQ0LAogICAgICAic2FtZV9wYXRoIjogNjg4LAogICAgICAib3B0aW1hbCI6IDEyODAKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJuYXJyb3ciLAogICAgICAic2VlZCI6IDcyMTE0MywKICAgICAgInJvd3MiOiBbCiAgICAgICAgMywKICAgICAgICAzLAogICAgICAgIDIKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDIwNDgsCiAgICAgICJwcm9vZiI6IDU3NiwKICAgICAgInN1ZmZpY2llbnQiOiA2MjQsCiAgICAgICJvdmVycmVhZCI6IDAsCiAgICAgICJtaXNzZWQiOiA0OCwKICAgICAgInNhbWVfcGF0aCI6IDYyNCwKICAgICAgIm9wdGltYWwiOiAxMjgwCiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibmFycm93IiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDQsCiAgICAgICAgNAogICAgICBdLAogICAgICAicnVsZSI6ICJuZXciLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDUsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDM1MiwKICAgICAgInN1ZmZpY2llbnQiOiAxNzQ0LAogICAgICAib3ZlcnJlYWQiOiAxMjgwLAogICAgICAibWlzc2VkIjogMTEyLAogICAgICAic2FtZV9wYXRoIjogODQwLAogICAgICAib3B0aW1hbCI6IDI4MTYKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJtaXhlZCIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAyLAogICAgICAgIDIsCiAgICAgICAgMiwKICAgICAgICAyCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiA0MDk2LAogICAgICAicHJvb2YiOiAyMjcyLAogICAgICAic3VmZmljaWVudCI6IDIzMDQsCiAgICAgICJvdmVycmVhZCI6IDAsCiAgICAgICJtaXNzZWQiOiAzMiwKICAgICAgInNhbWVfcGF0aCI6IDQwNjQsCiAgICAgICJvcHRpbWFsIjogMjMwNAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm1peGVkIiwKICAgICAgInNlZWQiOiA3MjExNDIsCiAgICAgICJyb3dzIjogWwogICAgICAgIDQsCiAgICAgICAgNAogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogNDA5NiwKICAgICAgInByb29mIjogMjQ2NCwKICAgICAgInN1ZmZpY2llbnQiOiAzMDcyLAogICAgICAib3ZlcnJlYWQiOiA0ODAsCiAgICAgICJtaXNzZWQiOiAxMjgsCiAgICAgICJzYW1lX3BhdGgiOiAzNDg4LAogICAgICAib3B0aW1hbCI6IDMwNzIKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJtaXhlZCIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogODE5MiwKICAgICAgInByb29mIjogMzcxMiwKICAgICAgInN1ZmZpY2llbnQiOiAzODA4LAogICAgICAib3ZlcnJlYWQiOiA2NCwKICAgICAgIm1pc3NlZCI6IDMyLAogICAgICAic2FtZV9wYXRoIjogNzUyMCwKICAgICAgIm9wdGltYWwiOiA0MDk2CiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibWl4ZWQiLAogICAgICAic2VlZCI6IDcyMTE0MiwKICAgICAgInJvd3MiOiBbCiAgICAgICAgMiwKICAgICAgICAzLAogICAgICAgIDMKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDIwNDgsCiAgICAgICJwcm9vZiI6IDEyODAsCiAgICAgICJzdWZmaWNpZW50IjogMTI4MCwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiAyMDQ4LAogICAgICAib3B0aW1hbCI6IDEyODAKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJtaXhlZCIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDIsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogMjA0OCwKICAgICAgInByb29mIjogMTIxNiwKICAgICAgInN1ZmZpY2llbnQiOiAxMjgwLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogNjQsCiAgICAgICJzYW1lX3BhdGgiOiAxOTg0LAogICAgICAib3B0aW1hbCI6IDEyODAKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJtaXhlZCIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMgogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogMjA0OCwKICAgICAgInByb29mIjogMTEyMCwKICAgICAgInN1ZmZpY2llbnQiOiAxMTIwLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDE5ODQsCiAgICAgICJvcHRpbWFsIjogMTI4MAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm1peGVkIiwKICAgICAgInNlZWQiOiA3MjExNDIsCiAgICAgICJyb3dzIjogWwogICAgICAgIDQsCiAgICAgICAgNAogICAgICBdLAogICAgICAicnVsZSI6ICJuZXciLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDUsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDMwNCwKICAgICAgInN1ZmZpY2llbnQiOiAxNjMyLAogICAgICAib3ZlcnJlYWQiOiAxMjAwLAogICAgICAibWlzc2VkIjogMTEyLAogICAgICAic2FtZV9wYXRoIjogMCwKICAgICAgIm9wdGltYWwiOiAyODE2CiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibWl4ZWQiLAogICAgICAic2VlZCI6IDcyMTE0MywKICAgICAgInJvd3MiOiBbCiAgICAgICAgMiwKICAgICAgICAyLAogICAgICAgIDIsCiAgICAgICAgMgogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogNDA5NiwKICAgICAgInByb29mIjogMjMwNCwKICAgICAgInN1ZmZpY2llbnQiOiAyMzA0LAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDQwOTYsCiAgICAgICJvcHRpbWFsIjogMjMwNAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm1peGVkIiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDQsCiAgICAgICAgNAogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogNDA5NiwKICAgICAgInByb29mIjogMzA3MiwKICAgICAgInN1ZmZpY2llbnQiOiAzMDcyLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDQwOTYsCiAgICAgICJvcHRpbWFsIjogMzA3MgogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm1peGVkIiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDMsCiAgICAgICAgMywKICAgICAgICAzCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiA4MTkyLAogICAgICAicHJvb2YiOiA0MDk2LAogICAgICAic3VmZmljaWVudCI6IDQwOTYsCiAgICAgICJvdmVycmVhZCI6IDAsCiAgICAgICJtaXNzZWQiOiAwLAogICAgICAic2FtZV9wYXRoIjogODE5MiwKICAgICAgIm9wdGltYWwiOiA0MDk2CiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibWl4ZWQiLAogICAgICAic2VlZCI6IDcyMTE0MywKICAgICAgInJvd3MiOiBbCiAgICAgICAgMiwKICAgICAgICAzLAogICAgICAgIDMKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDIwNDgsCiAgICAgICJwcm9vZiI6IDEyODAsCiAgICAgICJzdWZmaWNpZW50IjogMTI4MCwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiAyMDQ4LAogICAgICAib3B0aW1hbCI6IDEyODAKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJtaXhlZCIsCiAgICAgICJzZWVkIjogNzIxMTQzLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDIsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogMjA0OCwKICAgICAgInByb29mIjogMTI4MCwKICAgICAgInN1ZmZpY2llbnQiOiAxMjgwLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDIwNDgsCiAgICAgICJvcHRpbWFsIjogMTI4MAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm1peGVkIiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDMsCiAgICAgICAgMywKICAgICAgICAyCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiAyMDQ4LAogICAgICAicHJvb2YiOiAxMTUyLAogICAgICAic3VmZmljaWVudCI6IDExNTIsCiAgICAgICJvdmVycmVhZCI6IDAsCiAgICAgICJtaXNzZWQiOiAwLAogICAgICAic2FtZV9wYXRoIjogMjA0OCwKICAgICAgIm9wdGltYWwiOiAxMjgwCiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibWl4ZWQiLAogICAgICAic2VlZCI6IDcyMTE0MywKICAgICAgInJvd3MiOiBbCiAgICAgICAgNCwKICAgICAgICA0CiAgICAgIF0sCiAgICAgICJydWxlIjogIm5ldyIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNSwKICAgICAgImNhc2VzIjogNDA5NiwKICAgICAgInByb29mIjogMjU2LAogICAgICAic3VmZmljaWVudCI6IDEzNjgsCiAgICAgICJvdmVycmVhZCI6IDk5MiwKICAgICAgIm1pc3NlZCI6IDEyMCwKICAgICAgInNhbWVfcGF0aCI6IDAsCiAgICAgICJvcHRpbWFsIjogMjgxNgogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogInRyYWNlIiwKICAgICAgInNlZWQiOiA3MjExNDIsCiAgICAgICJyb3dzIjogWwogICAgICAgIDIsCiAgICAgICAgMiwKICAgICAgICAyLAogICAgICAgIDIKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDIzMDQsCiAgICAgICJzdWZmaWNpZW50IjogMjMwNCwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiA0MDk2LAogICAgICAib3B0aW1hbCI6IDIzMDQKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJ0cmFjZSIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICA0LAogICAgICAgIDQKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDMwNzIsCiAgICAgICJzdWZmaWNpZW50IjogMzA3MiwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiA0MDk2LAogICAgICAib3B0aW1hbCI6IDMwNzIKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJ0cmFjZSIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogODE5MiwKICAgICAgInByb29mIjogNDA5NiwKICAgICAgInN1ZmZpY2llbnQiOiA0MDk2LAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDgxOTIsCiAgICAgICJvcHRpbWFsIjogNDA5NgogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogInRyYWNlIiwKICAgICAgInNlZWQiOiA3MjExNDIsCiAgICAgICJyb3dzIjogWwogICAgICAgIDIsCiAgICAgICAgMywKICAgICAgICAzCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiAyMDQ4LAogICAgICAicHJvb2YiOiAxMjgwLAogICAgICAic3VmZmljaWVudCI6IDEyODAsCiAgICAgICJvdmVycmVhZCI6IDAsCiAgICAgICJtaXNzZWQiOiAwLAogICAgICAic2FtZV9wYXRoIjogMjA0OCwKICAgICAgIm9wdGltYWwiOiAxMjgwCiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAidHJhY2UiLAogICAgICAic2VlZCI6IDcyMTE0MiwKICAgICAgInJvd3MiOiBbCiAgICAgICAgMywKICAgICAgICAyLAogICAgICAgIDMKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDIwNDgsCiAgICAgICJwcm9vZiI6IDEyODAsCiAgICAgICJzdWZmaWNpZW50IjogMTI4MCwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiAyMDQ4LAogICAgICAib3B0aW1hbCI6IDEyODAKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJ0cmFjZSIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMgogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogMjA0OCwKICAgICAgInByb29mIjogMTE1MiwKICAgICAgInN1ZmZpY2llbnQiOiAxMTUyLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDIwNDgsCiAgICAgICJvcHRpbWFsIjogMTI4MAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogInRyYWNlIiwKICAgICAgInNlZWQiOiA3MjExNDIsCiAgICAgICJyb3dzIjogWwogICAgICAgIDQsCiAgICAgICAgNAogICAgICBdLAogICAgICAicnVsZSI6ICJuZXciLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDUsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDQ2NCwKICAgICAgInN1ZmZpY2llbnQiOiAyMDA4LAogICAgICAib3ZlcnJlYWQiOiA1OTIsCiAgICAgICJtaXNzZWQiOiAzNjAsCiAgICAgICJzYW1lX3BhdGgiOiA3NjAsCiAgICAgICJvcHRpbWFsIjogMjgxNgogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogInRyYWNlIiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDIsCiAgICAgICAgMiwKICAgICAgICAyLAogICAgICAgIDIKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDIzMDQsCiAgICAgICJzdWZmaWNpZW50IjogMjMwNCwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiA0MDk2LAogICAgICAib3B0aW1hbCI6IDIzMDQKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJ0cmFjZSIsCiAgICAgICJzZWVkIjogNzIxMTQzLAogICAgICAicm93cyI6IFsKICAgICAgICA0LAogICAgICAgIDQKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDMwNzIsCiAgICAgICJzdWZmaWNpZW50IjogMzA3MiwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiA0MDk2LAogICAgICAib3B0aW1hbCI6IDMwNzIKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJ0cmFjZSIsCiAgICAgICJzZWVkIjogNzIxMTQzLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMwogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogODE5MiwKICAgICAgInByb29mIjogNDA5NiwKICAgICAgInN1ZmZpY2llbnQiOiA0MDk2LAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDgxOTIsCiAgICAgICJvcHRpbWFsIjogNDA5NgogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogInRyYWNlIiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDIsCiAgICAgICAgMywKICAgICAgICAzCiAgICAgIF0sCiAgICAgICJydWxlIjogImZhbWlsaWFyIiwKICAgICAgInJlYWRzX2FsbG93ZWQiOiA0LAogICAgICAiY2FzZXMiOiAyMDQ4LAogICAgICAicHJvb2YiOiAxMjgwLAogICAgICAic3VmZmljaWVudCI6IDEyODAsCiAgICAgICJvdmVycmVhZCI6IDAsCiAgICAgICJtaXNzZWQiOiAwLAogICAgICAic2FtZV9wYXRoIjogMjA0OCwKICAgICAgIm9wdGltYWwiOiAxMjgwCiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAidHJhY2UiLAogICAgICAic2VlZCI6IDcyMTE0MywKICAgICAgInJvd3MiOiBbCiAgICAgICAgMywKICAgICAgICAyLAogICAgICAgIDMKICAgICAgXSwKICAgICAgInJ1bGUiOiAiZmFtaWxpYXIiLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDQsCiAgICAgICJjYXNlcyI6IDIwNDgsCiAgICAgICJwcm9vZiI6IDEyODAsCiAgICAgICJzdWZmaWNpZW50IjogMTI4MCwKICAgICAgIm92ZXJyZWFkIjogMCwKICAgICAgIm1pc3NlZCI6IDAsCiAgICAgICJzYW1lX3BhdGgiOiAyMDQ4LAogICAgICAib3B0aW1hbCI6IDEyODAKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJ0cmFjZSIsCiAgICAgICJzZWVkIjogNzIxMTQzLAogICAgICAicm93cyI6IFsKICAgICAgICAzLAogICAgICAgIDMsCiAgICAgICAgMgogICAgICBdLAogICAgICAicnVsZSI6ICJmYW1pbGlhciIsCiAgICAgICJyZWFkc19hbGxvd2VkIjogNCwKICAgICAgImNhc2VzIjogMjA0OCwKICAgICAgInByb29mIjogMTE1MiwKICAgICAgInN1ZmZpY2llbnQiOiAxMTUyLAogICAgICAib3ZlcnJlYWQiOiAwLAogICAgICAibWlzc2VkIjogMCwKICAgICAgInNhbWVfcGF0aCI6IDIwNDgsCiAgICAgICJvcHRpbWFsIjogMTI4MAogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogInRyYWNlIiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJyb3dzIjogWwogICAgICAgIDQsCiAgICAgICAgNAogICAgICBdLAogICAgICAicnVsZSI6ICJuZXciLAogICAgICAicmVhZHNfYWxsb3dlZCI6IDUsCiAgICAgICJjYXNlcyI6IDQwOTYsCiAgICAgICJwcm9vZiI6IDg5NiwKICAgICAgInN1ZmZpY2llbnQiOiAyMjI0LAogICAgICAib3ZlcnJlYWQiOiA0MTYsCiAgICAgICJtaXNzZWQiOiA0OCwKICAgICAgInNhbWVfcGF0aCI6IDg5NiwKICAgICAgIm9wdGltYWwiOiAyODE2CiAgICB9CiAgXSwKICAiYm91bmRhcnlfdGVzdCI6IFsKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm5hcnJvdyIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicGFpcnMiOiA2NCwKICAgICAgIm1vZGVsX2NvcnJlY3QiOiA2LAogICAgICAic2NyaXB0X2NvcnJlY3QiOiAzMCwKICAgICAgImJvdGhfZm9sbG93X3NjcmlwdCI6IDQwCiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAibmFycm93IiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJwYWlycyI6IDY0LAogICAgICAibW9kZWxfY29ycmVjdCI6IDYsCiAgICAgICJzY3JpcHRfY29ycmVjdCI6IDMwLAogICAgICAiYm90aF9mb2xsb3dfc2NyaXB0IjogMzMKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJtaXhlZCIsCiAgICAgICJzZWVkIjogNzIxMTQyLAogICAgICAicGFpcnMiOiA2NCwKICAgICAgIm1vZGVsX2NvcnJlY3QiOiAxMSwKICAgICAgInNjcmlwdF9jb3JyZWN0IjogMzAsCiAgICAgICJib3RoX2ZvbGxvd19zY3JpcHQiOiA0NQogICAgfSwKICAgIHsKICAgICAgInN0cmF0ZWd5IjogIm1peGVkIiwKICAgICAgInNlZWQiOiA3MjExNDMsCiAgICAgICJwYWlycyI6IDY0LAogICAgICAibW9kZWxfY29ycmVjdCI6IDI1LAogICAgICAic2NyaXB0X2NvcnJlY3QiOiAzMCwKICAgICAgImJvdGhfZm9sbG93X3NjcmlwdCI6IDU5CiAgICB9LAogICAgewogICAgICAic3RyYXRlZ3kiOiAidHJhY2UiLAogICAgICAic2VlZCI6IDcyMTE0MiwKICAgICAgInBhaXJzIjogNjQsCiAgICAgICJtb2RlbF9jb3JyZWN0IjogMzAsCiAgICAgICJzY3JpcHRfY29ycmVjdCI6IDMwLAogICAgICAiYm90aF9mb2xsb3dfc2NyaXB0IjogNjQKICAgIH0sCiAgICB7CiAgICAgICJzdHJhdGVneSI6ICJ0cmFjZSIsCiAgICAgICJzZWVkIjogNzIxMTQzLAogICAgICAicGFpcnMiOiA2NCwKICAgICAgIm1vZGVsX2NvcnJlY3QiOiAzMCwKICAgICAgInNjcmlwdF9jb3JyZWN0IjogMzAsCiAgICAgICJib3RoX2ZvbGxvd19zY3JpcHQiOiA2NAogICAgfQogIF0KfQo=" download="Sequential-choice-aggregate.json">Download aggregate counts for the follow-up (JSON)</a></p>
+</details></section><section id="forecast" aria-labelledby="h-forecast"><h2 id="h-forecast">A better match led to a worse prediction</h2><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> Choosing the second question after seeing the first answer helped the model identify cell samples. Fixed questions led to better predictions of what another lab would measure.</p><p>A sample can look different the second time a lab measures it. Even if a model identifies the right sample, can it predict what another lab will see?</p>
+<p>We used 300 cell profiles from JUMP. Each profile records what cells looked like under a microscope. We divided the profiles into 75 groups of four. In each trial, we hid the name of one profile and allowed two yes or no questions.</p>
+<p>The first task was to identify the profile. The second was to predict three measurements of the same sample from another source.</p>
+<p>We compared three strategies. One model learned to ask questions that would help it tell the profiles apart. Its teacher chose the second question after seeing the first answer. Another model learned from a teacher that chose at random. For comparison, we also chose two questions in advance for each group.</p>
+<p>The same program turned the answers into predictions for all three strategies. When several profiles tied, the program split the credit and averaged their predictions. When one profile was the closest match, the program treated its prediction as certain.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Strategy</th><th scope="col">Identity credit</th><th scope="col">Brier loss</th></tr></thead><tbody><tr><td>Fixed pair</td><td>49.5%</td><td>0.2846</td></tr><tr class="win"><td>Adaptive questions</td><td>55.0%</td><td>0.3478</td></tr><tr><td>Random-action training</td><td>45.5%</td><td>0.2968</td></tr><tr><td>No information</td><td>25.0%</td><td>0.2500</td></tr></tbody></table></div><p class="fine">The identity score rewards correct matches. Brier loss measures how far a predicted probability was from the outcome. Lower is better. We scored 300 matches and 900 predictions.</p><p>The model that could change its second question gained <strong>5.5 percentage points</strong> in identity credit over the fixed pair. But its forecast loss was 0.0631 higher, using unrounded scores. With our original rule, predicting 50% every time beat all three strategies.</p>
+<p>Try moving the probability below from 50% to 90%. When the measurement agrees, the loss drops from 0.25 to 0.01. When it disagrees, the loss rises to 0.81.</p>
+<figure class="demo slider-demo">
+    <div class="demo-head"><b>What does confidence cost?</b><output for="conf" id="prob">90%</output></div>
+    <label for="conf">Forecast probability of a positive outcome</label>
+    <input type="range" value="90" min="0" max="100" step="1" id="conf" disabled>
+    <div class="loss-demo">
+        <span>Positive observed <b id="rightScore">0.0100</b></span>
+        <span>Negative observed <b id="wrongScore">0.8100</b></span>
+    </div>
+    <figcaption><span class="caption-index">Figure 3</span>Illustrative calculation for one binary outcome. The loss is the square of the difference between the probability and the outcome, encoded as 1 or 0. Smaller is better.</figcaption></figure>
+<p>We tried giving the program some room for doubt even when it found a single match. We tested the new rule on four more combinations of data sources. Both approaches now beat the constant forecast. The fixed questions still gave better predictions all four times. Their average loss was <strong>0.2312</strong>, compared with <strong>0.2359</strong> for the adaptive model.</p>
+<details class="detail"><summary>How did we check the forecasts?</summary><p>The adaptive choices matched a script that splits the candidate set evenly in all 75 groups. The four follow-up comparisons reused the same subjects. Different sources can also share a laboratory.</p>
+<p>A single training seed compared two teachers that differed on 2,878 of 6,144 labels. Sixteen of the 75 opening prompts had appeared verbatim during training. Reference sources 3, 5 and 10 defined the task, source 4 supplied the query and source 6 supplied the target. Resampling whole groups gave reported 95% intervals of +1.8 to +9.3 points for identification and +0.0415 to +0.0869 for loss. This is a constructed lookup task on processed profiles.</p>
+</details></section><section id="cost" aria-labelledby="h-cost"><h2 id="h-cost">What did 302 extra proofs cost?</h2><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> The model proved 302 more claims by using 302 more distinct observations. When both strategies had the same budget and could reuse observations, they tied.</p><p>Two researchers ask different questions about the same sample. Both need the same measurement. If one researcher has already paid for it, how much should it cost the other?</p>
+<p>We trained two more models using additional batches of data for the same 300 profiles. We asked two questions about each of 900 records. The model that could adapt used 2.31 observations per question on average. The model that followed a fixed order used 2.64. At first, adapting looked cheaper.</p>
+<p>Then we went back to the saved decisions. Both models could reuse an observation across the two questions. The model with a fixed order happened to reuse more. What if we charged each model only once for each observation?</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">How we counted</th><th scope="col">Distinct reads</th><th scope="col">Proofs</th></tr></thead><tbody><tr><td>Fixed order</td><td>2,700</td><td>1,375</td></tr><tr><td>Adaptive, equal budget</td><td>2,700</td><td>1,375</td></tr><tr><td>Adaptive, both questions</td><td>3,002</td><td>1,677</td></tr><tr><td>Fixed order plus 302 checks</td><td>3,002</td><td>1,677</td></tr></tbody></table></div><p>The adaptive model proved <strong>302 more claims</strong>. It also used <strong>302 more distinct observations</strong>. When we gave both models three observations per record to share across the two questions, each proved 1,375 claims. Give the fixed strategy the same 302 extra observations and it catches up exactly.</p>
+<figure class="demo slider-demo">
+    <div class="demo-head"><b>One more observation per unfinished record</b><output id="added" for="extra">302</output></div>
+    <label for="extra">Additional shared inspections, from 0 to 302</label>
+    <input type="range" value="302" min="0" max="302" step="1" id="extra" disabled>
+    <div class="loss-demo">
+      <span>Total reads <b id="reads">3,002</b></span>
+      <span>Proofs, either allocation <b id="proofs">1,677</b></span>
+    </div>
+    <figcaption><span class="caption-index">Figure 4</span>Arithmetic replay. At three reads per record both paths prove 1,375 claims. Any 302 of the 425 unresolved records can close the gap if we pay for those fourth reads.</figcaption></figure><p>How often did those claims hold up on three more sets of measurements? For the 302 extra claims, the new results agreed in 581 of 906 comparisons, about 64%. For the claims both strategies proved, they agreed in 3,304 of 4,125 comparisons, about 80%.</p>
+<details class="detail"><summary>What equal cost can and cannot establish</summary><p>There were 1,800 claims. The shared-cost comparison is a retrospective replay using an exact checker. We changed 544 action labels among 4,096 training examples and used one seed. Neither model was trained for the joint objective. The tie concerns the specific saved paths. A retrospective tree chosen separately for each readout could reach 1,401 proofs on this archive. The broader study missed its success criterion because the direction of the effect reversed on two larger shapes.</p>
+<p>Would the model spend the 302 extra reads better than random allocation? Award one point for a repeated claim, subtract one for disagreement and assign zero for deferral. The adaptive advantage over random allocation was 0.52 points per 100 comparisons across 5,400 comparisons, with a grouped 95% interval from −0.22 to +1.25. This is inconclusive. The measurements were already available. We cannot translate read counts into laboratory savings.</p>
+</details></section><section id="evidence" aria-labelledby="h-evidence"><h2 id="h-evidence">What did the models learn?</h2><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> A model can learn which question to ask and still miss when the answer matters. Our next test would ask whether changing course leads to better predictions on fresh data at the same cost.</p><p>The <a href="../methods-reader/index.html#limits">paper reader</a> identified a source more often. The <a href="../assay-lab/index.html#example">lab reader</a> cited more of the facts it needed to reach a verdict. The models in our puzzles learned to ask a different question when the evidence changed.</p>
+<p>We could teach each of those skills. What proved harder was teaching a model to recognize when its usual approach would lead it astray.</p>
+<p>Go back to the lab with time for ten experiments. Before the first result comes in, ask the model which outcome would make it change the second experiment. Then check whether it does.</p>
+<p>Give a simpler strategy the same budget. See which one makes better predictions on fresh data. That’s the test we’d want an AI investigator to pass before we gave it the next nine experiments.</p>
+<h3>Check the results</h3><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> The downloads let you check the reported counts and the best possible puzzle scores without training a model.</p>
+<a href="../checks/notebook-evidence.zip" class="bundle" download><div><b>Download the research notebook checks</b><span>Four aggregate records, a standard-library verifier and exact board calculations · ZIP</span></div><svg class="arrow" width="22" height="22" viewBox="0 0 23 23" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M11 3v16m-6.5-6.5L11 19l6.5-6.5"/></svg></a><p>Extract the archive and run the command below. It checks the arithmetic, the voting shortcut and the exact limits for the board puzzles. It uses recorded counts and intervals as inputs. It doesn’t retrain the models. The <a href="#follow-up">follow-up on row labels</a> has a separate download under “What happened when we changed the rule?” The <a href="#timing">timing comparison</a> has its own exact calculation.</p>
+<pre><code class="language-sh">python3 -I -B check.py
+</code></pre>
+<h3>Research context</h3><p class="brief tldr" data-tldr-new><strong>TL;DR</strong> Earlier studies inspired three checks. Change a learned rule, compare the model with a simple program, and test its predictions on fresh measurements.</p>
+<p><a href="https://arxiv.org/abs/2605.26087" target="_blank" rel="noopener noreferrer">DiscoverPhysics</a> tests whether familiar rules survive a changed world. We changed a convention during training and kept the test prompt fixed. <a href="https://arxiv.org/abs/2410.13956" target="_blank" rel="noopener noreferrer">The transcriptomics benchmark</a> motivated checking simple baselines. <a href="https://arxiv.org/abs/2605.10876" target="_blank" rel="noopener noreferrer">AssayBench</a> motivated asking for predictions across contexts. Our experiments do not reproduce any of those papers. <a href="https://arxiv.org/abs/2208.03810" target="_blank" rel="noopener noreferrer">Work on adaptive Boolean evaluation</a> provides context for the board controls.</p>
+<p>We used separate research fits of <a href="https://huggingface.co/Qwen/Qwen3-8B" target="_blank" rel="noopener noreferrer">Qwen3-8B</a> and, in the last two studies, JUMP metadata 0.11.0 with data from the <a href="https://registry.opendata.aws/cellpainting-gallery/" target="_blank" rel="noopener noreferrer">Cell Painting Gallery</a>.</p>
+<details class="detail"><summary>Compute and scope</summary><p>The four convention fits reserved $9.04 on Hugging Face Jobs in addition to $4.25 reserved on an earlier pair that timed out. The first sequential study reserved $8.36 including its pilot. This figure excludes the later training runs on varied layouts and row labels. Those are authorization bounds. The account balance moved by approximately $4.50 across six additional archive jobs, with no reliable split between studies. The memory analysis and shared-budget replay reused saved results. Modal CPU functions coordinated jobs.</p>
+</details>
+<details class="detail" id="credits"><summary>Illustration and credits</summary><p>We used OpenAI image generation for the cover illustration. Type set in <a href="../assets/newsreader-OFL.txt">Newsreader</a>, <a href="../assets/publicsans-OFL.txt">Public Sans</a> and <a href="../assets/ibmplexmono-OFL.txt">IBM Plex Mono</a>.<br>Figures use reported counts. Replays show recorded decisions. <a href="#top">Return to the cover</a>.</p></details>
+</section></div></div></article>
+<a class="a-next" href="../home.html"><div><span class="cap">Back to both entries</span><strong>The Assay Investigator</strong></div><span class="arr" aria-hidden="true">→</span></a></main><footer class="footer shell"><div><a href="../home.html">The Assay Investigator</a><span>Kshitij Gupta</span></div><span class="indicator">White Circle Halo &nbsp; / &nbsp; 2026</span><a href="#top">Back to top ↑</a></footer><script>(() => {
+ const demo=document.querySelector('.short-rows');
+ if(!demo) return;
+ const edit=demo.querySelector('.edit-third');
+ const boards=demo.querySelectorAll('.board');
+ const base=[...boards].map(x=>[x.innerHTML,x.ariaLabel,x.nextElementSibling.textContent]);
+ const comment=demo.querySelector('.comment');
+ const defaultText=comment.textContent;
+ edit.hidden=false;
+ edit.addEventListener('click',()=>{
+  const flipped=edit.getAttribute('aria-pressed')==='false';
+  edit.setAttribute('aria-pressed',String(flipped));
+  for(let i=0;i<2;i++){
+   const b=boards[i];
+   b.innerHTML=base[flipped?0:i][0];
+   b.ariaLabel=flipped?'Row three shows two pluses. Both readers have proved yes.':base[i][1];
+   b.nextElementSibling.textContent=flipped?'Proved yes':base[i][2];
+   if(flipped)b.querySelector('.third').textContent='+';
+  }
+  comment.textContent=flipped?'The third sign is a plus. Both models check the square next to it. The row has two pluses, so the answer is yes.':defaultText;
+ });
+ const get=id=>document.getElementById(id);
+ function hook(id,callback){
+   const field=get(id);
+   field.disabled=false;
+   function update(){callback(Number(field.value));}
+   field.addEventListener('input',update);
+   update();
+ }
+ hook('conf',p=>{
+  get('prob').textContent=p+'%';
+  get('rightScore').textContent=((1-p/100)**2).toFixed(4);
+  get('wrongScore').textContent=((p/100)**2).toFixed(4);
+ });
+ hook('extra',n=>{
+  get('added').textContent=String(n);
+  get('reads').textContent=(2700+n).toLocaleString('en-US');
+  get('proofs').textContent=(1375+n).toLocaleString('en-US');
+ });
+})();
+</script><script data-tldr-new>
+(()=>{
+ const root=document.querySelector('#report'), toggle=root.querySelector('#skim-switch input');
+ // Keep the section in view when the reader switches back to the full article.
+ let anchor;
+ function updateRail(){
+   if(!toggle.checked)return;
+   const links=Array.from(document.querySelectorAll('.rail a'));
+   const selected=links.findLast(a=>document.getElementById(a.hash.slice(1))?.getBoundingClientRect().top<=95)||links[0];
+   for(const a of links){
+     if(a===selected)a.setAttribute('aria-current','location');
+     else a.removeAttribute('aria-current');
+   }
+ }
+ function refresh(){if(toggle.checked)requestAnimationFrame(updateRail)}
+ addEventListener('scroll',refresh,{passive:true});
+ addEventListener('resize',refresh);
+ const here=()=>Array.from(root.querySelectorAll(':scope>section>h2,:scope>section>h3')).findLast(h=>h.getBoundingClientRect().top<=95);
+ toggle.parentElement.addEventListener('pointerdown',()=>{anchor=here()});
+ toggle.addEventListener('keydown',()=>{anchor=here()});
+ toggle.addEventListener('change',()=>{
+   const heading=anchor; anchor=null;
+   if(heading&&toggle.getBoundingClientRect().top<45) heading.scrollIntoView({block:'start',behavior:'instant'});
+   dispatchEvent(new Event('resize'));requestAnimationFrame(updateRail);
+ });
+ function revealFull(){
+   const target=document.getElementById(location.hash.slice(1));
+   if(toggle.checked&&target&&root.contains(target)&&!target.getClientRects().length){
+     toggle.checked=false;
+     target.scrollIntoView({block:'start',behavior:'instant'});
+   }
+ }
+ addEventListener('hashchange',revealFull);
+ addEventListener('pageshow',revealFull);
+})();
+</script></body></html>

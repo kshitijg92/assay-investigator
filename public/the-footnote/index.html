@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10100f">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Two papers report the same number. Did anyone measure it twice? Follow a detective and her AI assistant through six illustrated chapters of Methods Reader.">
+  <title>The Footnote · The Assay Investigator · Methods Reader</title>
+  <link rel="stylesheet" href="chapters.css">
+</head>
+<body id="top">
+<header>
+  <a class="home" href="../home.html"><span class="spark" aria-hidden="true"></span>The Assay Investigator</a>
+  <span>01 / Methods Reader</span>
+  <a href="../methods-reader/index.html#example" target="_blank" rel="noopener noreferrer">Read the study <b aria-hidden="true">↗</b></a>
+</header>
+<nav class="ink-index" aria-label="Jump to page">
+  <a href="#top" aria-label="Page 1, The envelope">01<span>The envelope</span></a>
+  <a href="#clue" aria-label="Page 2, The clue">02<span>The clue</span></a>
+  <a href="#assistant" aria-label="Page 3, Help wanted">03<span>Help wanted</span></a>
+  <a href="#replies" aria-label="Page 4, Six replies">04<span>Six replies</span></a>
+  <a href="#question" aria-label="Page 5, One question">05<span>One question</span></a>
+  <a href="#open" aria-label="Page 6, Case open">06<span>Case open</span></a>
+</nav>
+<main class="ink-story" aria-labelledby="ink-title">
+<section class="redraw ink-sheet" aria-label="The envelope">
+  <div class="folio"><span>The Footnote</span><span>Methods Reader</span><b>01 / 06</b></div>
+  <div class="panel cover">
+    <img fetchpriority="high" src="../art/street.webp" alt="Rain washes the city streets. In the only lit window, a detective in a fedora works late.">
+    <h1 id="ink-title"><img src="masthead.svg" alt="The Footnote"></h1>
+    <p class="cap bottom right">I keep the books for science.</p>
+  </div>
+  <div class="pair knock">
+    <div class="panel entry">
+      <img src="../art/ledger.webp" alt="My pen rests on a yellow line in the ledger.">
+      <p class="cap top left">Every experiment gets an entry.</p>
+      <p class="cap bottom right">Every result gets a <b>line.</b></p>
+    </div>
+    <div class="panel door">
+      <img src="../art/Door.webp" alt="A yellow envelope slides under the door and stops at my boot.">
+      <p class="cap top left">One night, just as I was closing up…</p>
+      <svg class="ink-sound" viewBox="0 0 224 84" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="skewX(-17) translate(24 0)">
+            <path stroke-width="5" d="M20 49C41 32 4 54 17 57S22 71 8 67M48 39C50 31 22 43 35 50S50 66 26 64M81 28C71 21 41 39 61 46S72 62 50 61M92 22 84 61M116 16 107 59M85 43 117 32M129 15 120 58M157 8 126 36 150 55M180 4 165 36M160 50 161 48"/>
+            <path stroke-width="2" d="M4 78 202 60M93 77 180 65"/>
+          </g>
+        </svg>
+    </div>
+  </div>
+  <div class="pair delivery">
+    <div class="panel letter">
+      <img src="../art/Letter.webp" alt="I lift the envelope to the light. A black asterisk marks the flap.">
+      <p class="cap top right">No return address.<br>Just a little star.</p>
+    </div>
+    <div class="panel files">
+      <img src="../art/Files.webp" alt="I hold up two papers under my desk lamp, one in each hand.">
+      <p class="cap bottom left">Two papers inside.</p>
+      <p class="cap bottom right yellow"><b>Same number.</b></p>
+    </div>
+  </div>
+  <div class="pair match">
+    <div class="panel papers" id="papers">
+      <img loading="lazy" src="../art/pair.webp" alt="I lay the papers side by side.">
+      <div class="ink-value first">
+        <span>Earlier paper</span>
+        <b>0.02538 <small>µM</small></b>
+      </div>
+      <a class="ink-value later" href="#footnote" title="Follow the asterisk to the footnote" aria-label="Later paper, 0.02538 micromolar. Follow the asterisk to the footnote.">
+        <span>Later paper</span>
+        <b>0.02538 <small>µM</small><i class="spark" aria-hidden="true"></i></b>
+      </a>
+    </div>
+    <div class="panel gaze">
+      <img loading="lazy" src="../art/Gaze.webp" alt="Yellow light catches my eye.">
+      <p class="cap top right">A match to <b>five<br>decimal places.</b></p>
+      <p class="cap bottom right">My clocks don’t even<br>agree on the hour.</p>
+    </div>
+  </div>
+</section>
+
+<section class="redraw ink-sheet" id="clue" aria-labelledby="clue-title">
+  <div class="folio"><span>The Footnote</span><span>Methods Reader</span><b>02 / 06</b></div>
+  <div class="panel clue">
+    <img loading="lazy" src="../art/Keys.webp" alt="My finger finds the yellow asterisk key on the typewriter.">
+    <h2 id="clue-title">The<br><em>clue</em></h2>
+  </div>
+  <div class="pair tracing">
+    <div class="panel labs">
+      <img loading="lazy" src="../art/labs.webp" alt="I picture two researchers. One at a microscope, the other holding a photograph.">
+      <p class="cap bottom left">Had each lab measured it separately?</p>
+    </div>
+    <div class="panel tracing-star">
+      <img loading="lazy" src="../art/archive.webp" alt="My finger follows the fine print under a photograph.">
+      <p class="cap top right">Or was one <b>citing</b> an earlier result?</p>
+      <p class="cap bottom right yellow">The little star led me here.</p>
+    </div>
+  </div>
+  <div class="panel clipping" id="footnote" tabindex="-1" role="group" aria-labelledby="ink-note-title">
+    <img loading="lazy" src="paper.webp" alt="I check the later paper under a magnifying glass.">
+    <div class="excerpt">
+      <h3 id="ink-note-title">Table 3 <span>Romidepsin (µM)</span></h3>
+      <table aria-label="Adapted row. One cell line per column.">
+        <thead><tr><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+        <tbody><tr><td><mark>0.02538</mark></td><td>0.0068</td><td>0.0493</td><td><span class="circled">0.01734</span></td></tr></tbody>
+      </table>
+      <p class="fine"><a href="#papers" aria-label="Back to the two papers"><i class="spark" aria-hidden="true"></i></a><span><b>Footnote, paraphrased</b>The first three columns come from earlier studies.</span></p>
+    </div>
+    <p class="cap bottom left">My number was first in the row.</p>
+    <p class="cap bottom right yellow">Only number <b>four</b> was new.</p>
+  </div>
+  <div class="panel return">
+    <img loading="lazy" src="paper.webp" alt="In the archives, I hand the envelope across the counter.">
+    <p class="cap left top">The authors had told me exactly where they got it.</p>
+    <p class="cap right bottom">I’d nearly made one experiment look like two.</p>
+  </div>
+  <div class="panel corridor">
+    <img loading="lazy" src="finale.webp" alt="I walk past shelf after shelf of records.">
+    <p class="cap top right">I kept both papers. I counted the experiment once.</p>
+    <p class="cap bottom right yellow">One little star saved me a big mistake. <b>How many had I missed?</b></p>
+  </div>
+  <p class="note">Fictional scene. Data from <a href="https://doi.org/10.3390/jpm11111075" target="_blank" rel="noopener noreferrer">Tsuchiya et al. (2021), Table 3</a>. One cell line per column. Adapted under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+</section>
+
+<section class="redraw ink-sheet" id="assistant" aria-labelledby="assistant-title">
+  <div class="folio"><span>The Footnote</span><span>Methods Reader</span><b>03 / 06</b></div>
+  <div class="panel drawer">
+    <img loading="lazy" src="../art/Records.webp" alt="I open one of hundreds of crowded filing drawers.">
+    <h2 id="assistant-title">Help<br><em>wanted</em></h2>
+    <p class="cap bottom right">And that was just <b>one drawer.</b></p>
+  </div>
+  <div class="panel recruit">
+    <img loading="lazy" src="forms.webp" alt="I look down at the paper curling out of a typewriter.">
+    <p class="cap top left">I needed an assistant.</p>
+    <p class="cap bottom right yellow">One with a taste for paperwork.</p>
+  </div>
+  <div class="panel twins">
+    <img loading="lazy" src="../art/Night.webp" alt="Two desks, identical typewriters. One has a yellow training folder.">
+    <p class="cap top left">We took two copies of an AI that could read research papers.</p>
+    <p class="cap bottom left">The <b>original</b> went straight to work.</p>
+    <p class="cap bottom right yellow">We <b>trained</b> the other on 704 examples of how to find evidence.</p>
+  </div>
+  <div class="panel clipboard">
+    <img loading="lazy" src="forms.webp" alt="I point to an example on a clipboard.">
+    <p class="cap left top">I gave both the same form.</p>
+    <div class="form">
+      <h3>Sample form · Table 3 <i class="spark" aria-hidden="true"></i></h3>
+      <dl>
+        <div><dt>Measurement</dt><dd>0.02538 µM</dd></div>
+        <div><dt>Source</dt><dd>Earlier study</dd></div>
+        <div><dt>Footnote<br><small>Paraphrased</small></dt><dd>Columns 1–3 came from earlier studies.</dd></div>
+      </dl>
+      <strong class="stamp">Already on file</strong>
+    </div>
+    <p class="cap left bottom">Find out who made the measurement. <b>Show me the words</b> that prove it.</p>
+  </div>
+  <div class="panel pencil">
+    <img loading="lazy" src="../art/Report.webp" alt="I take a red pencil to the returned forms.">
+    <p class="cap top left">A rule checked the forms and flagged claims for review.</p>
+    <p class="cap bottom right yellow"><b>Which copy made fewer mistakes?</b></p>
+  </div>
+  <p class="note">The sample form is shortened. The AI, Nemotron 3.5 Lightning, filled in seven fields. A rule checked six of them. A flag meant the measurement needed a closer look.</p>
+</section>
+
+<section class="redraw ink-sheet footnote" id="replies" aria-labelledby="replies-title">
+  <div class="folio"><span>The Footnote</span><span>Methods Reader</span><b>04 / 06</b></div>
+  <div class="panel opening">
+   <img loading="lazy" src="../art/Reject.webp" alt="I reach into the wastebasket and fish out a crumpled form.">
+   <h2 id="replies-title">Six<br><em>replies</em></h2>
+   <p class="cap waste top right">I checked the wastebasket.</p>
+   <p class="cap bottom left">Old habit.</p>
+  </div>
+  <div class="panel desks">
+   <img loading="lazy" src="../art/Desks.webp" alt="Two desks with identical typewriters, side by side.">
+   <p class="cap top left">Each copy of my assistant checked <b>163 claims from 95 papers.</b></p>
+   <p class="cap bottom right">Three rounds. <b>489 decisions each.</b></p>
+  </div>
+  <div class="panel ledger" role="group" aria-label="The detective’s error counts">
+   <div class="folio-art">
+    <img loading="lazy" src="../ink-samples/evidence.webp" alt="By the light of a desk lamp, I add up the mistakes in my ledger.">
+    <div class="side original" id="tallies" aria-live="polite">
+     <h3>Original</h3>
+     <p>False alarms <b>44</b></p>
+     <p>Missed flags <b>10</b></p>
+     <div class="sum actual">
+      <svg viewBox="0 0 181 112" class="numeral" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M83 9Q55 15 35 14Q25 45 24 54Q53 38 70 55Q81 69 61 89Q38 113 13 93"/>
+       <path d="M87 9Q51 11 34 13L23 52Q58 28 74 56M20 100Q49 111 70 78" stroke-width="2.3"/>
+       <path d="M134 9Q125 23 90 68L164 58M151 18L134 101"/>
+       <path d="M132 11L88 70L151 60M154 18L137 101" stroke-width="2.75"/>
+      </svg>
+      <span class="sr">54</span> errors
+     </div>
+     <div class="ceiling">With credit<br><b>48 errors</b></div>
+    </div>
+    <div class="side trained">
+     <h3>Trained</h3>
+     <p>False alarms <b>33</b></p>
+     <p>Missed flags <b>7</b></p>
+     <div class="sum">
+      <svg viewBox="0 0 181 112" class="numeral" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M57 11Q40 34 12 66L86 59M76 14L57 101"/>
+       <path d="M54 11L9 68L71 61M79 14L60 100" stroke-width="2.75"/>
+       <path d="M146 11C123 -2 87 66 101 92C111 113 141 100 157 65S167 5 146 11Z"/>
+       <path d="M147 13C126 -6 92 58 101 92M155 12Q183 28 143 83" stroke-width="2.2"/>
+      </svg>
+      <span class="sr">40</span> errors
+     </div>
+    </div>
+   </div>
+   <p class="cap corner yellow" id="gap" aria-live="polite"><span class="reported"><b>14 fewer mistakes.</b> That’s a 26% drop.</span><span class="revised">With credit, <b>eight fewer mistakes.</b></span></p>
+  </div>
+  <div class="pair">
+   <div class="panel stack">
+    <img loading="lazy" src="../art/Wire.webp" alt="Rejected replies pile up at the foot of a typewriter.">
+    <p class="cap left top">Replies we still couldn’t read after a retry counted as errors.</p>
+    <p class="cap bottom right">I found <b>six</b> from the original.<br>Four from the trained copy.</p>
+   </div>
+   <div class="panel recount">
+    <img loading="lazy" src="../art/Chapter.webp" alt="I raise a red stamp over the original model’s file.">
+    <div class="ink-switch">
+     <input class="sr" type="checkbox" id="credit" autocomplete="off" aria-controls="tallies gap" aria-label="Give credit for all six unreadable replies from the original model">
+     <label class="cap top right" for="credit" title="Toggle the recount in the ledger">
+       <span class="offer">What if I gave the original credit for <u>all six?</u></span>
+       <span class="restore">With credit, 48 errors. <u>Restore the tally.</u></span>
+     </label>
+    </div>
+    <div class="torn">
+     <b>54 − 6 = <span>48</span></b>
+     <svg aria-hidden="true" viewBox="0 0 96 90" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="4.6" d="M82 9C50 -6 4 17 4 50C5 101 97 81 90 36C88 17 73 12 47 11"/><path stroke-width="1.4" d="M86 24C60 -20 -3 22 6 57Q17 92 62 74T89 20"/></svg>
+    </div>
+   </div>
+  </div>
+  <div class="panel eyes">
+    <img loading="lazy" src="../art/archive.webp" alt="I look up from the file.">
+    <p class="cap top left yellow">The trained copy still made <b>eight fewer mistakes.</b></p>
+    <p class="cap bottom right">What if I put the form away?</p>
+  </div>
+  <p class="note">A false alarm sets aside a claim we should keep. A missed flag lets one through that we should set aside. A person checked 43 of the 163 reference labels. The recount is hypothetical and keeps the trained model at 40 errors.</p>
+
+</section>
+
+<section class="redraw ink-sheet" id="question" aria-labelledby="question-title">
+  <div class="folio"><span>The Footnote</span><span>Methods Reader</span><b>05 / 06</b></div>
+  <div class="panel original-file">
+    <img loading="lazy" src="../art/darkroom.webp" alt="I set the old file by the typewriter.">
+    <h2 id="question-title">One<br><em>question</em></h2>
+    <p class="cap right bottom">Back to that little star.</p>
+  </div>
+  <div class="panel reminder">
+    <img loading="lazy" src="../art/Report.webp" alt="I study the familiar page under my desk lamp.">
+    <p class="cap left top">In a separate test, there was my table again.</p>
+    <p class="cap right bottom">Three measurements came from earlier work. <b>Only the fourth was new.</b></p>
+  </div>
+  <div class="panel printout">
+    <img loading="lazy" src="audit.webp" alt="Both sets of decisions come off the machine on a single printout.">
+    <div class="comparison">
+      <h3>Which columns went into the ledger as new?</h3>
+      <table aria-label="Selected row from SCALE-1. Yes marks columns counted as new. Both models used the form.">
+        <thead><tr><th scope="col">Column</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr></thead>
+        <tbody>
+          <tr class="numbers"><th scope="row">Table 3 <small>(µM)</small></th><td>0.02538</td><td>0.0068</td><td>0.0493</td><td>0.01734</td></tr>
+          <tr><th scope="row">Original <small>with form</small></th><td><span class="circled">Yes</span></td><td>–</td><td><span class="circled">Yes</span></td><td><mark>Yes</mark></td></tr>
+          <tr><th scope="row">Trained <small>with form</small></th><td>–</td><td>–</td><td>–</td><td><mark>Yes</mark></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cap bottom left">The original counted two old results again.</p>
+    <p class="cap bottom right yellow">The trained copy got it right.</p>
+  </div>
+  <div class="pair exchange">
+    <div class="panel ask">
+      <img loading="lazy" src="../art/Night.webp" alt="I turn to the original copy.">
+      <p class="cap top right">I asked the original AI about each result.</p>
+      <p class="cap speech bottom left">Should I keep this result?</p>
+    </div>
+    <div class="panel reply">
+      <img loading="lazy" src="../art/Night.webp" alt="The keys clatter. Here comes the reply.">
+      <div class="answer">
+        <span>Original · Four replies</span>
+        <strong>Only column four.</strong>
+      </div>
+      <p class="cap bottom right">It marked 1–3 as cited. This time, it got all four right.</p>
+    </div>
+  </div>
+  <div class="panel reflection">
+    <img loading="lazy" src="../art/Reflection.webp" alt="In the rain-streaked window, I meet my own gaze.">
+    <p class="cap top left">I’d been asking what my assistant knew.</p>
+    <p class="cap bottom left yellow">Now I was looking at <b>how I’d asked.</b></p>
+  </div>
+  <p class="note">This was a separate study, SCALE-1. The team chose the row after seeing the results. This exchange paraphrases four individual decisions. One row cannot tell us which approach works best overall.</p>
+</section>
+
+<section class="redraw ink-sheet" id="open" aria-labelledby="open-title">
+  <div class="folio"><span>The Footnote</span><span>Methods Reader</span><b>06 / 06</b></div>
+  <div class="panel stacks-end" id="address">
+    <img loading="lazy" src="finale.webp" alt="I walk between rows of books as daylight reaches the archive.">
+    <h2 id="open-title">Case<br><em>open</em></h2>
+    <p class="cap bottom right">By dawn, I had two facts in my ledger.</p>
+  </div>
+  <div class="pair two-facts">
+    <div class="panel totals">
+      <img loading="lazy" src="../art/ledger.webp" alt="I underline the last entry in yellow.">
+      <p class="cap top left">Across <b>95 papers</b>, training cut mistakes from <b>54 to 40.</b></p>
+    </div>
+    <div class="panel direct">
+      <img loading="lazy" src="../art/darkroom.webp" alt="A typewriter waits on the desk between two yellow files.">
+      <p class="cap bottom right">But on <b>that one row</b>, the original got all four right when I asked directly.</p>
+    </div>
+  </div>
+  <div class="panel last-question">
+    <img loading="lazy" src="audit.webp" alt="I study the page one last time in the archive.">
+    <p class="cap top left">Did I teach my assistant<br><b>a new skill?</b></p>
+    <p class="cap bottom right yellow">Or help it use one<br><b>it already had?</b></p>
+  </div>
+  <div class="panel daybreak">
+    <img loading="lazy" src="../art/Records.webp" alt="I tip my hat to the sun rising over the city.">
+    <p class="cap bottom left">I’m keeping that case open.</p>
+  </div>
+  <div class="panel pen">
+    <img loading="lazy" src="finale.webp" alt="I pick up my yellow fountain pen as the sun rises.">
+    <p class="cap top left">My assistant gets a desk.</p>
+    <p class="cap bottom right yellow"><b>I keep the pen.</b></p>
+  </div>
+  <p class="note credits">Methods Reader · Team lead <b>@kshitijg92</b> <span class="ink-notes"><a href="evidence.html">Source notes</a></span><span class="print-cite">Table 3 · doi.org/10.3390/jpm11111075 · CC BY 4.0</span></p>
+</section>
+</main>
+<footer>
+  <a href="../play/index.html#paper" target="_blank" rel="noopener noreferrer">Try the case <b aria-hidden="true">↗</b></a>
+  <a href="../films/index.html#paper" target="_blank" rel="noopener noreferrer">Watch the film <b aria-hidden="true">↗</b></a>
+  <a href="../methods-reader/index.html#example" target="_blank" rel="noopener noreferrer">Read the study <b aria-hidden="true">↗</b></a>
+  <a href="../the-missing-page/index.html" target="_blank" rel="noopener noreferrer">Next comic · The Missing Page <b aria-hidden="true">→</b></a>
+  <a href="#top">Back to top</a>
+</footer>
+</body>
+</html>

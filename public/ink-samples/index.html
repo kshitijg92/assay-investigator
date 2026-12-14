@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<meta name="referrer" content="no-referrer">
+<title>Two pages in ink · The Assay Investigator</title>
+<link rel="stylesheet" href="proof.css">
+</head>
+<body id="top">
+<header>
+  <a class="home" href="../home.html"><span class="spark" aria-hidden="true"></span>The Assay Investigator</a>
+  <span>Comic proofs</span>
+</header>
+<nav aria-label="Compare comic pages">
+ <div class="selector">
+  <div class="stories" role="group" aria-label="Choose a comic">
+   <button id="paper" aria-controls="paperProof" aria-pressed="true"><span>01</span> The Footnote</button>
+   <button id="page" aria-controls="pageProof" aria-pressed="false"><span>02</span> The Missing Page</button>
+  </div>
+  <div class="version" role="group" aria-label="Choose a version">
+   <button id="previous" aria-pressed="false">Original</button>
+   <button id="new" aria-pressed="true">Redrawn</button>
+  </div>
+ </div>
+</nav>
+<main>
+<h1 class="sr">Two comic pages in ink</h1>
+<p class="sr" role="status" id="active">The Footnote, redrawn page four</p>
+<article id="paperProof" aria-label="The Footnote, page four">
+ <div class="before" hidden><img src="previous-footnote.jpg" alt="Original page four. The detective checks her wastebasket. The score appears in a table with a bar chart. The original model made 54 errors, the trained one 40. Even after giving credit for all six unreadable replies the original would still make eight more mistakes."></div>
+ <div class="page-art">
+<section class="redraw ink-sheet footnote" id="replies" aria-labelledby="replies-title">
+  <div class="folio"><span>The Footnote</span><span>Methods Reader</span><b>04 / 06</b></div>
+  <div class="panel opening">
+   <img src="../art/Reject.webp" alt="I reach into the wastebasket and fish out a crumpled form.">
+   <h2 id="replies-title">Six<br><em>replies</em></h2>
+   <p class="cap waste top right">I checked the wastebasket.</p>
+   <p class="cap bottom left">Old habit.</p>
+  </div>
+  <div class="panel desks">
+   <img src="../art/Desks.webp" alt="Two desks with identical typewriters, side by side.">
+   <p class="cap top left">Each copy of my assistant checked <b>163 claims from 95 papers.</b></p>
+   <p class="cap bottom right">Three rounds. <b>489 decisions each.</b></p>
+  </div>
+  <div class="panel ledger" role="group" aria-label="The detective’s error counts">
+   <div class="folio-art">
+    <img src="evidence.webp" alt="By the light of a desk lamp, I add up the mistakes in my ledger.">
+    <div class="side original" id="tallies" aria-live="polite">
+     <h3>Original</h3>
+     <p>False alarms <b>44</b></p>
+     <p>Missed flags <b>10</b></p>
+     <div class="sum actual">
+      <svg viewBox="0 0 181 112" class="numeral" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M83 9Q55 15 35 14Q25 45 24 54Q53 38 70 55Q81 69 61 89Q38 113 13 93"/>
+       <path d="M87 9Q51 11 34 13L23 52Q58 28 74 56M20 100Q49 111 70 78" stroke-width="2.3"/>
+       <path d="M134 9Q125 23 90 68L164 58M151 18L134 101"/>
+       <path d="M132 11L88 70L151 60M154 18L137 101" stroke-width="2.75"/>
+      </svg>
+      <span class="sr">54</span> errors
+     </div>
+     <div class="ceiling">With credit<br><b>48 errors</b></div>
+    </div>
+    <div class="side trained">
+     <h3>Trained</h3>
+     <p>False alarms <b>33</b></p>
+     <p>Missed flags <b>7</b></p>
+     <div class="sum">
+      <svg viewBox="0 0 181 112" class="numeral" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+       <path d="M57 11Q40 34 12 66L86 59M76 14L57 101"/>
+       <path d="M54 11L9 68L71 61M79 14L60 100" stroke-width="2.75"/>
+       <path d="M146 11C123 -2 87 66 101 92C111 113 141 100 157 65S167 5 146 11Z"/>
+       <path d="M147 13C126 -6 92 58 101 92M155 12Q183 28 143 83" stroke-width="2.2"/>
+      </svg>
+      <span class="sr">40</span> errors
+     </div>
+    </div>
+   </div>
+   <p class="cap corner yellow" id="gap" aria-live="polite"><span class="reported"><b>14 fewer mistakes.</b> That’s a 26% drop.</span><span class="revised">With credit, <b>eight fewer mistakes.</b></span></p>
+  </div>
+  <div class="pair">
+   <div class="panel stack">
+    <img src="../art/Wire.webp" alt="Rejected replies pile up at the foot of a typewriter.">
+    <p class="cap left top">Replies we still couldn’t read after a retry counted as errors.</p>
+    <p class="cap bottom right">I found <b>six</b> from the original.<br>Four from the trained copy.</p>
+   </div>
+   <div class="panel recount">
+    <img src="../art/Chapter.webp" alt="I raise a red stamp over the original model’s file.">
+    <div class="ink-switch">
+     <input class="sr" type="checkbox" id="credit" autocomplete="off" aria-controls="tallies gap" aria-label="Give credit for all six unreadable replies from the original model">
+     <label class="cap top right" for="credit" title="Toggle the recount in the ledger">
+       <span class="offer">What if I gave the original credit for <u>all six?</u></span>
+       <span class="restore">With credit, 48 errors. <u>Restore the tally.</u></span>
+     </label>
+    </div>
+    <div class="torn">
+     <b>54 − 6 = <span>48</span></b>
+     <svg aria-hidden="true" viewBox="0 0 96 90" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="4.6" d="M82 9C50 -6 4 17 4 50C5 101 97 81 90 36C88 17 73 12 47 11"/><path stroke-width="1.4" d="M86 24C60 -20 -3 22 6 57Q17 92 62 74T89 20"/></svg>
+    </div>
+   </div>
+  </div>
+  <div class="panel eyes">
+    <img src="../art/archive.webp" alt="I look up from the file.">
+    <p class="cap top left yellow">The trained copy still made <b>eight fewer mistakes.</b></p>
+    <p class="cap bottom right">What if I put the form away?</p>
+  </div>
+  <p class="note">A false alarm sets aside a claim we should keep. A missed flag lets one through that we should set aside. A person checked 43 of the 163 reference labels. The recount is hypothetical and keeps the trained model at 40 errors.</p>
+
+</section>
+ </div>
+ <footer><a href="../the-footnote/index.html#replies" target="_blank" rel="noopener noreferrer">Full comic <b aria-hidden="true">↗</b></a><a href="../methods-reader/index.html#result" target="_blank" rel="noopener noreferrer">Read the study <b aria-hidden="true">↗</b></a><button id="next">Next proof <span aria-hidden="true">→</span></button></footer>
+</article>
+<article id="pageProof" aria-label="The Missing Page, page four" hidden>
+ <div class="before" hidden><img src="previous-missing.jpg" alt="Original page four. The count rose from eight to ten, yet the AI called the report unresolved. In 24 fictional pairs the AI found the relevant evidence in every case. It answered half of the individual reports correctly, but never both in a pair."></div>
+ <div class="page-art">
+<section class="leaf redraw missing" id="answer" tabindex="-1" aria-label="What the assistant missed">
+  <div class="folio"><span>The Missing Page</span><span>Assay Lab</span><b>04 / 05</b></div>
+  <div class="pair twist">
+   <div class="panel rose">
+    <img src="../art/Report.webp" alt="I mark the starting count in red pencil.">
+    <p class="cap top left">Eight cells became ten.</p>
+    <h2>The count<br><em>went up.</em></h2>
+    <p class="cap bottom left">Nothing on the missing page could make that a fall.</p>
+   </div>
+   <div class="panel wire">
+    <img src="../art/Wire.webp" alt="The verdict comes off the machine on a strip of paper.">
+    <p class="cap top left">My assistant’s verdict?</p>
+    <div class="torn verdict"><small>Report B &nbsp; / &nbsp; AI verdict</small><b>Unresolved</b></div>
+    <p class="cap bottom right yellow">Again.</p>
+   </div>
+  </div>
+  <div class="pair notes">
+   <div class="panel inspect nw">
+    <img src="../art/darkroom.webp" alt="I peer through a lens in the darkroom.">
+    <p class="cap top left">Had it missed a number?</p>
+    <p class="cap bottom right">I checked its notes.</p>
+   </div>
+   <div class="panel score witness">
+    <img src="../art/Night.webp" alt="Two numbers appear on the paper in the typewriter.">
+    <div class="type">
+     <span>Report B · Assistant’s notes</span>
+     <p>Start <b>8 cells</b></p>
+     <p>End <b>10 cells</b></p>
+    </div>
+    <p class="cap bottom right yellow">It had found <b>both.</b></p>
+   </div>
+  </div>
+  <div class="panel stacks">
+   <img src="../art/Lessons.webp" alt="I go through the stack of reports spread across my desk.">
+   <p class="cap top left">I tried <b>24 pairs of made-up reports.</b> I changed one fact in each pair.</p>
+   <p class="cap bottom right">One version needed the page. In the other, I could rule the claim out.</p>
+  </div>
+  <div class="panel ribbon">
+   <img src="../art/Wire.webp" alt="">
+   <h2 class="display">48 reports. <em>The right evidence every time.</em></h2>
+  </div>
+  <div class="panel exhibit" id="evidence">
+   <div class="board">
+    <img src="evidence.webp" alt="I pin my findings to the wall and study the pattern.">
+    <svg class="twine" viewBox="0 0 1254 627" aria-hidden="true"><path fill="none" stroke="#bc2e19" stroke-width="3.5" d="M427 115L530 92L954 88L1123 312L787 416L531 92L440 381L774 413L953 89"/></svg>
+    <div class="chit need"><i></i>
+     <span>Page <b>needed</b></span>
+     <strong>24 right</strong>
+    </div>
+    <div class="chit fail"><i></i>
+     <span>Claim <b>already false</b></span>
+     <strong>24 wrong</strong>
+    </div>
+    <div class="slips" aria-hidden="true"><span style="--lean:-3.8deg;--rise:0.44%"><i></i><b>01</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-3.5deg;--rise:0.37%"><i></i><b>02</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:1.8deg;--rise:0.12%"><i></i><b>03</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:4.6deg;--rise:-0.19%"><i></i><b>04</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:0.8deg;--rise:-0.40%"><i></i><b>05</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-4.1deg;--rise:-0.42%"><i></i><b>06</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-3.1deg;--rise:-0.23%"><i></i><b>07</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:2.4deg;--rise:0.08%"><i></i><b>08</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:4.5deg;--rise:0.34%"><i></i><b>09</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:0.2deg;--rise:0.44%"><i></i><b>10</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-4.4deg;--rise:0.32%"><i></i><b>11</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-2.6deg;--rise:0.04%"><i></i><b>12</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:2.9deg;--rise:-0.25%"><i></i><b>13</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:4.3deg;--rise:-0.43%"><i></i><b>14</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-0.4deg;--rise:-0.39%"><i></i><b>15</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-4.5deg;--rise:-0.16%"><i></i><b>16</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-2.1deg;--rise:0.15%"><i></i><b>17</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:3.3deg;--rise:0.38%"><i></i><b>18</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:4.0deg;--rise:0.43%"><i></i><b>19</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-1.0deg;--rise:0.27%"><i></i><b>20</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-4.6deg;--rise:-0.03%"><i></i><b>21</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:-1.6deg;--rise:-0.31%"><i></i><b>22</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:3.7deg;--rise:-0.44%"><i></i><b>23</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span>
+<span style="--lean:3.7deg;--rise:-0.35%"><i></i><b>24</b><svg viewBox="0 0 28 40"><path d="M3 8 L11 15 L25 1" fill="none" stroke="#101010" stroke-width="4.5"/><path d="M5 22 L23 39 M23 22 L6 39" stroke="#b62610" stroke-width="4.7"/></svg></span></div>
+    <div class="summary chit"><i></i><b>24 of 48 reports right</b><strong>0 of 24 pairs</strong></div>
+   </div>
+   <p class="cap left bottom">All 48 verdicts read <b>“unresolved.”</b></p>
+  </div>
+ </section>
+ </div>
+ <footer><a href="../the-missing-page/index.html#answer" target="_blank" rel="noopener noreferrer">Full comic <b aria-hidden="true">↗</b></a><a href="../assay-lab/index.html#example" target="_blank" rel="noopener noreferrer">Read the study <b aria-hidden="true">↗</b></a><button id="back">First proof <span aria-hidden="true">↑</span></button></footer>
+</article>
+</main>
+<script>
+(()=>{
+ const el=id=>document.getElementById(id);
+ let which='paper',original=false;
+ function show(k,old,top=false){
+   which=k;original=old;
+   for(const id of ['paper','page']){
+     const shown=k===id;
+     el(id).setAttribute('aria-pressed',String(shown));
+     const article=el(id+'Proof');
+     article.hidden=!shown;
+     article.querySelector('.before').hidden=!old;
+     article.querySelector('.redraw').hidden=old;
+   }
+   el('previous').setAttribute('aria-pressed',String(old));
+   el('new').setAttribute('aria-pressed',String(!old));
+   el('active').textContent=(k==='paper'?'The Footnote':'The Missing Page')+', '+(old?'original':'redrawn')+' page four.';
+   if(top)window.scrollTo(0,0);
+ }
+ for(const id of ['paper','page'])el(id).onclick=()=>show(id,original,true);
+ el('previous').onclick=()=>show(which,true);
+ el('new').onclick=()=>show(which,false);
+ for(const [id,key] of [['next','page'],['back','paper']])el(id).onclick=()=>{show(key,false,true);el(key).focus({preventScroll:true})};
+ if(location.hash==='#page')show('page',false,true);
+})();
+</script>
+</body>
+</html>

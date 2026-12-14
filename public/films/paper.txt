@@ -1,0 +1,98 @@
+The Footnote
+Methods Reader
+
+0:00   [Rain against the window]
+
+0:05   I keep a record of things scientists have discovered. Every experiment gets an entry. Every result gets a line.
+
+0:14   One night, I nearly entered the same experiment twice. Two papers. Both reporting the same number.
+
+0:23   Now, if two laboratories independently reach the same conclusion, that's worth knowing.
+
+0:29   But if one of them simply quoted the other…
+
+0:33   Well. That's a different story.
+
+0:39   The authors had done everything right. They'd even left me a little footnote.
+
+0:44   The mistake would have been mine.
+
+0:46   If I entered that number twice, the next person in my archive might think a second lab had confirmed it.
+
+0:54   I kept both papers. But I counted the experiment only once.
+
+0:59   Here's one row from the paper. Four measurements, side by side.
+
+1:04   The note credits earlier studies for the first three.
+
+1:08   Only the fourth was measured for this paper.
+
+1:12   Now, catching one little asterisk is easy.
+
+1:16   You should see my archive.
+
+1:20   So I hired an assistant. A language model.
+
+1:25   The kind that can read all night without asking for a second cup of coffee.
+
+1:30   I gave it a form. For every claim, find the evidence. Write down the exact words.
+
+1:37   For instance, who made this measurement? The authors, or somebody they quoted?
+
+1:44   A fixed set of rules checked the entries and flagged anything I might need to leave out.
+
+1:49   Could we teach the assistant to do that job better?
+
+1:53   We started with two copies of the same model.
+
+1:56   One went straight to work. The other studied seven hundred and four examples first.
+
+2:03   Then we gave both versions the same ninety-five papers. None were in those lessons.
+
+2:09   They checked a hundred and sixty-three claims. We ran that same test three times.
+
+2:15   Across all three rounds, the original model made fifty-four mistakes.
+
+2:20   The trained model made only forty.
+
+2:23   It raised eleven fewer false alarms.
+
+2:27   And it caught three more claims that should have stayed out.
+
+2:32   Fourteen fewer mistakes.
+
+2:35   I wanted to give the original model every advantage.
+
+2:39   So I counted all six of its unreadable forms as correct.
+
+2:44   The trained model still made eight fewer mistakes.
+
+2:48   But there was one loose end. Remember that footnote?
+
+2:53   In an earlier test, the original model's paperwork let three of those four numbers into the archive.
+
+3:01   The trained one got it right. Just the fourth.
+
+3:05   So I put the form away. I showed the original model one result at a time. Which ones belonged in my ledger?
+
+3:14   Just the fourth.
+
+3:16   Same paper. Same model. A different question.
+
+3:21   Across ninety-five papers, the trained model made about a quarter fewer mistakes.
+
+3:27   But on that one row, the original got all four decisions right when I asked directly.
+
+3:33   Which left me with a much more interesting case.
+
+3:37   When we teach a model to investigate, are we teaching it a new skill?
+
+3:42   Or helping it use one it already had?
+
+3:46   I'm keeping that case open.
+
+3:49   My assistant gets a desk.
+
+3:51   I keep the pen.
+
+3:56   [End credits]

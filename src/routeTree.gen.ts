@@ -13,9 +13,15 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AssayLabRouteImport } from './routes/assay-lab'
 import { Route as ComicRouteImport } from './routes/comic'
 import { Route as ComicV2RouteImport } from './routes/comic-v2'
+import { Route as FilmsRouteImport } from './routes/films'
+import { Route as IndexDothtmlRouteImport } from './routes/index[.]html'
+import { Route as InkSamplesRouteImport } from './routes/ink-samples'
 import { Route as LabComicRouteImport } from './routes/lab-comic'
 import { Route as MethodsReaderRouteImport } from './routes/methods-reader'
+import { Route as NotebookRouteImport } from './routes/notebook'
 import { Route as PlayRouteImport } from './routes/play'
+import { Route as TheFootnoteRouteImport } from './routes/the-footnote'
+import { Route as TheMissingPageRouteImport } from './routes/the-missing-page'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -37,6 +43,21 @@ const ComicV2Route = ComicV2RouteImport.update({
   path: '/comic-v2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FilmsRoute = FilmsRouteImport.update({
+  id: '/films',
+  path: '/films',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexDothtmlRoute = IndexDothtmlRouteImport.update({
+  id: '/index.html',
+  path: '/index.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InkSamplesRoute = InkSamplesRouteImport.update({
+  id: '/ink-samples',
+  path: '/ink-samples',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LabComicRoute = LabComicRouteImport.update({
   id: '/lab-comic',
   path: '/lab-comic',
@@ -47,9 +68,24 @@ const MethodsReaderRoute = MethodsReaderRouteImport.update({
   path: '/methods-reader',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotebookRoute = NotebookRouteImport.update({
+  id: '/notebook',
+  path: '/notebook',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PlayRoute = PlayRouteImport.update({
   id: '/play',
   path: '/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TheFootnoteRoute = TheFootnoteRouteImport.update({
+  id: '/the-footnote',
+  path: '/the-footnote',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TheMissingPageRoute = TheMissingPageRouteImport.update({
+  id: '/the-missing-page',
+  path: '/the-missing-page',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -58,18 +94,30 @@ export interface FileRoutesByFullPath {
   '/assay-lab': typeof AssayLabRoute
   '/comic': typeof ComicRoute
   '/comic-v2': typeof ComicV2Route
+  '/films': typeof FilmsRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/ink-samples': typeof InkSamplesRoute
   '/lab-comic': typeof LabComicRoute
   '/methods-reader': typeof MethodsReaderRoute
+  '/notebook': typeof NotebookRoute
   '/play': typeof PlayRoute
+  '/the-footnote': typeof TheFootnoteRoute
+  '/the-missing-page': typeof TheMissingPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/assay-lab': typeof AssayLabRoute
   '/comic': typeof ComicRoute
   '/comic-v2': typeof ComicV2Route
+  '/films': typeof FilmsRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/ink-samples': typeof InkSamplesRoute
   '/lab-comic': typeof LabComicRoute
   '/methods-reader': typeof MethodsReaderRoute
+  '/notebook': typeof NotebookRoute
   '/play': typeof PlayRoute
+  '/the-footnote': typeof TheFootnoteRoute
+  '/the-missing-page': typeof TheMissingPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -77,9 +125,15 @@ export interface FileRoutesById {
   '/assay-lab': typeof AssayLabRoute
   '/comic': typeof ComicRoute
   '/comic-v2': typeof ComicV2Route
+  '/films': typeof FilmsRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/ink-samples': typeof InkSamplesRoute
   '/lab-comic': typeof LabComicRoute
   '/methods-reader': typeof MethodsReaderRoute
+  '/notebook': typeof NotebookRoute
   '/play': typeof PlayRoute
+  '/the-footnote': typeof TheFootnoteRoute
+  '/the-missing-page': typeof TheMissingPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -88,27 +142,45 @@ export interface FileRouteTypes {
     | '/assay-lab'
     | '/comic'
     | '/comic-v2'
+    | '/films'
+    | '/index.html'
+    | '/ink-samples'
     | '/lab-comic'
     | '/methods-reader'
+    | '/notebook'
     | '/play'
+    | '/the-footnote'
+    | '/the-missing-page'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/assay-lab'
     | '/comic'
     | '/comic-v2'
+    | '/films'
+    | '/index.html'
+    | '/ink-samples'
     | '/lab-comic'
     | '/methods-reader'
+    | '/notebook'
     | '/play'
+    | '/the-footnote'
+    | '/the-missing-page'
   id:
     | '__root__'
     | '/'
     | '/assay-lab'
     | '/comic'
     | '/comic-v2'
+    | '/films'
+    | '/index.html'
+    | '/ink-samples'
     | '/lab-comic'
     | '/methods-reader'
+    | '/notebook'
     | '/play'
+    | '/the-footnote'
+    | '/the-missing-page'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -116,9 +188,15 @@ export interface RootRouteChildren {
   AssayLabRoute: typeof AssayLabRoute
   ComicRoute: typeof ComicRoute
   ComicV2Route: typeof ComicV2Route
+  FilmsRoute: typeof FilmsRoute
+  IndexDothtmlRoute: typeof IndexDothtmlRoute
+  InkSamplesRoute: typeof InkSamplesRoute
   LabComicRoute: typeof LabComicRoute
   MethodsReaderRoute: typeof MethodsReaderRoute
+  NotebookRoute: typeof NotebookRoute
   PlayRoute: typeof PlayRoute
+  TheFootnoteRoute: typeof TheFootnoteRoute
+  TheMissingPageRoute: typeof TheMissingPageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -151,6 +229,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ComicV2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/films': {
+      id: '/films'
+      path: '/films'
+      fullPath: '/films'
+      preLoaderRoute: typeof FilmsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/index.html': {
+      id: '/index.html'
+      path: '/index.html'
+      fullPath: '/index.html'
+      preLoaderRoute: typeof IndexDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ink-samples': {
+      id: '/ink-samples'
+      path: '/ink-samples'
+      fullPath: '/ink-samples'
+      preLoaderRoute: typeof InkSamplesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lab-comic': {
       id: '/lab-comic'
       path: '/lab-comic'
@@ -165,11 +264,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MethodsReaderRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notebook': {
+      id: '/notebook'
+      path: '/notebook'
+      fullPath: '/notebook'
+      preLoaderRoute: typeof NotebookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/play': {
       id: '/play'
       path: '/play'
       fullPath: '/play'
       preLoaderRoute: typeof PlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/the-footnote': {
+      id: '/the-footnote'
+      path: '/the-footnote'
+      fullPath: '/the-footnote'
+      preLoaderRoute: typeof TheFootnoteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/the-missing-page': {
+      id: '/the-missing-page'
+      path: '/the-missing-page'
+      fullPath: '/the-missing-page'
+      preLoaderRoute: typeof TheMissingPageRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -180,9 +300,15 @@ const rootRouteChildren: RootRouteChildren = {
   AssayLabRoute: AssayLabRoute,
   ComicRoute: ComicRoute,
   ComicV2Route: ComicV2Route,
+  FilmsRoute: FilmsRoute,
+  IndexDothtmlRoute: IndexDothtmlRoute,
+  InkSamplesRoute: InkSamplesRoute,
   LabComicRoute: LabComicRoute,
   MethodsReaderRoute: MethodsReaderRoute,
+  NotebookRoute: NotebookRoute,
   PlayRoute: PlayRoute,
+  TheFootnoteRoute: TheFootnoteRoute,
+  TheMissingPageRoute: TheMissingPageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

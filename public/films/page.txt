@@ -1,0 +1,94 @@
+The Missing Page
+Assay Lab
+
+0:00   I handed my assistant a laboratory report with an entire page missing.
+
+0:07   I know.
+
+0:09   I'm the one who tore it out.
+
+0:12   I wanted to know if my assistant could tell when it had enough evidence to close a case.
+
+0:18   [The Missing Page]
+
+0:21   My assistant is a language model. Its job was to check claims against laboratory records.
+
+0:28   Scientists took pictures of cells under a microscope. I gave my assistant the measurements from those pictures.
+
+0:35   Here's one kind of question. If two groups of cells got the same treatment, did they end up looking alike?
+
+0:42   The assistant could open a few records. Then it had to give me an answer, and point to the evidence that justified it.
+
+0:50   We tested it with two versions of each case. To earn a point, it had to get both right.
+
+0:57   Out of a hundred and ninety-two pairs, it passed two.
+
+1:02   That was before training. We showed it thousands of worked examples and tried the same test again.
+
+1:08   This time? A hundred and ninety-one.
+
+1:13   One pair short of a clean sweep.
+
+1:17   And for every pair it passed, my assistant had to back up both answers with evidence.
+
+1:23   So I set it a different test. Could it tell when a single clue was enough?
+
+1:29   That's when I wrote a report of my own. Invented every number in it.
+
+1:33   Two things had to be true before I'd sign it.
+
+1:37   First, the cell count had to fall.
+
+1:40   Second, we had to end up with half as many cells as the comparison group, or less.
+
+1:46   We started with twelve cells. We ended with ten.
+
+1:50   Did the count fall? It did.
+
+1:53   And the other group? We'd need at least twenty cells over there.
+
+1:58   Guess which page I'd torn out.
+
+2:01   My assistant said it couldn't tell whether the whole report was true.
+
+2:06   Fair enough.
+
+2:08   Then I changed one number.
+
+2:10   We started with eight.
+
+2:13   We ended with ten.
+
+2:15   Do you need the missing page to tell me that count didn't fall?
+
+2:22   My assistant did.
+
+2:26   I checked its notes. It had found the eight. It had found the ten.
+
+2:31   It had pointed me straight to the evidence that settled the case.
+
+2:35   But it gave me exactly the same answer as before.
+
+2:39   We tested that rule on twenty-four pairs of made-up reports. One fact changed in each pair.
+
+2:46   In one version, we needed more information. In the other, we could already rule the claim out.
+
+2:53   My assistant cited the evidence it needed in all forty-eight reports.
+
+2:58   But when I changed the fact that should have changed its verdict, it never changed its mind.
+
+3:04   It left every case open.
+
+3:07   That's when I realized I'd been testing two different skills.
+
+3:12   Finding the evidence.
+
+3:14   And knowing what to do with it.
+
+3:17   I sent the first file back for the missing page.
+
+3:21   The second one?
+
+3:24   That one I could close.
+
+3:29   [End credits]

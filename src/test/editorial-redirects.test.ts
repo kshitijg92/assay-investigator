@@ -1,40 +1,52 @@
 import { describe, expect, it } from "vitest";
 import { Route as Root } from "../routes/index";
+import { Route as IndexHtml } from "../routes/index[.]html";
 import { Route as Methods } from "../routes/methods-reader";
 import { Route as Assay } from "../routes/assay-lab";
+import { Route as Notebook } from "../routes/notebook";
+import { Route as Play } from "../routes/play";
+import { Route as Films } from "../routes/films";
+import { Route as Footnote } from "../routes/the-footnote";
+import { Route as MissingPage } from "../routes/the-missing-page";
+import { Route as InkSamples } from "../routes/ink-samples";
 import { Route as Comic } from "../routes/comic";
 import { Route as ComicV2 } from "../routes/comic-v2";
 import { Route as LabComic } from "../routes/lab-comic";
-import { Route as Play } from "../routes/play";
 
 describe("Editorial document redirects", () => {
-  it("redirects the framework root to the actual Methods Reader document", () => {
-    const beforeLoad = Root.options.beforeLoad;
+  it.each([
+    [Root, "/home.html"],
+    [IndexHtml, "/home.html"],
+    [Methods, "/methods-reader/index.html"],
+    [Assay, "/assay-lab/index.html"],
+    [Notebook, "/notebook/index.html"],
+    [Play, "/play/index.html"],
+    [Films, "/films/index.html"],
+    [Footnote, "/the-footnote/index.html"],
+    [MissingPage, "/the-missing-page/index.html"],
+    [InkSamples, "/ink-samples/index.html"],
+    [Comic, "/the-footnote/index.html"],
+    [ComicV2, "/the-footnote/index.html"],
+    [LabComic, "/the-missing-page/index.html"],
+  ])("redirects to the static document, keeping the anchor and search", (route, href) => {
+    const beforeLoad = route.options.beforeLoad;
     expect(beforeLoad).toBeDefined();
-    // The root hook takes no arguments and performs no reads.
-    expect(() => Reflect.apply(beforeLoad!, undefined, [])).toThrow();
+    const args = [{ location: { searchStr: "?read=1", hash: "part-2" } }];
+    expect(() => Reflect.apply(beforeLoad!, undefined, args)).toThrow();
     try {
-      Reflect.apply(beforeLoad!, undefined, []);
+      Reflect.apply(beforeLoad!, undefined, args);
     } catch (redirect) {
-      expect(redirect).toMatchObject({ options: { href: "/methods-reader/index.html", reloadDocument: true, replace: true } });
+      expect(redirect).toMatchObject({ options: { href: `${href}?read=1#part-2`, reloadDocument: true, replace: true } });
     }
   });
 
-  it.each([
-    [Methods, "/methods-reader/index.html"],
-    [Assay, "/assay-lab/index.html"],
-    [Comic, "/comic/index.html"],
-    [ComicV2, "/comic-v2/index.html"],
-    [LabComic, "/lab-comic/index.html"],
-    [Play, "/play/index.html"],
-  ])("preserves the anchor and search when redirecting an article alias", (route, href) => {
-    const beforeLoad = route.options.beforeLoad;
-    expect(beforeLoad).toBeDefined();
-    expect(() => Reflect.apply(beforeLoad!, undefined, [{ location: { searchStr: "?read=1", hash: "part-2" } }])).toThrow();
+  it("redirects the bare root to the shared home", () => {
+    const beforeLoad = Root.options.beforeLoad;
     try {
-      Reflect.apply(beforeLoad!, undefined, [{ location: { searchStr: "?read=1", hash: "part-2" } }]);
+      Reflect.apply(beforeLoad!, undefined, [{ location: { searchStr: "", hash: "" } }]);
+      expect.unreachable();
     } catch (redirect) {
-      expect(redirect).toMatchObject({ options: { href: `${href}?read=1#part-2`, reloadDocument: true, replace: true } });
+      expect(redirect).toMatchObject({ options: { href: "/home.html", reloadDocument: true, replace: true } });
     }
   });
 });
