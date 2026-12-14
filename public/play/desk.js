@@ -7,7 +7,7 @@ const foley={};
 function play(sound){
  if(!noise)return;
  const a=foley[sound] ||= new Audio('./'+sound+'.mp3');
- a.volume=.52;a.currentTime=0;a.play().catch(()=>{});
+ a.volume=.52*(sound==='pen'?10**(-9/20):1);a.currentTime=0;a.play().catch(()=>{});
 }
 id('sound').onclick=()=>{
  noise=!noise;id('sound').setAttribute('aria-pressed',String(noise));id('sound').textContent=noise?'Sound on':'Sound off';
